@@ -63,33 +63,3 @@ document.querySelectorAll('.tei-corr, .tei-sic').forEach(function(span) {
     span.appendChild(box);
   }
 });
-
-// Close the page nav dropdown after a link click
-var pageNav = document.getElementById('nav-page');
-if (pageNav) {
-  pageNav.addEventListener('click', function(event) {
-    if (event.target.closest('#nav-page #dropdown > a')) {
-      window.requestAnimationFrame(function() {
-        pageNav.classList.add('closing');
-      });
-      window.setTimeout(function() {
-        pageNav.classList.remove('closing');
-      }, 250);
-    }
-  });
-}
-
-// Show "back to top" button after scrolling down a bit
-const buttonUp = document.getElementById('button-up');
-if (buttonUp) {
-  const showAfterPx = 5000;
-  const toggleButton = () => {
-    buttonUp.classList.toggle('show', window.scrollY > showAfterPx);
-  };
-  window.addEventListener('scroll', toggleButton, { passive: true });
-  toggleButton();
-
-  buttonUp.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
