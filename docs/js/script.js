@@ -1,57 +1,206 @@
+(() => {
+    const main = document.querySelector("main");
+    if (!main || document.querySelector(".margin-notes")) return;
 
+    const aside = document.createElement("aside");
+    aside.className = "margin-notes";
+    const list = document.createElement("div");
+    list.className = "margin-note-list";
+    const marks = document.createElement("div");
+    marks.className = "margin-marks";
+    marks.setAttribute("aria-hidden", "true");
+    aside.append(marks, list);
 
-//create the height of all vertical lines according to the milestone 
-document.querySelectorAll('.tei-note.vertical.line').forEach(noteEl => {
-  const targetId = noteEl.getAttribute('data-target').replace('#', '');
-  const endEl = document.getElementById(targetId + '_end');
-  const startEl = document.getElementById(targetId);
-  
-  if (startEl && endEl) {
-    const height = endEl.getBoundingClientRect().top - 
-                   startEl.getBoundingClientRect().top;
-    noteEl.style.height = height + 'px';
-  }
-});
+    const editionPage = Boolean(document.getElementById("nav-edition"));
+    const entries = [];
+    const lines = [];
+    let disclosureCount = 0;
+    let renderedRows = [];
+    let layoutFrame = 0;
 
-// Handle editorial notes: hide text by default and make expandable with arrow
-document.querySelectorAll('.tei-note[data-type="editorial"]').forEach(note => {
-  const text = note.textContent.trim();
-  if (text) {
-    // Create arrow and hidden text container
-    const arrow = document.createElement('span');
-    arrow.className = 'editorial-arrow';
-    arrow.style.cursor = 'pointer';
-    arrow.style.marginRight = '5px';
-    // SVG for down arrow (smaller)
-    const svgDown = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="2 2 20 20"><path fill="currentColor" d="M11 5v11.17l-4.88-4.88c-.39-.39-1.03-.39-1.42 0a.996.996 0 0 0 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0l6.59-6.59a.996.996 0 1 0-1.41-1.41L13 16.17V5c0-.55-.45-1-1-1s-1 .45-1 1"/></svg>';
-    // SVG for up arrow (smaller)
-    const svgUp = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="2 2 20 20"><path fill="currentColor" d="M13 19V7.83l4.88 4.88c.39.39 1.03.39 1.42 0a.996.996 0 0 0 0-1.41l-6.59-6.59a.996.996 0 0 0-1.41 0l-6.6 6.58a.996.996 0 1 0 1.41 1.41L11 7.83V19c0 .55.45 1 1 1s1-.45 1-1"/></svg>';
-    arrow.innerHTML = svgDown;
-    
-    const hiddenText = document.createElement('span');
-    hiddenText.className = 'editorial-text';
-    hiddenText.textContent = text;
-    hiddenText.style.display = 'none';
-    
-    // Clear the note and append arrow and hidden text
-    note.textContent = '';
-    note.appendChild(arrow);
-    note.appendChild(hiddenText);
-    
-    // Add click event to toggle
-    arrow.addEventListener('click', () => {
-      if (hiddenText.style.display === 'none') {
-        hiddenText.style.display = 'block';
-        arrow.innerHTML = svgUp;
-        hiddenText.classList.add('expanded');
-      } else {
-        hiddenText.style.display = 'none';
-        arrow.innerHTML = svgDown;
-        hiddenText.classList.remove('expanded');
-      }
-    });
-  }
-});
+    function resolveTarget(reference) {
+        return document.getElementById(reference?.trim().replace(/^#/, "") || "");
+    }
+
+    function createDisclosure(label, contents, panelTag = "div") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.append(label);
+        const panel = document.createElement(panelTag);
+        panel.className = "margin-note-text";
+        panel.id = `margin-note-text-${++disclosureCount}`;
+        panel.hidden = true;
+        panel.append(...contents);
+        button.setAttribute("aria-controls", panel.id);
+        button.setAttribute("aria-expanded", "false");
+
+        button.addEventListener("click", () => {
+            panel.hidden = !panel.hidden;
+            button.setAttribute("aria-expanded", String(!panel.hidden));
+            scheduleLayout();
+        });
+        return { button, panel };
+    }
+
+    for (const footnote of main.querySelectorAll('span.tei-note[data-type="footnote"][data-n]')) {
+        const heading = document.createElement("strong");
+        heading.className = "margin-footnote-label";
+        heading.textContent = `Fußnote ${footnote.dataset.n}`;
+        const { button, panel } = createDisclosure(footnote.dataset.n, [heading, ...footnote.childNodes]);
+        button.className = "margin-footnote-toggle";
+        button.setAttribute("aria-label", heading.textContent);
+        footnote.append(button);
+        entries.push({ anchor: footnote, panel });
+    }
+
+    if (editionPage) {
+        addManuscriptNotes();
+        for (const note of main.querySelectorAll('.tei-note[data-type="editorial"]')) {
+            if (note.closest("[hidden], .tei-ptr")) continue;
+
+            const { button, panel } = createDisclosure("", [...note.childNodes], "span");
+            button.className = "margin-annotation-toggle";
+            button.setAttribute("aria-label", "Editorische Anmerkung");
+            panel.className = "editorial-text";
+            note.append(button, panel);
+        }
+    }
+    if (!entries.length && !lines.length) return;
+
+    aside.setAttribute("aria-label", editionPage ? "Anmerkungen Schillers" : "Fußnoten");
+    main.after(aside);
+    scheduleLayout();
+    new ResizeObserver(scheduleLayout).observe(main);
+    window.addEventListener("resize", scheduleLayout);
+    window.addEventListener("load", scheduleLayout, { once: true });
+    document.fonts?.ready.then(scheduleLayout);
+
+    function addManuscriptNotes() {
+        const noteSelector = "span.tei-note[data-hand][data-target]";
+        const notes = new Map();
+        for (const note of main.querySelectorAll(noteSelector)) {
+            const anchor = resolveTarget(note.dataset.target);
+            if (!anchor || !main.contains(anchor)) continue;
+
+            // The export may include the same note inline and inside its milestone.
+            const key = note.dataset.n
+                ? JSON.stringify([anchor.id, note.dataset.n, note.dataset.hand])
+                : note;
+            if (!notes.has(key)) notes.set(key, { anchor, copies: [] });
+            notes.get(key).copies.push(note);
+        }
+
+        for (const { anchor, copies } of notes.values()) {
+            const source = copies.find(note => note.parentElement === anchor) ?? copies[0];
+            const caption = source.cloneNode(true);
+            // Nested manuscript notes already have their own margin entries.
+            for (const nested of caption.querySelectorAll(noteSelector)) nested.remove();
+            const excerpts = [...caption.querySelectorAll(
+                '.tei-note[data-type="editorial"], .tei-ptr .tei-note[data-resp="#NS"]:not([data-type])'
+            )];
+            for (const excerpt of excerpts) excerpt.remove();
+
+            if (source.matches(".vertical-line, .vertical.line")) {
+                addVerticalMark(source, anchor);
+            }
+
+            if (excerpts.length) {
+                if (!caption.textContent.trim()) caption.textContent = "Anmerkung";
+                const { button, panel } = createDisclosure(caption, excerpts);
+                button.className = "margin-annotation-toggle";
+                button.setAttribute("aria-label", caption.textContent.replace(/\s+/g, " ").trim());
+                entries.push({ anchor, label: button, panel });
+            } else if (caption.textContent.trim()) {
+                entries.push({ anchor, label: caption });
+            }
+
+            for (const copy of copies) copy.hidden = true;
+        }
+    }
+
+    function addVerticalMark(note, start) {
+        const end = resolveTarget(start.getAttribute("data-spanTo")) ?? resolveTarget(start.id + "_end");
+        if (!end || !main.contains(end)) return;
+
+        const sides = note.dataset.place?.split(/\s+/).filter(side => side === "left" || side === "right");
+        for (const side of sides?.length ? sides : ["right"]) {
+            const mark = document.createElement("span");
+            mark.className = "margin-line";
+            mark.dataset.hand = note.dataset.hand;
+            mark.dataset.side = side;
+            marks.append(mark);
+            lines.push({ mark, start, end });
+        }
+    }
+
+    function scheduleLayout() {
+        if (aside.isConnected && !layoutFrame) layoutFrame = requestAnimationFrame(layout);
+    }
+
+    function layout() {
+        layoutFrame = 0;
+        const origin = list.getBoundingClientRect().top;
+        const positions = entries.map(entry => ({
+            entry,
+            top: entry.anchor.getBoundingClientRect().top - origin
+        })).sort((a, b) => a.top - b.top);
+
+        const groups = [];
+        for (const { entry, top } of positions) {
+            const last = groups.at(-1);
+            if (last && top - last.top < 2) {
+                last.entries.push(entry);
+            } else {
+                groups.push({ top, entries: [entry] });
+            }
+        }
+
+        const sameGroups = groups.length === renderedRows.length && groups.every((group, index) => {
+            const previous = renderedRows[index].entries;
+            return group.entries.length === previous.length &&
+                group.entries.every((entry, index) => entry === previous[index]);
+        });
+        if (!sameGroups) {
+            const focused = list.contains(document.activeElement) ? document.activeElement : null;
+            renderedRows = groups.map(group => {
+                const row = document.createElement("div");
+                row.className = "margin-note-row";
+                const labels = group.entries.filter(entry => entry.label).map(entry => entry.label);
+                if (labels.length) {
+                    const line = document.createElement("div");
+                    line.className = "margin-note-labels";
+                    line.append(...labels);
+                    row.append(line);
+                }
+                row.append(...group.entries.filter(entry => entry.panel).map(entry => entry.panel));
+                return { row, entries: group.entries };
+            });
+            list.replaceChildren(...renderedRows.map(group => group.row));
+            focused?.focus({ preventScroll: true });
+        }
+
+        // Keep later rows in the document flow when an earlier note grows.
+        const heights = renderedRows.map(({ row }) => row.getBoundingClientRect().height);
+        let bottom = 0;
+        let gap = 0;
+        for (const [index, { row }] of renderedRows.entries()) {
+            const height = heights[index];
+            const top = height ? Math.max(groups[index].top, bottom + gap) : bottom;
+            row.style.marginTop = `${top - bottom}px`;
+            if (height) {
+                bottom = top + height;
+                gap = 4;
+            }
+        }
+
+        for (const { mark, start, end } of lines) {
+            const first = start.getBoundingClientRect();
+            const last = end.getBoundingClientRect();
+            mark.style.top = `${first.top - origin}px`;
+            mark.style.height = `${Math.max(first.height, last.bottom - first.top)}px`;
+        }
+    }
+})();
 
 // Add hover box for .tei-corr and .tei-sic
 document.querySelectorAll('.tei-corr, .tei-sic').forEach(function(span) {

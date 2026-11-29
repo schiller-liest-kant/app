@@ -463,7 +463,7 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
 }
 
 /* inline standoff-comments when expanded */
-.editorial-text.expanded {
+.editorial-text:not([hidden]) {
     display: block;
     line-height: normal;
     font-size: 0.8em;
@@ -471,16 +471,120 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     color: var(--main-pen);
 }
 
+/* NOTES IN THE MARGIN --------------------------------- */
+
+.margin-notes {
+    position: relative;
+    color: var(--main-pen);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.margin-note-list {
+    display: grid;
+    padding-inline: 1.25rem 0.875rem;
+}
+
+.margin-note-row {
+    display: grid;
+    overflow-wrap: anywhere;
+}
+
+.margin-note-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.75rem;
+}
+
+.margin-annotation-toggle,
+.margin-footnote-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--editor-pen);
+    font: inherit;
+    cursor: pointer;
+}
+
+.margin-annotation-toggle {
+    max-width: 100%;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.margin-annotation-toggle::before {
+    content: "▸ ";
+}
+
+.margin-annotation-toggle[aria-expanded="true"]::before {
+    content: "▾ ";
+}
+
+.margin-footnote-toggle {
+    padding-inline: 0.15em;
+    font-size: 0.72em;
+    line-height: 1;
+    vertical-align: super;
+}
+
+.margin-footnote-toggle[aria-expanded="true"] {
+    color: var(--main-link);
+    text-decoration: underline;
+}
+
+.margin-note-text {
+    margin-block: 0.25rem 0.5rem;
+    padding-inline-start: 0.6rem;
+    border-inline-start: 1px solid var(--editor-marker);
+}
+
+.margin-footnote-label {
+    display: block;
+    margin-block-end: 0.25rem;
+    color: var(--editor-pen);
+}
+
+.margin-note-text > .tei-note {
+    display: block;
+}
+
+.margin-note-text > .tei-note + .tei-note {
+    margin-block-start: 0.4rem;
+}
+
+.margin-note-text a {
+    color: var(--main-link);
+}
+
 /* MANUSCRIPT ANNOTATIONS ------------------------------ */
 
+.margin-marks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.margin-line {
+    position: absolute;
+    inset-inline-start: 0.35rem;
+    border-inline-start: 2px solid currentColor;
+}
+
+.margin-line[data-side="right"] {
+    inset-inline-start: 0.65rem;
+}
+
 /* Schillers pens */
-span.tei-note[data-hand = "#FS1"] {
+span.tei-note[data-hand = "#FS1"],
+.margin-line[data-hand = "#FS1"] {
     color: var(--fs1);
 }
-span.tei-note[data-hand = "#FS2"] {
+span.tei-note[data-hand = "#FS2"],
+.margin-line[data-hand = "#FS2"] {
     color: var(--fs2);
 }
-span.tei-note[data-hand = "#FS3"] {
+span.tei-note[data-hand = "#FS3"],
+.margin-line[data-hand = "#FS3"] {
     color: var(--fs3);
 }
 
@@ -492,41 +596,6 @@ span.tei-note[data-hand = "#FS3"] {
 /* double underline */
 .tei-hi.u2 {
     text-decoration: underline double;
-}
-
-/* right margin notes */
-main > p > span.tei-milestone[data-unit = "note"] {
-    float: right;
-    position: relative;
-    margin: 0;
-    width: 30%;
-    overflow-wrap: break-word;
-    height: fit-content;
-    z-index: 999;
-}
-
-/* vertical lines */
-span.tei-note.vertical.line {
-    display: block;
-    box-sizing: border-box;
-    float: right;
-    position: relative;
-    width: 100%;
-    border-left: 2px solid black;
-    top: 0;
-    min-width: 1px;
-    padding-left: 10px;
-}
-
-/* vertical lines in Schiller's hand */
-span.tei-note.vertical.line[data-hand = "#FS1"] {
-    border-color: var(--fs1);
-}
-span.tei-note.vertical.line[data-hand = "#FS2"] {
-    border-color: var(--fs2);
-}
-span.tei-note.vertical.line[data-hand = "#FS3"] {
-    border-color: var(--fs3);
 }
 
 /*##################### Landing page grid and boxes ###########################*/
@@ -609,9 +678,6 @@ span.tei-note.vertical.line[data-hand = "#FS3"] {
 
 /*######################### media screen < 850px ################################*/
 @media (min-width : 850px) and (max-width : 1150px) {
-    main > p > span.tei-milestone[data-unit = "note"] {
-        width: 20%;
-    }
     .navHeaderTitle {
         font-size: clamp(0.95rem, 2vw + 0.35rem, 1.4rem);
         width: min(90vw, 45%);
@@ -638,8 +704,8 @@ span.tei-note.vertical.line[data-hand = "#FS3"] {
     main {
         font-size: 0.8rem;
     }
-    main > p > span.tei-milestone[data-unit = "note"] {
-        width: 20%;
+    .margin-notes {
+        font-size: 0.7rem;
     }
     .navHeaderTitle {
         font-size: clamp(0.85rem, 1.8vw + 0.25rem, 1rem);
