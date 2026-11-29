@@ -281,6 +281,49 @@ main h5 {
     font-size: 1rem;
 }
 
+/* Printed headings follow the text size, including on narrow screens. */
+main:has(.tei-pb) .tei-head {
+    line-height: 1.35;
+    margin-block: 0.95em 0.35em;
+}
+
+main:has(.tei-pb) :is(h1, h2).tei-head {
+    font-size: 1.45em;
+}
+
+main:has(.tei-pb) h3.tei-head {
+    font-size: 1.35em;
+}
+
+main:has(.tei-pb) h4.tei-head {
+    font-size: 1.22em;
+}
+
+main:has(.tei-pb) h5.tei-head {
+    font-size: 1.06em;
+}
+
+main:has(.tei-pb) .tei-head > br:first-child {
+    display: none;
+}
+
+main:has(.tei-pb) .tei-head + .tei-head[data-type="divTitle"] {
+    margin-block-start: 0;
+}
+
+main:has(.tei-pb) :is(h2, h3).tei-head[data-type="divTitle"]::first-line {
+    font-size: 1.12em;
+}
+
+/* Give numbered headings the same proportions at every outline level. */
+main:has(.tei-pb) .tei-head:has(> .tei-title[data-type="argument"]) {
+    font-size: 1em;
+}
+
+main:has(.tei-pb) .tei-head > .tei-title[data-type="argument"] {
+    font-size: 1.2em;
+}
+
 main p {
     --line-number-inset: 0;
     text-indent:1.5rem;
@@ -363,6 +406,15 @@ main table td {
 
 .tei-pb.rotated {
     z-index: 2;
+}
+
+.tei-pb.rotated:has(+ .tei-table.rotated) {
+    margin-block-end: 0;
+}
+
+.tei-pb.rotated + .tei-table.rotated {
+    margin-block-start: 0;
+    padding-block-start: 1rem;
 }
 
 .tei-metamark {

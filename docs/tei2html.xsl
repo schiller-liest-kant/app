@@ -273,22 +273,33 @@
 	</xsl:template>
 
 	<xsl:template match="metamark">
-		<!-- a) footnotes -->
-		<!-- @target -->
-		<!-- b) horizontal separators -->
-		<!-- @function -->
-		<!-- @rend -->
+		<!-- generic metamark -->
+		<!-- @target (footnotes) -->
+		<!-- @place (handwritten) -->
+		<!-- @rend (handwritten) -->
 		<span class="tei-metamark{if(@rend)then' 'else''}{@rend}">
-			<xsl:if test="@function">
-				<xsl:attribute name="data-function" select="@function"/>
-			</xsl:if>
 			<xsl:if test="@target">
 				<xsl:attribute name="data-target" select="@target"/>
+			</xsl:if>
+			<xsl:if test="@place">
+				<xsl:attribute name="data-place" select="@place"/>
 			</xsl:if>
 			<xsl:apply-templates/>
 		</span>
 	</xsl:template>
 
+	<xsl:template match="metamark[@function and @rend]">
+		<!-- only horizontal separators -->
+		<!-- @function -->
+		<!-- @rend -->
+		<hr class="tei-metamark{if(@rend)then' 'else''}{@rend}">
+			<xsl:if test="@function">
+				<xsl:attribute name="data-function" select="@function"/>
+			</xsl:if>
+			<xsl:apply-templates/>
+		</hr>
+	</xsl:template>
+	
 	<xsl:template match="label">
 		<!-- marks numbering of a heading -->
 		<!-- @rend in a few cases (antiqua) -->
