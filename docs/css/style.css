@@ -16,32 +16,42 @@
     --main-pen: #000000;
     --main-link: #0000cc;
     --editor-pen: #666666;
-    --editor-mark: #f9f4e8;
+    --editor-marker: #cccccc;
     --footer-paper: #f5f5f5;
     --footer-pen: #333333;
 }
 
 /* SITE FRAME: body, header, nav, main, footer --------- */
 
+:root {
+    --site-width: 52rem;
+    --aside-width: 20rem;
+    --aside-paper: color-mix(in srgb, var(--main-paper) 60%, white);
+}
+
 body {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "nav    nav"
+        "main   aside"
+        "footer footer";
+    grid-template-columns: calc(var(--site-width) - var(--aside-width)) var(--aside-width);
+    grid-template-rows: auto auto 1fr auto;
+    justify-content: center;
+    min-width: var(--site-width);
     min-height: 100vh;
     font-family: Georgia, serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     line-height: 1.5;
-    margin: 0 auto;
+    margin: 0;
     background-color: var(--body-paper);
     color: var(--body-pen);
-    overflow-x: hidden;
 }
 
 header {
+    grid-area: header;
     background-color: var(--header-paper);
-    width: 50em;
-    margin: 0 auto;
     padding: 1rem;
-    max-height: 8rem;
-    overflow: hidden;
     line-height: 1.1;
 }
 
@@ -69,14 +79,14 @@ header img {
 }
 
 body > nav {
+    grid-area: nav;
+    align-self: start;
     background-color: var(--nav-paper);
     padding: 0.5rem 1rem;
     border-bottom: solid 0.5px rgba(0, 0, 0, 0.2);
     position: sticky;
     top: 0;
     z-index: 1001;
-    width: 50em;
-    margin:0 auto;
     color: var(--nav-pen);
     font-weight: 700;
 }
@@ -141,12 +151,47 @@ nav nav div a:is(:hover, :focus-visible) {
 }
 
 main {
+    grid-area: main;
     padding-left: 1rem;
     padding-right: 1rem;
-    flex: 1;
-    width: 50em;
-    margin:0 auto;
+    position:relative;
     background-color: var(--main-paper);
+}
+
+body > .site-content {
+    display: contents;
+}
+
+body::before,
+body > aside,
+.site-content > aside {
+    grid-area: aside;
+    background-color: var(--aside-paper);
+}
+
+/* Extend the margin background to pages without an aside grid item. */
+body::before {
+    content: "";
+    pointer-events: none;
+}
+
+/* The generated index still places its aside inside main. */
+main > aside {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: var(--aside-width);
+}
+
+main:has(> #index) > aside {
+    background: url('../img/aside.jpg') top center / 100% auto no-repeat;
+}
+
+body > aside > img,
+.site-content > aside > img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 main a {
@@ -155,16 +200,9 @@ main a {
 }
 
 footer {
-    background-color: #f5f5f5;
-    padding: 0;
-    border-top: solid 0.5px rgba(0, 0, 0, 0.2);
-    width: 50em;
-    margin: 0 auto;
-}
-
-footer {
+    grid-area: footer;
     background-color: var(--footer-paper);
-    padding: 0.5rem 2rem;
+    padding: 0.5rem 1rem;
     border-top: solid 0.5px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-wrap: wrap;
@@ -175,13 +213,13 @@ footer {
 
 footer div.footer-logos {
     display: flex;
-    gap: 3rem;
+    gap: 2.5rem;
     align-items: center;
     flex-wrap: wrap;
 }
 
 footer div.footer-logos img {
-    height: 3rem;
+    height: 2.5rem;
     width: auto;
     display: block;
     object-fit: contain;
@@ -189,7 +227,7 @@ footer div.footer-logos img {
 
 footer div.footer-meta {
     display: flex;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: center;
     font-size: 1rem;
     color: var(--footer-pen);
@@ -209,35 +247,69 @@ main h1, main h2, main h3, main h4, main h5 {
     text-align:center;
     font-weight:normal;
     padding:0;
+    text-indent:0;
 }
 
 main h1 {
-    margin: 1rem 0;
+    margin: 1.5rem 0;
     font-size: 2rem;
 }
 
 main h2 {
-    margin: 1rem 0;
+    margin: 1.2rem 0;
     font-size: 1.6rem;
 }
 
-main h3,
-main h4,
-main h5 {
-    margin-top: 15px;
+main h3 {
+    margin: 1rem 0 0.5rem 0;
+    font-size: 1.4rem;
+}
+main h4 {
+    margin: 1rem 0 0.5rem 0;
     font-size: 1.2rem;
-    margin-bottom: 1.5rem;
-    padding-left: 15px;
+}
+main h5 {
+    margin: 1rem 0 0.5rem 0;
+    font-size: 1rem;
 }
 
-main > p {
-    padding: 0 20px 0 20px;
+main p {
+    text-indent:1.5rem;
+    padding: 0 1.5rem;
     position: relative;
-    /* Explicit line-height, so that we can adjust content to be
-       "exactly one line higher" than it would be otherwise. */
     line-height: 1.5rem;
     text-align: justify;
     margin: 0;
+}
+
+main p:first-of-type {
+    text-indent:0;
+}
+
+main p.tei-bibl {
+    text-indent:-1.5em;
+    margin-left:1.5em;
+}
+
+main ul {
+    padding: 0 1.5rem 0 3rem;
+}
+
+main ul[data-type="listReference"] li::marker {
+    content: "☞ ";
+    font-size:1.5rem;
+    line-height:1rem;
+}
+
+main ul li {
+    text-align:justify;
+    margin:0;
+    padding:0;
+}
+
+main ul li[data-type="headList"] {
+    font-weight:bold;
+    list-style-image:none;
 }
 
 main table {
@@ -260,6 +332,7 @@ main table td {
 /* indent metamark inside footnote notes */
 
 .tei-note[data-type = "fn"] {
+    text-indent:-1rem;
     font-size: 0.9rem;
     line-height:1.25rem;
     display: block;
@@ -310,20 +383,28 @@ main table td {
 
 /* EDITORIAL MARKUP ------------------------------------ */
 
+code {
+    background-color:var(--editor-marker);
+    padding:0 0.2rem;
+}
+
 /* page beginnings outside of p */
 span.tei-pb {
+    text-indent:0;
     display: block;
-    margin: 25px 0 0 2px;
+    margin: 2rem 0 1rem 0;
+    padding:1rem 0 0 1rem;
     border-top:1px dotted var(--editor-pen);
 }
 /* page beginnings inside of p */
 p span.tei-pb {
-    margin-left:-1em;
+    margin-left:-1rem;
 }
 
 span.tei-pb > a {
     display: inline-block;
     position: relative;
+    color:var(--editor-pen);
 }
 
 span.tei-pb > a > img {
@@ -332,7 +413,7 @@ span.tei-pb > a > img {
     border:1px solid var(--editor-pen);
     border-radius: 0.35rem;
     top: 0;
-    left: 30em;
+    left: 33.3em;
     z-index: 10;
     pointer-events: none;
 }
@@ -353,7 +434,7 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
 /* corrections and sic */
 .tei-corr,
 .tei-sic {
-    background-color: var(--editor-mark);
+    background-color: var(--editor-marker);
     position: relative;
     cursor: pointer;
 }
@@ -528,9 +609,6 @@ span.tei-note.vertical.line[data-hand = "#FS3"] {
 
 /*######################### media screen < 850px ################################*/
 @media (min-width : 850px) and (max-width : 1150px) {
-    main {
-        margin: 0 10% 0 10%;
-    }
     main > p > span.tei-milestone[data-unit = "note"] {
         width: 20%;
     }
@@ -558,10 +636,6 @@ span.tei-note.vertical.line[data-hand = "#FS3"] {
         justify-content: flex-start;
     }
     main {
-        margin: 0 1rem 0 1rem;
-        flex: 1 1 auto;
-        width: 100%;
-        box-sizing: border-box;
         font-size: 0.8rem;
     }
     main > p > span.tei-milestone[data-unit = "note"] {

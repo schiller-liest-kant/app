@@ -40,57 +40,58 @@
 
         <!-- Schema.org Structured Data for SEO    -->
         <script type="application/ld+json">
-        {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Schiller liest Kant",
-        "description": "Schillers Lektüre der Critik der Urtheilskraft begleitet 
-        sein gesamtes philosophisches Schaffen der 1790er Jahre. 
-        Sein mit zahlreichen handschriftlichen Eintragungen 
-        versehenes Handexemplar stellt infolgedessen eine wichtige 
-        Quelle seiner Aneignung der Transzendentalphilosophie dar. 
-        Die vorliegende Edition präsentiert Schillers Lektüre in ihren 
-        verschiedenen Stadien und verortet diese in einem einleitenden 
-        Kommentar sowohl historisch als auch systematisch.",
-        "url": "https://EXAMPLE.com",
-        "inLanguage": "de",
-        "creator": {
-            "@type": "Person",
-            "name": "Niklas Sommer",
-            "identifier": "https://d-nb.info/gnd/143321307"
-        },
-        "creator": {
-            "@type": "Person",
-            "name": "Torsten Roeder",
-            "identifier": "https://d-nb.info/gnd/1084606364"
-        },
-        "creator": {
-            "@type": "Person",
-            "name": "Pia Geißel",
-            "identifier": "https://d-nb.info/gnd/1147142718"
+            {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Schiller liest Kant",
+            "description": "Schillers Lektüre der Critik der Urtheilskraft begleitet 
+            sein gesamtes philosophisches Schaffen der 1790er Jahre. 
+            Sein mit zahlreichen handschriftlichen Eintragungen 
+            versehenes Handexemplar stellt infolgedessen eine wichtige 
+            Quelle seiner Aneignung der Transzendentalphilosophie dar. 
+            Die vorliegende Edition präsentiert Schillers Lektüre in ihren 
+            verschiedenen Stadien und verortet diese in einem einleitenden 
+            Kommentar sowohl historisch als auch systematisch.",
+            "url": "https://EXAMPLE.com",
+            "inLanguage": "de",
+            "creator": {
+                "@type": "Person",
+                "name": "Niklas Sommer",
+                "identifier": "https://d-nb.info/gnd/143321307"
+            },
+            "creator": {
+                "@type": "Person",
+                "name": "Torsten Roeder",
+                "identifier": "https://d-nb.info/gnd/1084606364"
+            },
+            "creator": {
+                "@type": "Person",
+                "name": "Pia Geißel",
+                "identifier": "https://d-nb.info/gnd/1147142718"
+            }
         }
-    }
-    </script>
-
-        <!-- External CSS Stylesheet -->
+        </script>
         <link rel="stylesheet" href="css/style.css" />
     </head>
     <body>
+        <!-- static header -->
         <header>
             <img src="img/head200px.svg" alt="head" />
             <h1>Schillers Kant-Studien</h1>
-            <h2>Nach den Anmerkungen in seinem Handexemplar <br />der Kritik der Urteilskraft</h2>
+            <h2>Nach den Anmerkungen in seinem <br />Handexemplarder Kritik der Urteilskraft</h2>
         </header>
+        <!-- static navigation -->
         <nav id="nav-site">
-            <label>Schiller liest Kant</label>
+            <label>Menü</label>
             <div>
                 <a href="index.html">Startseite</a>
-                <a href="einleitung.html">Einführung</a>
+                <a href="einfuehrung.html">Einführung</a>
                 <a href="ku007.html">Edition</a>
                 <a href="distkant.html">Überblick</a>
                 <a href="dokumentation.html">Dokumentation</a>
             </div>
         </nav>
+        <!-- static navigation, edition pages only -->
         <nav id="nav-edition">
             <label>Edition</label>
             <div>
@@ -107,10 +108,14 @@
                 <a href="ku539.html">Druckfehler</a>
             </div>
         </nav>
-        <!-- page navigation will be placed here -->
+        <!-- dynamic page navigation -->
         <main>
-            <!-- content will be placed here -->
+            <!-- dynamic content -->
+            <aside>
+                <!-- just a plain area -->
+            </aside>
         </main>
+        <!-- static footer -->
         <footer>
             <div class="footer-logos" aria-hidden="true">
                 <a href="https://www.uni-jena.de" target="_blank"><img src="img/fsu.png"
@@ -123,7 +128,7 @@
             <div class="footer-meta">
                 <a href="datenschutz.html">Datenschutz</a>
                 <a href="impressum.html">Impressum</a>
-                <a href="copyright.html">© 2026</a>
+                <a href="copyright.html">CC BY-SA 2026</a>
             </div>
         </footer>
         <button id="button-up" title="nach oben" aria-label="nach oben"></button>
