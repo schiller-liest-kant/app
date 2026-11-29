@@ -12,17 +12,17 @@
 			<xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;&#xa;</xsl:text>
 			<html xmlns="http://www.w3.org/1999/xhtml">
 				<head>
-					<title>Schiller liest Kant auf Distanz</title>
+					<title>Schiller liest Kant - <xsl:value-of select="*:title"/></title>
 					<xsl:sequence select="$frame/*:html/*:head/*:meta"/>
 					<xsl:sequence select="$frame/*:html/*:head/*:link"/>
 				</head>
 				<body>
 					<xsl:text>&#xa;</xsl:text>
-					<xsl:sequence select="$frame/*:html/*:body/*:script"/>
+					<xsl:sequence select="$frame/*:html/*:body/*:header"/>
 					<xsl:text>&#xa;</xsl:text>
-					<xsl:sequence select="$frame/*:html/*:body/*:nav"/>
-					<xsl:text>&#xa;</xsl:text>
-					<nav id="nav-page"/>
+					<nav>
+						<xsl:sequence select="$frame/*:html/*:body/*:nav[@id = 'nav-site']"/>
+					</nav>
 					<main>
 						<div>
 							<xsl:call-template name="allPages"/>
@@ -33,8 +33,9 @@
 					</main>
 					<xsl:text>&#xa;</xsl:text>
 					<xsl:sequence select="$frame/*:html/*:body/*:footer"/>
+					<xsl:text>&#xa;</xsl:text>
+					<xsl:sequence select="$frame/*:html/*:body/*:script"/>
 				</body>
-				<xsl:sequence select="$frame/*:html/*:body/*:script"/>
 			</html>
 		</xsl:result-document>
 	</xsl:template>
