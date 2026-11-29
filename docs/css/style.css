@@ -26,6 +26,7 @@
 :root {
     --site-width: 52rem;
     --aside-width: 20rem;
+    --main-width: calc(var(--site-width) - var(--aside-width));
     --aside-paper: color-mix(in srgb, var(--main-paper) 60%, white);
 }
 
@@ -36,7 +37,7 @@ body {
         "nav    nav"
         "main   aside"
         "footer footer";
-    grid-template-columns: calc(var(--site-width) - var(--aside-width)) var(--aside-width);
+    grid-template-columns: var(--main-width) var(--aside-width);
     grid-template-rows: auto auto 1fr auto;
     justify-content: center;
     min-width: var(--site-width);
@@ -151,12 +152,18 @@ nav nav div a:is(:hover, :focus-visible) {
 }
 
 main {
+    --main-padding-start: 1rem;
+    --main-padding-end: 1rem;
+    --paragraph-padding: 1.5rem;
     grid-area: main;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-inline: var(--main-padding-start) var(--main-padding-end);
     padding-block-end: 2em;
     position:relative;
     background-color: var(--main-paper);
+}
+
+main:has(.tei-pb) {
+    --main-padding-start: 1.5rem;
 }
 
 body > .site-content {
@@ -244,7 +251,7 @@ footer div.footer-meta a {
 /* BASE TEXT ------------------------------------------- */
 
 main h1, main h2, main h3, main h4, main h5 {
-    width:30rem;
+    width: 100%;
     text-align:center;
     font-weight:normal;
     padding:0;
@@ -275,8 +282,9 @@ main h5 {
 }
 
 main p {
+    --line-number-inset: 0;
     text-indent:1.5rem;
-    padding: 0 1.5rem;
+    padding: 0 var(--paragraph-padding);
     position: relative;
     line-height: 1.5rem;
     text-align: justify;
@@ -338,19 +346,40 @@ main table td {
     padding: 0.5rem;
 }
 
+/* The landscape table and its page marker span both grid tracks. */
+.tei-table.rotated,
+.tei-pb.rotated {
+    box-sizing: border-box;
+    inline-size: calc(var(--site-width) - var(--main-padding-start) - var(--main-padding-end));
+    background-color: var(--main-paper);
+    z-index: 1;
+}
+
+.tei-table.rotated {
+    display: table;
+    position: relative;
+    white-space: normal;
+}
+
+.tei-pb.rotated {
+    z-index: 2;
+}
+
 .tei-metamark {
     display: inline-block;
 }
 
-/* indent metamark inside footnote notes */
-
+/* Indent the opening line that contains the footnote symbol. */
 .tei-note[data-type = "fn"] {
-    text-indent:-1rem;
-    font-size: 0.9rem;
+    text-indent: 0;
+    font-size: 0.9em;
     line-height:1.25rem;
     display: block;
-    padding-left: 1.5rem;
     margin-top: 1rem;
+}
+
+.tei-note[data-type = "fn"]:not([data-prev]):has(> .tei-metamark) {
+    text-indent: 0.5rem;
 }
 
 /* get rid of the line feed caused by lb*/
@@ -379,7 +408,7 @@ main table td {
 
 /* slightly larger */
 .tei-hi.ls {
-    font-size: 1.17rem;
+    font-size: 117%;
     font-style: normal;
 }
 
@@ -401,47 +430,57 @@ code {
     padding:0 0.2rem;
 }
 
-/* page beginnings outside of p */
+/* Page markers share the left edge of the paragraph text. */
 span.tei-pb {
-    text-indent:0;
     display: block;
-    margin: 2rem 0 1rem 0;
-    padding:1rem 0 0 1rem;
-    border-top:1px dotted var(--editor-pen);
+    position: relative;
+    margin-block: 2rem 1rem;
+    padding-block-start: 1rem;
+    padding-inline-start: var(--paragraph-padding);
+    border-top: 1px dotted var(--editor-pen);
+    text-indent: 0;
+    text-align: start;
+    text-align-last: start;
 }
-/* page beginnings inside of p */
+
 p span.tei-pb {
-    margin-left:-1rem;
+    margin-inline: calc(-1 * var(--paragraph-padding));
 }
 
 span.tei-pb > a {
     display: inline-block;
-    position: relative;
     color:var(--editor-pen);
 }
 
 span.tei-pb > a > img {
     display: none;
     position: absolute;
+    box-sizing: border-box;
+    max-inline-size: var(--aside-width);
     border:1px solid var(--editor-pen);
     border-radius: 0.35rem;
-    top: 0;
-    left: 33.3em;
+    inset-block-start: 1rem;
+    inset-inline-start: calc(var(--main-width) + var(--aside-width) / 2 - var(--main-padding-start));
+    translate: -50%;
     z-index: 10;
     pointer-events: none;
 }
 
-span.tei-pb > a:hover > img {
+span.tei-pb > a:is(:hover, :focus-visible) > img,
+span.tei-pb > a:is(:hover, :focus-visible)::after {
     display: block;
 }
 
 /* line beginnings */
-span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
+main .tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     content: attr(data-n);
-    margin-left: -1.2rem;
-    width:1.2rem;
+    position: absolute;
+    inset-inline-start: var(--line-number-inset, var(--main-padding-start));
+    text-indent: 0;
+    text-align: start;
     color: var(--editor-pen);
     font-size: 10px;
+    pointer-events: none;
 }
 
 /* corrections and sic */
@@ -452,7 +491,8 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     cursor: pointer;
 }
 
-.tei-hover-box {
+.tei-hover-box,
+span.tei-pb > a::after {
     display: none;
     position: absolute;
     left: 0;
@@ -468,6 +508,12 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     z-index: 1000;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     margin-top: 2px;
+}
+
+span.tei-pb > a::after {
+    content: "Digitalisat beim DLA Marbach öffnen";
+    inset-inline-start: var(--paragraph-padding);
+    pointer-events: none;
 }
 
 .tei-corr:hover .tei-hover-box,
