@@ -268,3 +268,53 @@ document.querySelectorAll('.tei-corr, .tei-sic').forEach(function(span) {
     span.appendChild(box);
   }
 });
+
+// Draw the reference paths provided by the reading-map transformation.
+(() => {
+    const canvas = document.getElementById("reading-map-canvas");
+    const paths = document.getElementById("reading-map-paths");
+    const context = canvas?.getContext("2d");
+    if (!context || !paths) return;
+
+    const style = getComputedStyle(canvas);
+    const edges = Array.from(paths.content.children, ({ dataset }) => ({
+        from: dataset.from,
+        to: dataset.to,
+        path: new Path2D(dataset.path),
+        x: Number(dataset.x),
+        y: Number(dataset.y),
+        color: style.getPropertyValue(`--${dataset.hand}`).trim()
+    }));
+    const width = canvas.width;
+    const height = canvas.height;
+    const density = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+
+    function draw(page) {
+        context.clearRect(0, 0, width, height);
+        for (const edge of edges) {
+            const highlighted = page === edge.from || page === edge.to;
+            context.globalAlpha = page ? (highlighted ? 0.95 : 0.12) : 0.4;
+            context.strokeStyle = edge.color;
+            context.lineWidth = highlighted ? 1.5 : 0.85;
+            context.stroke(edge.path);
+        }
+        for (const edge of edges) {
+            const highlighted = page === edge.from || page === edge.to;
+            context.globalAlpha = page && !highlighted ? 0.25 : 0.95;
+            context.fillStyle = edge.color;
+            context.beginPath();
+            context.arc(edge.x, edge.y, highlighted ? 2 : 1.5, 0, 2 * Math.PI);
+            context.fill();
+        }
+    }
+
+    canvas.hidden = false;
+    draw();
+    canvas.parentElement.addEventListener("pointerover", event => {
+        draw(event.target.closest("[data-map-page]")?.dataset.mapPage);
+    });
+    canvas.parentElement.addEventListener("pointerleave", () => draw());
+})();

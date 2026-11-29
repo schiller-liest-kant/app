@@ -722,6 +722,118 @@ span.tei-note[data-hand = "#FS3"],
     text-decoration: underline double;
 }
 
+/* READING MAP AND ANNOTATION TABLE --------------------- */
+
+.reading-overview {
+    grid-column: 1 / -1;
+}
+
+.reading-map {
+    margin: 1rem 0 2rem;
+}
+
+.reading-map figcaption p {
+    padding: 0;
+    text-align: center;
+}
+
+main .reading-map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.reading-map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.reading-map-legend li::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--reading-ink);
+}
+
+.reading-map-legend [data-hand="FS1"] { --reading-ink: var(--fs1); }
+.reading-map-legend [data-hand="FS2"] { --reading-ink: var(--fs2); }
+.reading-map-legend [data-hand="FS3"] { --reading-ink: var(--fs3); }
+
+.reading-map-plot {
+    position: relative;
+    aspect-ratio: var(--map-width) / var(--map-height);
+}
+
+.reading-map-plot > :is(.reading-map-label, .reading-map-tile) {
+    position: absolute;
+    inset-inline-start: calc(var(--map-x) * 100% / var(--map-width));
+    inset-block-start: calc(var(--map-y) * 100% / var(--map-height));
+}
+
+.reading-map-label {
+    --map-x: var(--map-padding);
+    inline-size: calc(var(--map-label-width) * 100% / var(--map-width));
+    color: var(--nav-pen);
+    font-size: 0.8125rem;
+    line-height: 1.15;
+}
+
+.reading-map-tile {
+    box-sizing: border-box;
+    inline-size: calc(var(--map-tile-width) * 100% / var(--map-width));
+    block-size: calc(var(--map-tile-height) * 100% / var(--map-height));
+    border: 1px solid rgba(31, 42, 68, 0.29);
+    background: var(--map-hatch, none) var(--main-paper);
+}
+
+.reading-map-tile:is(:hover, :focus-visible) {
+    border-color: var(--nav-pen);
+}
+
+#reading-map-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.reading-map-index > summary {
+    color: var(--main-link);
+    cursor: pointer;
+}
+
+main :is(.reading-map-pages, .reading-map-references) {
+    list-style: none;
+    padding: 0;
+}
+
+.reading-map-pages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem 1rem;
+}
+
+.reading-map-index li {
+    text-align: start;
+}
+
+.reading-map-page-count,
+.reading-map-references {
+    font-size: 0.85em;
+}
+
+.reading-map-page-count {
+    margin-inline-start: 0.35rem;
+}
+
+.reading-note-table table {
+    width: 100%;
+}
+
 /* LANDING PAGE ---------------------------------------- */
 
 main:has(> #index) > aside {
