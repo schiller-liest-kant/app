@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" rendition="tei:teisimple">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>Schillers Kant-Studien</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher>
+					<orgName>Universität Jena</orgName>
+				</publisher>
+				<pubPlace>
+					<placeName>Jena</placeName>
+				</pubPlace>
+				<date when-iso="2026-28-02">April 2026</date>
+				<availability>
+					<p>Creative Commons Attribution-ShareAlike (CC BY-SA)</p>
+				</availability>
+			</publicationStmt>
+			<sourceDesc>
+				<p>General website material</p>
+			</sourceDesc>
+		</fileDesc>
+	</teiHeader>
+	<text>
+		<body>
+			<div xml:id="index">
+				<div>
+					<head>Friedrich Schiller liest Immanuel Kant</head>
+					<p>Schillers Lektüre der Critik der Urtheilskraft begleitet sein gesamtes philosophisches Schaffen
+						der 1790er Jahre. Sein mit zahlreichen handschriftlichen Eintragungen versehenes Handexemplar
+						stellt infolgedessen eine wichtige Quelle seiner Aneignung der Transzendentalphilosophie dar.
+						Die vorliegende Edition präsentiert Schillers Lektüre in ihren verschiedenen Stadien und
+						verortet diese in einem einleitenden Kommentar sowohl historisch als auch systematisch.</p>
+				</div>
+				<div>
+					<list type="listReference">
+						<item><ref target="ku007">Digitale Edition</ref> von Schillers Handexemplar</item>
+						<item><ref target="praefatio">Praefatio</ref> von Dr. Niklas Sommer</item>
+						<item><ref target="https://digital.dla-marbach.de/viewer/!image/AU00388814">Digitalisiertes Original</ref> des DLA Marbach</item>
+						<item><ref target="distkant">Überblick</ref> aller handschriftlichen Eintragungen</item>
+						<item><ref target="dokumentation">Dokumentation</ref> der Textkodierung</item>
+					</list>
+				</div>
+			</div>
+			<div xml:id="impressum">
+				<head>Impressum</head>
+				<p>Angaben gemäß § 5 TMG</p>
+				<div>
+					<head>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</head>
+					<p xml:space="preserve">
+						<lb/>Univ.-Prof. Dr. Andrea Marlen Esser (Projektleitung)
+						<lb/>Universität Jena</p>
+				</div>
+				<div>
+					<head>Edition und Einleitung</head>
+					<p xml:space="preserve">
+						<lb/>Dr. Niklas Sommer</p>
+				</div>
+				<div>
+					<head>Digitale Ausgabe</head>
+					<p xml:space="preserve">
+						<lb/>Dr. Torsten Roeder
+						<lb/>Pia Geißel</p>
+				</div>
+			</div>
+			<div xml:id="copyright">
+				<head>Urheberrecht und Lizenzen</head>
+				<div>
+					<p>Die auf dieser Website bereitgestellten Inhalte unterliegen, soweit nicht anders angegeben, dem
+						Urheberrecht.</p>
+				</div>
+				<div>
+					<head>Digitale Edition (TEI-XML)</head>
+					<p>Die digitale Edition steht unter der Lizenz Creative Commons Attribution-ShareAlike (CC BY-SA)
+						und basiert teilweise auf Daten des Deutschen Textarchivs (CC BY-SA).</p>
+				</div>
+				<div>
+					<head>Einführungstexte</head>
+					<p>Der Einführungstext von Niklas Sommer steht, sofern nicht anders gekennzeichnet, unter der Lizenz
+						Creative Commons Attribution-ShareAlike (CC BY-SA).</p>
+				</div>
+				<div>
+					<head>Digitalisate</head>
+					<p>Die eingebundenen Digitalisate werden über externe Schnittstellen (IIIF) bereitgestellt und
+						stammen aus Beständen des Deutschen Literaturarchivs Marbach. Sie sind als gemeinfrei (CC0)
+						gekennzeichnet.</p>
+				</div>
+			</div>
+			<div xml:id="datenschutz">
+				<head>Datenschutzerklärung</head>
+				<div>
+					<head>Verantwortlicher</head>
+					<p xml:space="preserve">
+						<lb/>Dr. Niklas Sommer
+						<lb/>Universität Jena</p>
+				</div>
+				<div>
+					<head>Allgemeines</head>
+					<p>Diese Website stellt ausschließlich statische Inhalte bereit. Es werden keine Cookies sowie keine
+						Tracking- oder Analyse-Tools verwendet.</p>
+				</div>
+				<div>
+					<head>Server-Logfiles</head>
+					<p>Beim Aufruf der Website werden durch den Hosting-Anbieter automatisch Informationen erfasst (z.
+						B. IP-Adresse, Datum und Uhrzeit, angeforderte Seite, Browserinformationen). Diese Daten sind
+						technisch erforderlich, um die Website bereitzustellen und die Systemsicherheit zu
+						gewährleisten.</p>
+				</div>
+				<div>
+					<head>Rechtsgrundlage</head>
+					<p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an
+						der technisch fehlerfreien und sicheren Bereitstellung der Website).</p>
+				</div>
+				<div>
+					<head>Hosting</head>
+					<p>Die Website wird bei einem externen Dienstleister mit Serverstandort in Deutschland gehostet. Es
+						besteht ein Vertrag zur Auftragsverarbeitung gemäß Art. 28 DSGVO.</p>
+				</div>
+				<div>
+					<head>Speicherdauer</head>
+					<p>Die erhobenen Daten werden nur so lange gespeichert, wie dies zur Bereitstellung der Website und
+						zur Gewährleistung der IT-Sicherheit erforderlich ist (in der Regel wenige Tage).</p>
+				</div>
+				<div>
+					<head>Ihre Rechte</head>
+					<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung sowie
+						Widerspruch gegen die Verarbeitung Ihrer Daten. Zudem besteht ein Beschwerderecht bei einer
+						Datenschutzaufsichtsbehörde.</p>
+				</div>
+			</div>
+		</body>
+	</text>
+</TEI>

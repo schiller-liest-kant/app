@@ -154,6 +154,7 @@ main {
     grid-area: main;
     padding-left: 1rem;
     padding-right: 1rem;
+    padding-block-end: 2em;
     position:relative;
     background-color: var(--main-paper);
 }
@@ -280,6 +281,18 @@ main p {
     line-height: 1.5rem;
     text-align: justify;
     margin: 0;
+}
+
+/* Justify the original lines, including those before a hard line break. */
+.tei-justify-lines {
+    text-align: justify;
+    text-align-last: justify;
+}
+
+.tei-final-line {
+    display: block;
+    text-indent: 0;
+    text-align-last: start;
 }
 
 main p:first-of-type {
@@ -467,7 +480,8 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     display: block;
     line-height: normal;
     font-size: 0.8em;
-    text-align: left;
+    text-align: justify;
+    text-align-last: start;
     color: var(--main-pen);
 }
 
@@ -520,6 +534,27 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     content: "▾ ";
 }
 
+.margin-note-labels > :is(.tei-note, .margin-annotation-toggle) {
+    position: relative;
+}
+
+.annotation-tooltip {
+    pointer-events: none;
+}
+
+.margin-note-labels > :is(.tei-note, .margin-annotation-toggle):is(:hover, :focus-visible) > .annotation-tooltip {
+    display: block;
+}
+
+.margin-annotation-toggle > .annotation-tooltip::before {
+    content: "Verweisstelle öffnen";
+    display: block;
+}
+
+.margin-annotation-toggle[aria-expanded="true"] > .annotation-tooltip::before {
+    content: "Verweisstelle schließen";
+}
+
 .margin-footnote-toggle {
     padding-inline: 0.15em;
     font-size: 0.72em;
@@ -535,13 +570,15 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
 .margin-note-text {
     margin-block: 0.25rem 0.5rem;
     padding-inline-start: 0.6rem;
-    border-inline-start: 1px solid var(--editor-marker);
+    text-align: justify;
+    text-align-last: start;
 }
 
 .margin-footnote-label {
     display: block;
     margin-block-end: 0.25rem;
     color: var(--editor-pen);
+    text-align: start;
 }
 
 .margin-note-text > .tei-note {
@@ -567,7 +604,10 @@ span.tei-lb:is([data-n$="0"], [data-n$="5"])::after {
 .margin-line {
     position: absolute;
     inset-inline-start: 0.35rem;
+    box-sizing: border-box;
+    inline-size: 0.25rem;
     border-inline-start: 2px solid currentColor;
+    pointer-events: auto;
 }
 
 .margin-line[data-side="right"] {

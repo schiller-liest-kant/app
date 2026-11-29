@@ -67,10 +67,10 @@
 					<source ref="KU.Druckfehler"/>
 				</div>
 			</xsl:when>
-			<xsl:when test="$filename = 'slk-einfuehrung.xml'">
-				<div filename="einfuehrung">
+			<xsl:when test="$filename = 'slk-praefatio.xml'">
+				<div filename="praefatio">
 					<title>Schillers Kant-Studien</title>
-					<source ref="Schillers_Kant-Studien"/>
+					<source ref="Praefatio"/>
 				</div>
 			</xsl:when>
 			<xsl:when test="$filename = 'slk-site.xml'">
@@ -344,8 +344,7 @@
 	<!-- KU: table p. 61; overview -->
 
 	<xsl:template match="table">
-		<!-- no attributes -->
-		<table>
+		<table class="tei-table{if(@rend)then' 'else''}{@rend}">
 			<xsl:apply-templates/>
 		</table>
 	</xsl:template>
@@ -393,13 +392,11 @@
 		<!-- @n page number as indicated -->
 		<!-- @facs corresponds to library images -->
 		<!-- @resp indicates transcriber -->
-		<span class="tei-pb">
+		<span class="tei-pb{if(@rend)then' 'else''}{@rend}">
 			<xsl:attribute name="id" select="@xml:id"/>
 			<xsl:attribute name="data-resp" select="@resp"/>
 			<a href="https://digital.dla-marbach.de/viewer/image/AU00388814/{@facs}" target="_blank">
-				<xsl:text>‹</xsl:text>
 				<xsl:value-of select="@n"/>
-				<xsl:text>›</xsl:text>
 				<img
 					src="https://digital.dla-marbach.de/viewer/api/v1/records/AU00388814/files/images/AU00388814_0{@facs}.tif/full/240,/0/default.jpg"
 					alt="Seite {@n} (DLA Marbach, Scan Nr. {@facs})" loading="lazy"

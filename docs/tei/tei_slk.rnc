@@ -1,0 +1,4917 @@
+namespace a = "http://relaxng.org/ns/compatibility/annotations/1.0"
+namespace ns1 = "http://www.w3.org/1999/xhtml"
+namespace rng = "http://relaxng.org/ns/structure/1.0"
+namespace sch = "http://purl.oclc.org/dsdl/schematron"
+default namespace tei = "http://www.tei-c.org/ns/1.0"
+namespace teix = "http://www.tei-c.org/ns/Examples"
+namespace xi = "http://www.w3.org/2001/XInclude"
+namespace xlink = "http://www.w3.org/1999/xlink"
+
+# Schema generated from ODD source 2025-12-02T10:29:23Z. . 
+# TEI Edition: P5 Version 4.10.2. Last updated on 4th September 2025, revision bcfa98f42 
+# TEI Edition Location: https://www.tei-c.org/Vault/P5/4.10.2/ 
+#
+
+# This material is dual-licensed.
+# [http://creativecommons.org/licenses/by-sa/3.0/] Distributed under a Creative Commons Attribution-ShareAlike 3.0 Unported License  [http://www.opensource.org/licenses/BSD-2-Clause] Copyright 2013 TEI Consortium. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. This software is provided by the copyright holders and contributors "as is" and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright holder or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage. TEI material can be licensed differently depending on the use you intend to make of it. Hence it is made available under both the CC+BY and BSD-2 licences. The CC+BY licence is generally appropriate for usages which treat TEI content as data or documentation. The BSD-2 licence is generally appropriate for usage of TEI content in a software environment. For further information or clarification, please contact the  TEI Consortium .
+tei_macro.paraContent = (text | tei_model.paraPart)*
+tei_macro.limitedContent =
+  (text | tei_model.limitedPhrase | tei_model.inter)*
+tei_macro.phraseSeq =
+  (text
+   | tei_model.gLike
+   | tei_model.attributable
+   | tei_model.phrase
+   | tei_model.global)*
+tei_macro.phraseSeq.limited =
+  (text | tei_model.limitedPhrase | tei_model.global)*
+tei_macro.specialPara =
+  (text
+   | tei_model.gLike
+   | tei_model.phrase
+   | tei_model.inter
+   | tei_model.divPart
+   | tei_model.global)*
+anyElement_egXML_1 =
+  element * - (tei:* | teix:egXML) {
+    attribute * { text }*,
+    (text | anyElement_egXML_1)*
+  }
+anyElement_content_2 =
+  element * - (tei:* | teix:egXML) {
+    attribute * { text }*,
+    (text | anyElement_content_2)*
+  }
+  >> sch:pattern [
+       id = "d10188302e39592-constraint"
+       "\x{a}" ~
+       "         "
+       sch:rule [
+         context = "tei:content"
+         "\x{a}" ~
+         "            "
+         sch:report [
+           test =
+             "descendant::*[not(namespace-uri(.) =               ('http://relaxng.org/ns/compatibility/annotations/1.0', 'http://relaxng.org/ns/structure/1.0', 'http://www.tei-c.org/ns/1.0'))]"
+           "content descendants must be in the\x{a}" ~
+           "              namespaces\x{a}" ~
+           "              'http://relaxng.org/ns/compatibility/annotations/1.0', 'http://relaxng.org/ns/structure/1.0', 'http://www.tei-c.org/ns/1.0'"
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+       "\x{a}" ~
+       "      "
+     ]
+anyElement_constraintDecl_3 =
+  element * - (tei:* | teix:egXML) {
+    attribute * { text }*,
+    (text | anyElement_constraintDecl_3)*
+  }
+anyElement_constraint_4 =
+  element * - (tei:* | teix:egXML) {
+    attribute * { text }*,
+    (text | anyElement_constraint_4)*
+  }
+tei_att.anchoring.attributes =
+  tei_att.anchoring.attribute.anchored,
+  tei_att.anchoring.attribute.targetEnd
+tei_att.anchoring.attribute.anchored =
+  
+  ## (anchored) indicates whether the copy text shows the exact place of reference for the note.
+  [ a:defaultValue = "true" ] attribute anchored { xsd:boolean }?
+tei_att.anchoring.attribute.targetEnd =
+  
+  ## (target end) points to the end of the span to which the note is attached, if the note is not embedded in the text at that point.
+  attribute targetEnd {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.breaking.attributes = tei_att.breaking.attribute.break
+tei_att.breaking.attribute.break =
+  
+  ## indicates whether or not the element bearing this attribute should be considered to mark the end of an orthographic token in the same way as whitespace.
+  attribute break {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.canonical.attributes =
+  tei_att.canonical.attribute.key, tei_att.canonical.attribute.ref
+tei_att.canonical.attribute.key =
+  
+  ## provides an externally-defined means of identifying the entity (or entities) being named, using a coded value of some kind.
+  attribute key { xsd:string }?
+tei_att.canonical.attribute.ref =
+  
+  ## (reference) provides an explicit means of locating a full definition or identity for the entity being named by means of one or more URIs.
+  attribute ref {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.citing.attributes =
+  tei_att.citing.attribute.unit,
+  tei_att.citing.attribute.from,
+  tei_att.citing.attribute.to
+tei_att.citing.attribute.unit =
+  
+  ## identifies the unit of information conveyed by the element.
+  ## Suggested values include: 1] volume (volume); 2] issue; 3] page (page); 4] line; 5] chapter (chapter); 6] part; 7] column; 8] entry
+  attribute unit {
+    
+    ## (volume) the element contains a volume number.
+    "volume"
+    | 
+      ## the element contains an issue number, or volume and issue numbers.
+      "issue"
+    | 
+      ## (page) the element contains a page number or page range.
+      "page"
+    | 
+      ## the element contains a line number or line range.
+      "line"
+    | 
+      ## (chapter) the element contains a chapter indication (number and/or title)
+      "chapter"
+    | 
+      ## the element identifies a part of a book or collection.
+      "part"
+    | 
+      ## the element identifies a column.
+      "column"
+    | 
+      ## the element identifies an entry number or label in a list of entries.
+      "entry"
+    | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.citing.attribute.from =
+  [
+    a:documentation [
+      "specifies the starting point of the range of units indicated by the "
+      ns1:code [ "@unit" ]
+      " attribute."
+    ]
+  ]
+  attribute from {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.citing.attribute.to =
+  [
+    a:documentation [
+      "specifies the end-point of the range of units indicated by the "
+      ns1:code [ "@unit" ]
+      " attribute."
+    ]
+  ]
+  attribute to {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.datable.w3c.attributes =
+  tei_att.datable.w3c.attribute.when,
+  tei_att.datable.w3c.attribute.notBefore,
+  tei_att.datable.w3c.attribute.notAfter,
+  tei_att.datable.w3c.attribute.from,
+  tei_att.datable.w3c.attribute.to
+tei_att.datable.w3c.attribute.when =
+  
+  ## supplies the value of the date or time in a standard form, e.g. yyyy-mm-dd.
+  attribute when {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+  }?
+tei_att.datable.w3c.attribute.notBefore =
+  
+  ## specifies the earliest possible date for the event in standard form, e.g. yyyy-mm-dd.
+  attribute notBefore {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+  }?
+tei_att.datable.w3c.attribute.notAfter =
+  
+  ## specifies the latest possible date for the event in standard form, e.g. yyyy-mm-dd.
+  attribute notAfter {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+  }?
+tei_att.datable.w3c.attribute.from =
+  
+  ## indicates the starting point of the period in standard form, e.g. yyyy-mm-dd.
+  attribute from {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+  }?
+tei_att.datable.w3c.attribute.to =
+  
+  ## indicates the ending point of the period in standard form, e.g. yyyy-mm-dd.
+  attribute to {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+  }?
+sch:pattern [
+  id = "tei_slk-att.datable.w3c-att-datable-w3c-when-constraint-rule-1"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[@when]"
+    "\x{a}" ~
+    "         "
+    sch:report [
+      role = "nonfatal"
+      test = "@notBefore|@notAfter|@from|@to"
+      "The @when attribute cannot be used with any other att.datable.w3c attributes."
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+sch:pattern [
+  id = "tei_slk-att.datable.w3c-att-datable-w3c-from-constraint-rule-2"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[@from]"
+    "\x{a}" ~
+    "         "
+    sch:report [
+      role = "nonfatal"
+      test = "@notBefore"
+      "The @from and @notBefore attributes cannot be used together."
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+sch:pattern [
+  id = "tei_slk-att.datable.w3c-att-datable-w3c-to-constraint-rule-3"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[@to]"
+    "\x{a}" ~
+    "         "
+    sch:report [
+      role = "nonfatal"
+      test = "@notAfter"
+      "The @to and @notAfter attributes cannot be used together."
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+tei_att.docStatus.attributes = tei_att.docStatus.attribute.status
+tei_att.docStatus.attribute.status =
+  
+  ## describes the status of a document either currently or, when associated with a dated element, at the time indicated.
+  ## Sample values include: 1] approved; 2] candidate; 3] cleared; 4] deprecated; 5] draft; 6] embargoed; 7] expired; 8] frozen; 9] galley; 10] proposed; 11] published; 12] recommendation; 13] submitted; 14] unfinished; 15] withdrawn
+  [ a:defaultValue = "draft" ]
+  attribute status {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.global.rendition.attributes =
+  tei_att.global.rendition.attribute.rend,
+  tei_att.global.rendition.attribute.style,
+  tei_att.global.rendition.attribute.rendition
+tei_att.global.rendition.attribute.rend =
+  
+  ## (rendition) indicates how the element in question was rendered or presented in the source text.
+  attribute rend {
+    list {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+    }
+  }?
+tei_att.global.rendition.attribute.style =
+  
+  ## contains an expression in some formal style definition language which defines the rendering or presentation used for this element in the source text.
+  attribute style { xsd:string }?
+tei_att.global.rendition.attribute.rendition =
+  
+  ## points to a description of the rendering or presentation used for this element in the source text.
+  attribute rendition {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.global.responsibility.attributes =
+  tei_att.global.responsibility.attribute.cert,
+  tei_att.global.responsibility.attribute.resp
+tei_att.global.responsibility.attribute.cert =
+  
+  ## (certainty) signifies the degree of certainty associated with the intervention or interpretation.
+  attribute cert {
+    xsd:double { minInclusive = "0" maxInclusive = "1" }
+    | (
+       ##
+       "high"
+       | 
+         ##
+         "medium"
+       | 
+         ##
+         "low"
+       | 
+         ##
+         "unknown")
+  }?
+tei_att.global.responsibility.attribute.resp =
+  
+  ## (responsible party) indicates the agency responsible for the intervention or interpretation, for example an editor or transcriber.
+  attribute resp {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.placement.attributes = tei_att.placement.attribute.place
+tei_att.placement.attribute.place =
+  
+  ## specifies where this item is placed.
+  ## Suggested values include: 1] top; 2] bottom; 3] margin; 4] opposite; 5] overleaf; 6] above; 7] right; 8] below; 9] left; 10] end; 11] inline; 12] inspace
+  attribute place {
+    list {
+      (
+       ## at the top of the page
+       "top"
+       | 
+         ## at the foot of the page
+         "bottom"
+       | 
+         ## in the margin (left, right, or both)
+         "margin"
+       | 
+         ## on the opposite, i.e. facing, page
+         "opposite"
+       | 
+         ## on the other side of the leaf
+         "overleaf"
+       | 
+         ## above the line
+         "above"
+       | 
+         ## to the right, e.g. to the right of a vertical line of text, or to the right of a figure
+         "right"
+       | 
+         ## below the line
+         "below"
+       | 
+         ## to the left, e.g. to the left of a vertical line of text, or to the left of a figure
+         "left"
+       | 
+         ## at the end of e.g. chapter or volume.
+         "end"
+       | 
+         ## within the body of the text.
+         "inline"
+       | 
+         ## in a predefined space, for example left by an earlier scribe.
+         "inspace"
+       | xsd:token { pattern = "[^\p{C}\p{Z}]+" })+
+    }
+  }?
+tei_att.pointing.attributes =
+  tei_att.pointing.attribute.targetLang,
+  tei_att.pointing.attribute.target,
+  tei_att.pointing.attribute.evaluate
+tei_att.pointing.attribute.targetLang =
+  [
+    a:documentation [
+      "specifies the language of the content to be found at the destination referenced by "
+      ns1:code [ "@target" ]
+      ", using a language tag generated according to "
+      ns1:a [
+        href = "http://www.rfc-editor.org/rfc/bcp/bcp47.txt"
+        "BCP 47"
+      ]
+      "."
+    ]
+  ]
+  attribute targetLang {
+    xsd:language
+    | (
+       ##
+       "")
+  }?
+sch:pattern [
+  id = "tei_slk-att.pointing-targetLang-targetLang-constraint-rule-4"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[not(self::tei:schemaSpec)][@targetLang]"
+    "\x{a}" ~
+    "         "
+    sch:assert [
+      test = "@target"
+      "@targetLang should only be used on "
+      sch:name [ ]
+      " if @target is specified."
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+tei_att.pointing.attribute.target =
+  
+  ## specifies the destination of the reference by supplying one or more URI References.
+  attribute target {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.pointing.attribute.evaluate =
+  
+  ## (evaluate) specifies the intended meaning when the target of a pointer is itself a pointer.
+  attribute evaluate {
+    
+    ## if the element pointed to is itself a pointer, then the target of that pointer will be taken, and so on, until an element is found which is not a pointer.
+    "all"
+    | 
+      ## if the element pointed to is itself a pointer, then its target (whether a pointer or not) is taken as the target of this pointer.
+      "one"
+    | 
+      ## no further evaluation of targets is carried out beyond that needed to find the element specified in the pointer's target.
+      "none"
+  }?
+tei_att.resourced.attributes = tei_att.resourced.attribute.url
+tei_att.resourced.attribute.url =
+  
+  ## (uniform resource locator) specifies the URL from which the media concerned may be obtained.
+  attribute url {
+    xsd:anyURI { pattern = "\S+" }
+  }
+tei_att.styleDef.attributes =
+  tei_att.styleDef.attribute.scheme,
+  tei_att.styleDef.attribute.schemeVersion
+tei_att.styleDef.attribute.scheme =
+  
+  ## identifies the language used to describe the rendition.
+  attribute scheme {
+    
+    ## Cascading Stylesheet Language
+    "css"
+    | 
+      ## Extensible Stylesheet Language Formatting Objects
+      "xslfo"
+    | 
+      ## Informal free text description
+      "free"
+    | 
+      ## A user-defined rendition description language
+      "other"
+  }?
+tei_att.styleDef.attribute.schemeVersion =
+  [
+    a:documentation [
+      "supplies a version number for the style language provided in "
+      ns1:code [ "@scheme" ]
+      "."
+    ]
+  ]
+  attribute schemeVersion {
+    xsd:token { pattern = "[\d]+[a-z]*[\d]*(\.[\d]+[a-z]*[\d]*){0,3}" }
+  }?
+sch:pattern [
+  id =
+    "tei_slk-att.styleDef-schemeVersion-schemeVersionRequiresScheme-constraint-rule-5"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[@schemeVersion]"
+    "\x{a}" ~
+    "         "
+    sch:assert [
+      test = "@scheme and not(@scheme = 'free')"
+      "\x{a}" ~
+      "              @schemeVersion can only be used if @scheme is specified.\x{a}" ~
+      "            "
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+tei_att.typed.attributes =
+  tei_att.typed.attribute.type, tei_att.typed.attribute.subtype
+tei_att.typed.attribute.type =
+  
+  ## characterizes the element in some sense, using any convenient classification scheme or typology.
+  attribute type {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.typed.attribute.subtype =
+  
+  ## (subtype) provides a sub-categorization of the element, if needed.
+  attribute subtype {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+sch:pattern [
+  id = "tei_slk-att.typed-subtypeTyped-constraint-rule-6"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[@subtype]"
+    "\x{a}" ~
+    "         "
+    sch:assert [
+      test = "@type"
+      "The "
+      sch:name [ ]
+      " element should not be categorized in detail with @subtype unless also categorized in general with @type"
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+tei_att.written.attributes = tei_att.written.attribute.hand
+tei_att.written.attribute.hand =
+  [
+    a:documentation [
+      "points to a "
+      ns1:code [ "<handNote>" ]
+      " element describing the hand considered responsible for the content of the element concerned."
+    ]
+  ]
+  attribute hand {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+tei_att.datable.attributes =
+  tei_att.datable.iso.attributes,
+  tei_att.datable.w3c.attributes,
+  tei_att.datable.attribute.period
+tei_att.datable.attribute.period =
+  [
+    a:documentation [
+      "supplies pointers to one or more definitions of named periods of time (typically "
+      ns1:code [ "<category>" ]
+      "s, "
+      ns1:code [ "<date>" ]
+      "s, or "
+      ns1:code [ "<event>" ]
+      "s) within which the datable item is understood to have occurred."
+    ]
+  ]
+  attribute period {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.dimensions.attributes =
+  tei_att.dimensions.attribute.unit,
+  tei_att.dimensions.attribute.quantity,
+  tei_att.dimensions.attribute.extent,
+  tei_att.dimensions.attribute.precision,
+  tei_att.dimensions.attribute.scope
+tei_att.dimensions.attribute.unit =
+  
+  ## names the unit used for the measurement
+  ## Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inches); 4] line; 5] char (characters)
+  attribute unit {
+    
+    ## (centimetres) 
+    "cm"
+    | 
+      ## (millimetres) 
+      "mm"
+    | 
+      ## (inches) 
+      "in"
+    | 
+      ## lines of text
+      "line"
+    | 
+      ## (characters) characters of text
+      "char"
+    | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.dimensions.attribute.quantity =
+  
+  ## specifies the length in the units specified
+  attribute quantity {
+    xsd:double
+    | xsd:token { pattern = "(\-?[\d]+/\-?[\d]+)" }
+    | xsd:decimal
+  }?
+tei_att.dimensions.attribute.extent =
+  
+  ## indicates the size of the object concerned using a project-specific vocabulary combining quantity and units in a single string of words.
+  attribute extent { xsd:string }?
+tei_att.dimensions.attribute.precision =
+  
+  ## characterizes the precision of the values specified by the other attributes.
+  attribute precision {
+    
+    ##
+    "high"
+    | 
+      ##
+      "medium"
+    | 
+      ##
+      "low"
+    | 
+      ##
+      "unknown"
+  }?
+tei_att.dimensions.attribute.scope =
+  
+  ## where the measurement summarizes more than one observation, specifies the applicability of this measurement.
+  ## Sample values include: 1] all; 2] most; 3] range
+  attribute scope {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.global.attributes =
+  tei_att.global.analytic.attributes,
+  tei_att.global.change.attributes,
+  tei_att.global.facs.attributes,
+  tei_att.global.linking.attributes,
+  tei_att.global.rendition.attributes,
+  tei_att.global.responsibility.attributes,
+  tei_att.global.attribute.xmlid,
+  tei_att.global.attribute.n,
+  tei_att.global.attribute.xmllang,
+  tei_att.global.attribute.xmlbase,
+  tei_att.global.attribute.xmlspace
+tei_att.global.attribute.xmlid =
+  
+  ## (identifier) provides a unique identifier for the element bearing the attribute.
+  attribute xml:id { xsd:ID }?
+tei_att.global.attribute.n =
+  
+  ## (number) gives a number (or other label) for an element, which is not necessarily unique within the document.
+  attribute n { xsd:string }?
+tei_att.global.attribute.xmllang =
+  [
+    a:documentation [
+      "(language) indicates the language of the element content using a tag generated according to "
+      ns1:a [
+        href = "http://www.rfc-editor.org/rfc/bcp/bcp47.txt"
+        "BCP 47"
+      ]
+      "."
+    ]
+  ]
+  attribute xml:lang {
+    xsd:language
+    | (
+       ##
+       "")
+  }?
+tei_att.global.attribute.xmlbase =
+  
+  ## provides a base URI reference with which applications can resolve relative URI references into absolute URI references.
+  attribute xml:base {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+tei_att.global.attribute.xmlspace =
+  
+  ## signals an intention about how white space should be managed by applications.
+  attribute xml:space {
+    
+    ## signals that the application's default white-space processing modes are acceptable
+    "default"
+    | 
+      ## indicates the intent that applications preserve all white space
+      "preserve"
+  }?
+tei_model.nameLike.agent = tei_name | tei_orgName | tei_persName
+tei_model.nameLike.agent_alternation =
+  tei_name | tei_orgName | tei_persName
+tei_model.nameLike.agent_sequence = tei_name, tei_orgName, tei_persName
+tei_model.nameLike.agent_sequenceOptional =
+  tei_name?, tei_orgName?, tei_persName?
+tei_model.nameLike.agent_sequenceOptionalRepeatable =
+  tei_name*, tei_orgName*, tei_persName*
+tei_model.nameLike.agent_sequenceRepeatable =
+  tei_name+, tei_orgName+, tei_persName+
+tei_model.segLike = tei_seg
+tei_model.segLike_alternation = tei_seg
+tei_model.segLike_sequence = tei_seg
+tei_model.segLike_sequenceOptional = tei_seg?
+tei_model.segLike_sequenceOptionalRepeatable = tei_seg*
+tei_model.segLike_sequenceRepeatable = tei_seg+
+tei_model.hiLike = tei_hi | tei_q
+tei_model.hiLike_alternation = tei_hi | tei_q
+tei_model.hiLike_sequence = tei_hi, tei_q
+tei_model.hiLike_sequenceOptional = tei_hi?, tei_q?
+tei_model.hiLike_sequenceOptionalRepeatable = tei_hi*, tei_q*
+tei_model.hiLike_sequenceRepeatable = tei_hi+, tei_q+
+tei_model.emphLike = tei_emph | tei_title | tei_ident
+tei_model.emphLike_alternation = tei_emph | tei_title | tei_ident
+tei_model.emphLike_sequence = tei_emph, tei_title, tei_ident
+tei_model.emphLike_sequenceOptional = tei_emph?, tei_title?, tei_ident?
+tei_model.emphLike_sequenceOptionalRepeatable =
+  tei_emph*, tei_title*, tei_ident*
+tei_model.emphLike_sequenceRepeatable =
+  tei_emph+, tei_title+, tei_ident+
+tei_model.highlighted = tei_model.hiLike | tei_model.emphLike
+tei_model.highlighted_alternation =
+  tei_model.hiLike_alternation | tei_model.emphLike_alternation
+tei_model.highlighted_sequence =
+  tei_model.hiLike_sequence, tei_model.emphLike_sequence
+tei_model.highlighted_sequenceOptional =
+  tei_model.hiLike_sequenceOptional?,
+  tei_model.emphLike_sequenceOptional?
+tei_model.highlighted_sequenceOptionalRepeatable =
+  tei_model.hiLike_sequenceOptionalRepeatable*,
+  tei_model.emphLike_sequenceOptionalRepeatable*
+tei_model.highlighted_sequenceRepeatable =
+  tei_model.hiLike_sequenceRepeatable+,
+  tei_model.emphLike_sequenceRepeatable+
+tei_model.dateLike = tei_date
+tei_model.dateLike_alternation = tei_date
+tei_model.dateLike_sequence = tei_date
+tei_model.dateLike_sequenceOptional = tei_date?
+tei_model.dateLike_sequenceOptionalRepeatable = tei_date*
+tei_model.dateLike_sequenceRepeatable = tei_date+
+tei_model.measureLike = notAllowed
+tei_model.measureLike_alternation = notAllowed
+tei_model.measureLike_sequence = empty
+tei_model.measureLike_sequenceOptional = empty
+tei_model.measureLike_sequenceOptionalRepeatable = empty
+tei_model.measureLike_sequenceRepeatable = notAllowed
+tei_model.egLike = tei_eg | tei_egXML
+tei_model.egLike_alternation = tei_eg | tei_egXML
+tei_model.egLike_sequence = tei_eg, tei_egXML
+tei_model.egLike_sequenceOptional = tei_eg?, tei_egXML?
+tei_model.egLike_sequenceOptionalRepeatable = tei_eg*, tei_egXML*
+tei_model.egLike_sequenceRepeatable = tei_eg+, tei_egXML+
+tei_model.graphicLike = tei_graphic | tei_binaryObject
+tei_model.graphicLike_alternation = tei_graphic | tei_binaryObject
+tei_model.graphicLike_sequence = tei_graphic, tei_binaryObject
+tei_model.graphicLike_sequenceOptional = tei_graphic?, tei_binaryObject?
+tei_model.graphicLike_sequenceOptionalRepeatable =
+  tei_graphic*, tei_binaryObject*
+tei_model.graphicLike_sequenceRepeatable =
+  tei_graphic+, tei_binaryObject+
+tei_model.offsetLike = notAllowed
+tei_model.offsetLike_alternation = notAllowed
+tei_model.offsetLike_sequence = empty
+tei_model.offsetLike_sequenceOptional = empty
+tei_model.offsetLike_sequenceOptionalRepeatable = empty
+tei_model.offsetLike_sequenceRepeatable = notAllowed
+tei_model.pPart.msdesc = notAllowed
+tei_model.pPart.msdesc_alternation = notAllowed
+tei_model.pPart.msdesc_sequence = empty
+tei_model.pPart.msdesc_sequenceOptional = empty
+tei_model.pPart.msdesc_sequenceOptionalRepeatable = empty
+tei_model.pPart.msdesc_sequenceRepeatable = notAllowed
+tei_model.pPart.editorial =
+  tei_choice | tei_abbr | tei_expan | tei_subst
+tei_model.pPart.editorial_alternation =
+  tei_choice | tei_abbr | tei_expan | tei_subst
+tei_model.pPart.editorial_sequence =
+  tei_choice, tei_abbr, tei_expan, tei_subst
+tei_model.pPart.editorial_sequenceOptional =
+  tei_choice?, tei_abbr?, tei_expan?, tei_subst?
+tei_model.pPart.editorial_sequenceOptionalRepeatable =
+  tei_choice*, tei_abbr*, tei_expan*, tei_subst*
+tei_model.pPart.editorial_sequenceRepeatable =
+  tei_choice+, tei_abbr+, tei_expan+, tei_subst+
+tei_model.pPart.transcriptional =
+  tei_sic
+  | tei_corr
+  | tei_add
+  | tei_del
+  | tei_unclear
+  | tei_damage
+  | tei_supplied
+tei_model.pPart.transcriptional_alternation =
+  tei_sic
+  | tei_corr
+  | tei_add
+  | tei_del
+  | tei_unclear
+  | tei_damage
+  | tei_supplied
+tei_model.pPart.transcriptional_sequence =
+  tei_sic,
+  tei_corr,
+  tei_add,
+  tei_del,
+  tei_unclear,
+  tei_damage,
+  tei_supplied
+tei_model.pPart.transcriptional_sequenceOptional =
+  tei_sic?,
+  tei_corr?,
+  tei_add?,
+  tei_del?,
+  tei_unclear?,
+  tei_damage?,
+  tei_supplied?
+tei_model.pPart.transcriptional_sequenceOptionalRepeatable =
+  tei_sic*,
+  tei_corr*,
+  tei_add*,
+  tei_del*,
+  tei_unclear*,
+  tei_damage*,
+  tei_supplied*
+tei_model.pPart.transcriptional_sequenceRepeatable =
+  tei_sic+,
+  tei_corr+,
+  tei_add+,
+  tei_del+,
+  tei_unclear+,
+  tei_damage+,
+  tei_supplied+
+tei_model.pPart.edit =
+  tei_model.pPart.editorial | tei_model.pPart.transcriptional
+tei_model.pPart.edit_alternation =
+  tei_model.pPart.editorial_alternation
+  | tei_model.pPart.transcriptional_alternation
+tei_model.pPart.edit_sequence =
+  tei_model.pPart.editorial_sequence,
+  tei_model.pPart.transcriptional_sequence
+tei_model.pPart.edit_sequenceOptional =
+  tei_model.pPart.editorial_sequenceOptional?,
+  tei_model.pPart.transcriptional_sequenceOptional?
+tei_model.pPart.edit_sequenceOptionalRepeatable =
+  tei_model.pPart.editorial_sequenceOptionalRepeatable*,
+  tei_model.pPart.transcriptional_sequenceOptionalRepeatable*
+tei_model.pPart.edit_sequenceRepeatable =
+  tei_model.pPart.editorial_sequenceRepeatable+,
+  tei_model.pPart.transcriptional_sequenceRepeatable+
+tei_model.ptrLike = tei_ptr | tei_listRef
+tei_model.ptrLike_alternation = tei_ptr | tei_listRef
+tei_model.ptrLike_sequence = tei_ptr, tei_listRef
+tei_model.ptrLike_sequenceOptional = tei_ptr?, tei_listRef?
+tei_model.ptrLike_sequenceOptionalRepeatable = tei_ptr*, tei_listRef*
+tei_model.ptrLike_sequenceRepeatable = tei_ptr+, tei_listRef+
+tei_model.lPart = notAllowed
+tei_model.lPart_alternation = notAllowed
+tei_model.lPart_sequence = empty
+tei_model.lPart_sequenceOptional = empty
+tei_model.lPart_sequenceOptionalRepeatable = empty
+tei_model.lPart_sequenceRepeatable = notAllowed
+tei_model.global.meta = tei_index | tei_link | tei_linkGrp | tei_alt
+tei_model.global.meta_alternation =
+  tei_index | tei_link | tei_linkGrp | tei_alt
+tei_model.global.meta_sequence =
+  tei_index, tei_link, tei_linkGrp, tei_alt
+tei_model.global.meta_sequenceOptional =
+  tei_index?, tei_link?, tei_linkGrp?, tei_alt?
+tei_model.global.meta_sequenceOptionalRepeatable =
+  tei_index*, tei_link*, tei_linkGrp*, tei_alt*
+tei_model.global.meta_sequenceRepeatable =
+  tei_index+, tei_link+, tei_linkGrp+, tei_alt+
+tei_model.milestoneLike = tei_milestone | tei_pb | tei_lb | tei_anchor
+tei_model.milestoneLike_alternation =
+  tei_milestone | tei_pb | tei_lb | tei_anchor
+tei_model.milestoneLike_sequence =
+  tei_milestone, tei_pb, tei_lb, tei_anchor
+tei_model.milestoneLike_sequenceOptional =
+  tei_milestone?, tei_pb?, tei_lb?, tei_anchor?
+tei_model.milestoneLike_sequenceOptionalRepeatable =
+  tei_milestone*, tei_pb*, tei_lb*, tei_anchor*
+tei_model.milestoneLike_sequenceRepeatable =
+  tei_milestone+, tei_pb+, tei_lb+, tei_anchor+
+tei_model.gLike = notAllowed
+tei_model.oddDecl = tei_elementSpec | tei_macroSpec | tei_constraintSpec
+tei_model.oddDecl_alternation =
+  tei_elementSpec | tei_macroSpec | tei_constraintSpec
+tei_model.oddDecl_sequence =
+  tei_elementSpec, tei_macroSpec, tei_constraintSpec
+tei_model.oddDecl_sequenceOptional =
+  tei_elementSpec?, tei_macroSpec?, tei_constraintSpec?
+tei_model.oddDecl_sequenceOptionalRepeatable =
+  tei_elementSpec*, tei_macroSpec*, tei_constraintSpec*
+tei_model.oddDecl_sequenceRepeatable =
+  tei_elementSpec+, tei_macroSpec+, tei_constraintSpec+
+tei_model.oddRef = tei_elementRef | tei_macroRef
+tei_model.phrase.xml = tei_att | tei_gi | tei_tag | tei_val
+tei_model.phrase.xml_alternation = tei_att | tei_gi | tei_tag | tei_val
+tei_model.phrase.xml_sequence = tei_att, tei_gi, tei_tag, tei_val
+tei_model.phrase.xml_sequenceOptional =
+  tei_att?, tei_gi?, tei_tag?, tei_val?
+tei_model.phrase.xml_sequenceOptionalRepeatable =
+  tei_att*, tei_gi*, tei_tag*, tei_val*
+tei_model.phrase.xml_sequenceRepeatable =
+  tei_att+, tei_gi+, tei_tag+, tei_val+
+tei_model.specDescLike = notAllowed
+tei_model.specDescLike_alternation = notAllowed
+tei_model.specDescLike_sequence = empty
+tei_model.specDescLike_sequenceOptional = empty
+tei_model.specDescLike_sequenceOptionalRepeatable = empty
+tei_model.specDescLike_sequenceRepeatable = notAllowed
+tei_model.biblLike =
+  tei_bibl | tei_biblStruct | tei_listBibl | tei_biblFull | tei_msDesc
+tei_model.biblLike_alternation =
+  tei_bibl | tei_biblStruct | tei_listBibl | tei_biblFull | tei_msDesc
+tei_model.biblLike_sequence =
+  tei_bibl, tei_biblStruct, tei_listBibl, tei_biblFull, tei_msDesc
+tei_model.biblLike_sequenceOptional =
+  tei_bibl?, tei_biblStruct?, tei_listBibl?, tei_biblFull?, tei_msDesc?
+tei_model.biblLike_sequenceOptionalRepeatable =
+  tei_bibl*, tei_biblStruct*, tei_listBibl*, tei_biblFull*, tei_msDesc*
+tei_model.biblLike_sequenceRepeatable =
+  tei_bibl+, tei_biblStruct+, tei_listBibl+, tei_biblFull+, tei_msDesc+
+tei_model.headLike = tei_head
+tei_model.headLike_alternation = tei_head
+tei_model.headLike_sequence = tei_head
+tei_model.headLike_sequenceOptional = tei_head?
+tei_model.headLike_sequenceOptionalRepeatable = tei_head*
+tei_model.headLike_sequenceRepeatable = tei_head+
+tei_model.labelLike = tei_desc | tei_label
+tei_model.labelLike_alternation = tei_desc | tei_label
+tei_model.labelLike_sequence = tei_desc, tei_label
+tei_model.labelLike_sequenceOptional = tei_desc?, tei_label?
+tei_model.labelLike_sequenceOptionalRepeatable = tei_desc*, tei_label*
+tei_model.labelLike_sequenceRepeatable = tei_desc+, tei_label+
+tei_model.listLike = tei_list | tei_listPerson
+tei_model.listLike_alternation = tei_list | tei_listPerson
+tei_model.listLike_sequence = tei_list, tei_listPerson
+tei_model.listLike_sequenceOptional = tei_list?, tei_listPerson?
+tei_model.listLike_sequenceOptionalRepeatable =
+  tei_list*, tei_listPerson*
+tei_model.listLike_sequenceRepeatable = tei_list+, tei_listPerson+
+tei_model.noteLike = tei_note
+tei_model.noteLike_alternation = tei_note
+tei_model.noteLike_sequence = tei_note
+tei_model.noteLike_sequenceOptional = tei_note?
+tei_model.noteLike_sequenceOptionalRepeatable = tei_note*
+tei_model.noteLike_sequenceRepeatable = tei_note+
+tei_model.lLike = tei_l
+tei_model.lLike_alternation = tei_l
+tei_model.lLike_sequence = tei_l
+tei_model.lLike_sequenceOptional = tei_l?
+tei_model.lLike_sequenceOptionalRepeatable = tei_l*
+tei_model.lLike_sequenceRepeatable = tei_l+
+tei_model.pLike = tei_p
+tei_model.pLike_alternation = tei_p
+tei_model.pLike_sequence = tei_p
+tei_model.pLike_sequenceOptional = tei_p?
+tei_model.pLike_sequenceOptionalRepeatable = tei_p*
+tei_model.pLike_sequenceRepeatable = tei_p+
+tei_model.stageLike = notAllowed
+tei_model.stageLike_alternation = notAllowed
+tei_model.stageLike_sequence = empty
+tei_model.stageLike_sequenceOptional = empty
+tei_model.stageLike_sequenceOptionalRepeatable = empty
+tei_model.stageLike_sequenceRepeatable = notAllowed
+tei_model.eventLike = notAllowed
+tei_model.global.edit = tei_gap | tei_delSpan
+tei_model.global.edit_alternation = tei_gap | tei_delSpan
+tei_model.global.edit_sequence = tei_gap, tei_delSpan
+tei_model.global.edit_sequenceOptional = tei_gap?, tei_delSpan?
+tei_model.global.edit_sequenceOptionalRepeatable =
+  tei_gap*, tei_delSpan*
+tei_model.global.edit_sequenceRepeatable = tei_gap+, tei_delSpan+
+tei_model.divPart = tei_model.lLike | tei_model.pLike | tei_lg
+tei_model.persStateLike = tei_persName
+tei_model.personLike = tei_org | tei_person
+tei_model.personPart =
+  tei_model.biblLike
+  | tei_model.eventLike
+  | tei_model.persStateLike
+  | tei_name
+  | tei_idno
+tei_model.placeNamePart =
+  tei_placeName | tei_country | tei_region | tei_settlement
+tei_model.placeNamePart_alternation =
+  tei_placeName | tei_country | tei_region | tei_settlement
+tei_model.placeNamePart_sequence =
+  tei_placeName, tei_country, tei_region, tei_settlement
+tei_model.placeNamePart_sequenceOptional =
+  tei_placeName?, tei_country?, tei_region?, tei_settlement?
+tei_model.placeNamePart_sequenceOptionalRepeatable =
+  tei_placeName*, tei_country*, tei_region*, tei_settlement*
+tei_model.placeNamePart_sequenceRepeatable =
+  tei_placeName+, tei_country+, tei_region+, tei_settlement+
+tei_model.placeStateLike = tei_model.placeNamePart
+tei_model.placeStateLike_alternation =
+  tei_model.placeNamePart_alternation
+tei_model.placeStateLike_sequence = tei_model.placeNamePart_sequence
+tei_model.placeStateLike_sequenceOptional =
+  tei_model.placeNamePart_sequenceOptional?
+tei_model.placeStateLike_sequenceOptionalRepeatable =
+  tei_model.placeNamePart_sequenceOptionalRepeatable*
+tei_model.placeStateLike_sequenceRepeatable =
+  tei_model.placeNamePart_sequenceRepeatable+
+tei_model.orgPart = tei_model.eventLike | tei_listPerson
+tei_model.publicationStmtPart.agency =
+  tei_publisher | tei_distributor | tei_authority
+tei_model.publicationStmtPart.detail =
+  tei_model.ptrLike
+  | tei_date
+  | tei_pubPlace
+  | tei_idno
+  | tei_availability
+tei_model.availabilityPart = tei_licence
+tei_model.certLike = notAllowed
+tei_model.descLike = tei_desc
+tei_model.identEquiv = notAllowed
+tei_model.identSynonyms = tei_model.identEquiv
+tei_model.quoteLike = tei_quote
+tei_model.quoteLike_alternation = tei_quote
+tei_model.quoteLike_sequence = tei_quote
+tei_model.quoteLike_sequenceOptional = tei_quote?
+tei_model.quoteLike_sequenceOptionalRepeatable = tei_quote*
+tei_model.quoteLike_sequenceRepeatable = tei_quote+
+tei_model.attributable = tei_model.quoteLike
+tei_model.attributable_alternation = tei_model.quoteLike_alternation
+tei_model.attributable_sequence = tei_model.quoteLike_sequence
+tei_model.attributable_sequenceOptional =
+  tei_model.quoteLike_sequenceOptional?
+tei_model.attributable_sequenceOptionalRepeatable =
+  tei_model.quoteLike_sequenceOptionalRepeatable*
+tei_model.attributable_sequenceRepeatable =
+  tei_model.quoteLike_sequenceRepeatable+
+tei_model.respLike = tei_author | tei_editor | tei_respStmt
+tei_model.divWrapper = notAllowed
+tei_model.divTopPart = tei_model.headLike
+tei_model.divTop = tei_model.divWrapper | tei_model.divTopPart
+tei_model.frontPart.drama = notAllowed
+tei_model.pLike.front = tei_head
+tei_model.divBottomPart = notAllowed
+tei_model.divBottom = tei_model.divWrapper | tei_model.divBottomPart
+tei_model.choicePart =
+  tei_sic
+  | tei_corr
+  | tei_unclear
+  | tei_abbr
+  | tei_expan
+  | tei_seg
+  | tei_supplied
+tei_model.imprintPart =
+  tei_publisher | tei_biblScope | tei_pubPlace | tei_distributor
+tei_model.addressLike = notAllowed
+tei_model.addressLike_alternation = notAllowed
+tei_model.addressLike_sequence = empty
+tei_model.addressLike_sequenceOptional = empty
+tei_model.addressLike_sequenceOptionalRepeatable = empty
+tei_model.addressLike_sequenceRepeatable = notAllowed
+tei_model.nameLike =
+  tei_model.nameLike.agent
+  | tei_model.offsetLike
+  | tei_model.placeStateLike
+  | tei_rs
+  | tei_idno
+  | tei_model.persNamePart
+tei_model.nameLike_alternation =
+  tei_model.nameLike.agent_alternation
+  | tei_model.offsetLike_alternation
+  | tei_model.placeStateLike_alternation
+  | tei_rs
+  | tei_idno
+  | tei_model.persNamePart_alternation
+tei_model.nameLike_sequence =
+  tei_model.nameLike.agent_sequence,
+  tei_model.offsetLike_sequence,
+  tei_model.placeStateLike_sequence,
+  tei_rs,
+  tei_idno,
+  tei_model.persNamePart_sequence
+tei_model.nameLike_sequenceOptional =
+  tei_model.nameLike.agent_sequenceOptional?,
+  tei_model.offsetLike_sequenceOptional?,
+  tei_model.placeStateLike_sequenceOptional?,
+  tei_rs?,
+  tei_idno?,
+  tei_model.persNamePart_sequenceOptional?
+tei_model.nameLike_sequenceOptionalRepeatable =
+  tei_model.nameLike.agent_sequenceOptionalRepeatable*,
+  tei_model.offsetLike_sequenceOptionalRepeatable*,
+  tei_model.placeStateLike_sequenceOptionalRepeatable*,
+  tei_rs*,
+  tei_idno*,
+  tei_model.persNamePart_sequenceOptionalRepeatable*
+tei_model.nameLike_sequenceRepeatable =
+  tei_model.nameLike.agent_sequenceRepeatable+,
+  tei_model.offsetLike_sequenceRepeatable+,
+  tei_model.placeStateLike_sequenceRepeatable+,
+  tei_rs+,
+  tei_idno+,
+  tei_model.persNamePart_sequenceRepeatable+
+tei_model.global =
+  tei_model.global.meta
+  | tei_model.milestoneLike
+  | tei_model.noteLike
+  | tei_model.global.edit
+  | tei_metamark
+tei_model.biblPart =
+  tei_model.respLike
+  | tei_model.imprintPart
+  | tei_quote
+  | tei_bibl
+  | tei_textLang
+  | tei_edition
+  | tei_availability
+  | tei_msIdentifier
+tei_model.frontPart =
+  tei_model.frontPart.drama | tei_listBibl | tei_schemaSpec
+tei_model.pPart.data =
+  tei_model.dateLike
+  | tei_model.measureLike
+  | tei_model.addressLike
+  | tei_model.nameLike
+tei_model.pPart.data_alternation =
+  tei_model.dateLike_alternation
+  | tei_model.measureLike_alternation
+  | tei_model.addressLike_alternation
+  | tei_model.nameLike_alternation
+tei_model.pPart.data_sequence =
+  tei_model.dateLike_sequence,
+  tei_model.measureLike_sequence,
+  tei_model.addressLike_sequence,
+  tei_model.nameLike_sequence
+tei_model.pPart.data_sequenceOptional =
+  tei_model.dateLike_sequenceOptional?,
+  tei_model.measureLike_sequenceOptional?,
+  tei_model.addressLike_sequenceOptional?,
+  tei_model.nameLike_sequenceOptional?
+tei_model.pPart.data_sequenceOptionalRepeatable =
+  tei_model.dateLike_sequenceOptionalRepeatable*,
+  tei_model.measureLike_sequenceOptionalRepeatable*,
+  tei_model.addressLike_sequenceOptionalRepeatable*,
+  tei_model.nameLike_sequenceOptionalRepeatable*
+tei_model.pPart.data_sequenceRepeatable =
+  tei_model.dateLike_sequenceRepeatable+,
+  tei_model.measureLike_sequenceRepeatable+,
+  tei_model.addressLike_sequenceRepeatable+,
+  tei_model.nameLike_sequenceRepeatable+
+tei_model.inter =
+  tei_model.egLike
+  | tei_model.oddDecl
+  | tei_model.biblLike
+  | tei_model.labelLike
+  | tei_model.listLike
+  | tei_model.stageLike
+  | tei_model.attributable
+tei_model.cmc = notAllowed
+tei_model.common =
+  tei_model.divPart | tei_model.inter | tei_model.cmc | tei_q
+tei_model.phrase =
+  tei_model.segLike
+  | tei_model.highlighted
+  | tei_model.graphicLike
+  | tei_model.pPart.msdesc
+  | tei_model.pPart.edit
+  | tei_model.ptrLike
+  | tei_model.lPart
+  | tei_model.phrase.xml
+  | tei_model.specDescLike
+  | tei_model.pPart.data
+tei_model.paraPart =
+  tei_model.gLike
+  | tei_model.lLike
+  | tei_model.global
+  | tei_model.inter
+  | tei_model.phrase
+  | tei_lg
+tei_model.limitedPhrase =
+  tei_model.hiLike
+  | tei_model.emphLike
+  | tei_model.pPart.msdesc
+  | tei_model.pPart.editorial
+  | tei_model.ptrLike
+  | tei_model.phrase.xml
+  | tei_model.pPart.data
+tei_model.divLike = tei_div
+tei_model.divGenLike = notAllowed
+tei_model.div1Like = tei_div1
+tei_model.div2Like = tei_div2
+tei_model.div3Like = tei_div3
+tei_model.div4Like = tei_div4
+tei_model.div5Like = tei_div5
+tei_model.div6Like = tei_div6
+tei_model.div7Like = tei_div7
+tei_model.annotationLike = tei_note | tei_annotation
+tei_model.annotationPart.body = tei_ptr | tei_note
+tei_model.teiHeaderPart = tei_encodingDesc | tei_profileDesc
+tei_model.sourceDescPart = notAllowed
+tei_model.encodingDescPart =
+  tei_schemaRef
+  | tei_projectDesc
+  | tei_editorialDecl
+  | tei_tagsDecl
+  | tei_schemaSpec
+  | tei_constraintDecl
+tei_model.editorialDeclPart =
+  tei_correction | tei_segmentation | tei_interpretation
+tei_model.profileDescPart = tei_abstract | tei_langUsage | tei_textClass
+tei_model.standOffPart =
+  tei_model.global.meta
+  | tei_model.biblLike
+  | tei_model.listLike
+  | tei_model.annotationLike
+  | tei_listChange
+  | tei_seg
+tei_model.resource = tei_text | tei_standOff | tei_facsimile
+tei_model.describedResource = tei_teiCorpus | tei_TEI
+tei_model.placeLike = tei_place
+tei_att.milestoneUnit.attributes = tei_att.milestoneUnit.attribute.unit
+tei_att.milestoneUnit.attribute.unit =
+  
+  ## provides a conventional name for the kind of section changing at this milestone.
+  ## Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] canto; 7] speaker; 8] stanza; 9] act; 10] scene; 11] section; 12] absent; 13] unnumbered
+  attribute unit {
+    [
+      a:documentation [
+        "physical page beginnings (synonymous with the "
+        ns1:code [ "<pb>" ]
+        " element)."
+      ]
+    ]
+    "page"
+    | 
+      ## column beginnings.
+      "column"
+    | [
+        a:documentation [
+          "line beginnings (synonymous with the "
+          ns1:code [ "<lb>" ]
+          " element)."
+        ]
+      ]
+      "line"
+    | 
+      ## any units termed book, liber, etc.
+      "book"
+    | 
+      ## individual poems in a collection.
+      "poem"
+    | 
+      ## cantos or other major sections of a poem.
+      "canto"
+    | 
+      ## changes of speaker or narrator.
+      "speaker"
+    | 
+      ## stanzas within a poem, book, or canto.
+      "stanza"
+    | 
+      ## acts within a play.
+      "act"
+    | 
+      ## scenes within a play or act.
+      "scene"
+    | 
+      ## sections of any kind.
+      "section"
+    | 
+      ## passages not present in the reference edition.
+      "absent"
+    | 
+      ## passages present in the text, but not to be included as part of the reference.
+      "unnumbered"
+    | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }
+tei_p =
+  
+  ## (paragraph) marks paragraphs in prose. [3.1. Paragraphs 7.2.5. Speech Contents]
+  element p {
+    tei_macro.paraContent
+    >> sch:pattern [
+         id =
+           "tei_slk-p-abstractModel-structure-p-in-ab-or-p-constraint-rule-7"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:p"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "(ancestor::tei:ab or ancestor::tei:p) and                        not( ancestor::tei:floatingText                           | parent::tei:exemplum                           | parent::tei:item                           | parent::tei:note                           | parent::tei:q                           | parent::tei:quote                           | parent::tei:remarks                           | parent::tei:said                           | parent::tei:sp                           | parent::tei:stage                           | parent::tei:cell                           | parent::tei:figure )"
+             "\x{a}" ~
+             "          Abstract model violation: Paragraphs may not occur inside other paragraphs or ab elements.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-p-abstractModel-structure-p-in-l-constraint-rule-8"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:l//tei:p"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test =
+               "ancestor::tei:floatingText | parent::tei:figure | parent::tei:note"
+             "\x{a}" ~
+             "          Abstract model violation: Metrical lines may not contain higher-level structural elements such as div, p, or ab, unless p is a child of figure or note, or is a descendant of floatingText.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_emph =
+  
+  ## (emphasized) marks words or phrases which are stressed or emphasized for linguistic or rhetorical effect. [3.3.2.2. Emphatic Words and Phrases 3.3.2. Emphasis, Foreign Words, and Unusual Language]
+  element emph {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_hi =
+  
+  ## (highlighted) marks a word or phrase as graphically distinct from the surrounding text, for reasons concerning which no claim is made. [3.3.2.2. Emphatic Words and Phrases 3.3.2. Emphasis, Foreign Words, and Unusual Language]
+  element hi {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_quote =
+  
+  ## (quotation) contains a phrase or passage attributed by the narrator or author to some agency external to the text. [3.3.3. Quotation 4.3.1. Grouped Texts]
+  element quote {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_q =
+  
+  ## (quoted) contains material which is distinguished from the surrounding text using quotation marks or a similar method, for any one of a variety of reasons including, but not limited to: direct speech or thought, technical terms or jargon, authorial distance, quotations from elsewhere, and passages that are mentioned but not used. [3.3.3. Quotation]
+  element q {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    
+    ## (type) may be used to indicate whether the offset passage is spoken or thought, or to characterize it more finely.
+    ## Suggested values include: 1] spoken (spoken); 2] thought (thought); 3] written (written); 4] soCalled (so called); 5] foreign (foreign); 6] distinct (distinct); 7] term; 8] emph (emph); 9] mentioned (mentioned)
+    attribute type {
+      
+      ## (spoken) representation of speech
+      "spoken"
+      | 
+        ## (thought) representation of thought, e.g. internal monologue
+        "thought"
+      | 
+        ## (written) quotation from a written source
+        "written"
+      | 
+        ## (so called) authorial distance
+        "soCalled"
+      | 
+        ## (foreign) foreign words
+        "foreign"
+      | 
+        ## (distinct) linguistically distinct
+        "distinct"
+      | 
+        ## technical term
+        "term"
+      | 
+        ## (emph) rhetorically emphasized
+        "emph"
+      | 
+        ## (mentioned) refering to itself, not its normal referent
+        "mentioned"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_desc =
+  
+  ## (description) contains a short description of the purpose, function, or use of its parent element, or when the parent is a documentation element, describes or defines the object being documented.  [23.4.1. Description of Components]
+  element desc {
+    tei_macro.limitedContent
+    >> sch:pattern [
+         id =
+           "tei_slk-desc-deprecationInfo-only-in-deprecated-constraint-rule-9"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:desc[ @type eq 'deprecationInfo']"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "../@validUntil"
+             "Information about a\x{a}" ~
+             "        deprecation should only be present in a specification element\x{a}" ~
+             "        that is being deprecated: that is, only an element that has a\x{a}" ~
+             "        @validUntil attribute should have a child <desc\x{a}" ~
+             '        type="deprecationInfo">.'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.typed.attribute.subtype,
+    
+    ## characterizes the element in some sense, using any convenient classification scheme or typology.
+    ## Suggested values include: 1] deprecationInfo (deprecation information)
+    attribute type {
+      
+      ## (deprecation information) This element describes why or how its parent element is being deprecated, typically including recommendations for alternate encoding.
+      "deprecationInfo"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_sic =
+  
+  ## (Latin for thus or so) contains text reproduced although apparently incorrect or inaccurate. [3.5.1. Apparent Errors]
+  element sic {
+    tei_macro.paraContent, tei_att.global.attributes, empty
+  }
+tei_corr =
+  
+  ## (correction) contains the correct form of a passage apparently erroneous in the copy text. [3.5.1. Apparent Errors]
+  element corr {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_choice =
+  
+  ## (choice) groups a number of alternative encodings for the same point in a text. [3.5. Simple Editorial Changes]
+  element choice {
+    (tei_model.choicePart | tei_choice),
+    (tei_model.choicePart | tei_choice),
+    (tei_model.choicePart | tei_choice)*,
+    tei_att.global.attributes,
+    empty
+  }
+tei_gap =
+  
+  ## (gap) indicates a point where material has been omitted in a transcription, whether for editorial reasons described in the TEI header, as part of sampling practice, or because the material is illegible, invisible, or inaudible. [3.5.3. Additions, Deletions, and Omissions]
+  element gap {
+    (tei_model.descLike | tei_model.certLike)*,
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    
+    ## (reason) gives the reason for omission.
+    ## Suggested values include: 1] cancelled (cancelled); 2] deleted (deleted); 3] editorial (editorial); 4] illegible (illegible); 5] inaudible (inaudible); 6] irrelevant (irrelevant); 7] sampling (sampling)
+    attribute reason {
+      list {
+        (
+         ## (cancelled) 
+         "cancelled"
+         | 
+           ## (deleted) 
+           "deleted"
+         | 
+           ## (editorial) for features omitted from transcription due to editorial policy
+           "editorial"
+         | 
+           ## (illegible) 
+           "illegible"
+         | 
+           ## (inaudible) 
+           "inaudible"
+         | 
+           ## (irrelevant) 
+           "irrelevant"
+         | 
+           ## (sampling) 
+           "sampling"
+         | xsd:token { pattern = "[^\p{C}\p{Z}]+" })+
+      }
+    }?,
+    
+    ## (agent) in the case of text omitted because of damage, categorizes the cause of the damage, if it can be identified.
+    ## Sample values include: 1] rubbing (rubbing); 2] mildew (mildew); 3] smoke (smoke)
+    attribute agent {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_add =
+  
+  ## (addition) contains letters, words, or phrases inserted in the source text by an author, scribe, or a previous annotator or corrector. [3.5.3. Additions, Deletions, and Omissions]
+  element add {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    tei_att.transcriptional.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_del =
+  
+  ## (deletion) contains a letter, word, or passage deleted, marked as deleted, or otherwise indicated as superfluous or spurious in the copy text by an author, scribe, or a previous annotator or corrector. [3.5.3. Additions, Deletions, and Omissions]
+  element del {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    tei_att.transcriptional.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_unclear =
+  
+  ## (unclear) contains a word, phrase, or passage which cannot be transcribed with certainty because it is illegible or inaudible in the source. [12.3.3.1. Damage, Illegibility, and Supplied Text 3.5.3. Additions, Deletions, and Omissions]
+  element unclear {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    
+    ## indicates why the material is hard to transcribe.
+    ## Suggested values include: 1] illegible (illegible); 2] inaudible (inaudible); 3] faded (faded); 4] background_noise (background noise); 5] eccentric_ductus (eccentric ductus)
+    attribute reason {
+      list {
+        (
+         ## (illegible) 
+         "illegible"
+         | 
+           ## (inaudible) 
+           "inaudible"
+         | 
+           ## (faded) 
+           "faded"
+         | 
+           ## (background noise) 
+           "background_noise"
+         | 
+           ## (eccentric ductus) indicates illegibility due to an unusual, awkward, or incompetent execution of a glyph or glyphs 
+           "eccentric_ductus"
+         | xsd:token { pattern = "[^\p{C}\p{Z}]+" })+
+      }
+    }?,
+    
+    ## Where the difficulty in transcription arises from damage, categorizes the cause of the damage, if it can be identified.
+    ## Sample values include: 1] rubbing; 2] mildew; 3] smoke
+    attribute agent {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_name =
+  
+  ## (name, proper noun) contains a proper noun or noun phrase. [3.6.1. Referring Strings]
+  element name {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.personal.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_rs =
+  
+  ## (referencing string) contains a general purpose name or referring string. [14.2.1. Personal Names 3.6.1. Referring Strings]
+  element rs {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.naming.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_date =
+  
+  ## (date) contains a date in any format. [3.6.4. Dates and Times 2.2.4. Publication, Distribution, Licensing, etc. 2.6. The Revision Description 3.12.2.4. Imprint, Size of a Document, and Reprint Information 16.2.3. The Setting Description 14.4. Dates]
+  element date {
+    (text | tei_model.gLike | tei_model.phrase | tei_model.global)*,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    tei_att.datable.attributes,
+    tei_att.dimensions.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_abbr =
+  
+  ## (abbreviation) contains an abbreviation of any sort. [3.6.5. Abbreviations and Their Expansions]
+  element abbr {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.typed.attribute.subtype,
+    
+    ## (type) allows the encoder to classify the abbreviation according to some convenient typology.
+    ## Sample values include: 1] suspension (suspension); 2] contraction (contraction); 3] brevigraph; 4] superscription (superscription); 5] acronym (acronym); 6] title (title); 7] organization (organization); 8] geographic (geographic)
+    attribute type {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_expan =
+  
+  ## (expansion) contains the expansion of an abbreviation. [3.6.5. Abbreviations and Their Expansions]
+  element expan {
+    tei_macro.phraseSeq, tei_att.global.attributes, empty
+  }
+tei_ptr =
+  
+  ## (pointer) defines a pointer to another location. [3.7. Simple Links and Cross-References 17.1. Links]
+  element ptr {
+    empty
+    >> sch:pattern [
+         id = "tei_slk-ptr-ptrAtts-constraint-rule-10"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:ptr"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test = "@target and @cRef"
+             "Only one of the attributes @target and @cRef may be supplied on "
+             sch:name [ ]
+             "."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.pointing.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_list =
+  
+  ## (list) contains any sequence of items organized as a list. [3.8. Lists]
+  element list {
+    ((tei_model.divTop | tei_model.global | tei_desc*)*,
+     ((tei_item, tei_model.global*)+
+      | (tei_label, tei_model.global*, tei_item, tei_model.global*)+),
+     (tei_model.divBottom, tei_model.global*)*)
+    >> sch:pattern [
+         id =
+           "tei_slk-list-gloss-list-must-have-labels-constraint-rule-11"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:list[@type='gloss']"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "tei:label"
+             'The content of a "gloss" list should include a sequence of one or more pairs of a label element followed by an item element'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.typed.attribute.subtype,
+    
+    ## (type) describes the nature of the items in the list.
+    ## Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (instructions); 4] litany (litany); 5] syllogism (syllogism)
+    attribute type {
+      [
+        a:documentation [
+          "(gloss) each list item glosses some term or concept, which is given by a "
+          ns1:code [ "<label>" ]
+          " element preceding the list item."
+        ]
+      ]
+      "gloss"
+      | 
+        ## (index) each list item is an entry in an index such as the alphabetical topical index at the back of a print volume.
+        "index"
+      | 
+        ## (instructions) each list item is a step in a sequence of instructions, as in a recipe.
+        "instructions"
+      | 
+        ## (litany) each list item is one of a sequence of petitions, supplications or invocations, typically in a religious ritual.
+        "litany"
+      | 
+        ## (syllogism) each list item is part of an argument consisting of two or more propositions and a final conclusion derived from them.
+        "syllogism"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_item =
+  
+  ## (item) contains one component of a list. [3.8. Lists 2.6. The Revision Description]
+  element item {
+    tei_macro.specialPara, tei_att.global.attributes, empty
+  }
+tei_label =
+  
+  ## (label) contains any label or heading used to identify part of a text, typically but not exclusively in a list or glossary. [3.8. Lists]
+  element label {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.placement.attributes,
+    tei_att.typed.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_head =
+  
+  ## (heading) contains any type of heading, for example the title of a section, or the heading of a list, glossary, manuscript description, etc. [4.2.1. Headings and Trailers]
+  element head {
+    (text
+     | tei_lg
+     | tei_model.gLike
+     | tei_model.phrase
+     | tei_model.inter
+     | tei_model.lLike
+     | tei_model.global)*,
+    tei_att.global.attributes,
+    tei_att.placement.attributes,
+    tei_att.typed.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_note =
+  
+  ## (note) contains a note or annotation. [3.9.1. Notes and Simple Annotation 2.2.6. The Notes Statement 3.12.2.8. Notes and Statement of Language 10.3.5.4. Notes within Entries]
+  element note {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    tei_att.anchoring.attributes,
+    tei_att.placement.attributes,
+    tei_att.pointing.attributes,
+    tei_att.typed.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_index =
+  
+  ## (index entry) marks a location to be indexed for whatever purpose. [3.9.2. Index Entries]
+  element index {
+    tei_index?*,
+    tei_att.global.attributes,
+    tei_att.spanning.attributes,
+    
+    ## a single word which follows the rules defining a legal XML name (see ), supplying a name to specify which index (of several) the index entry belongs to.
+    attribute indexName { xsd:Name }?,
+    empty
+  }
+tei_graphic =
+  
+  ## (graphic) indicates the location of a graphic or illustration, either forming part of a text, or providing an image of it. [3.10. Graphics and Other Non-textual Components 12.1. Digital Facsimiles]
+  element graphic {
+    tei_model.descLike*,
+    tei_att.global.attributes,
+    tei_att.resourced.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_binaryObject =
+  
+  ## provides encoded binary data representing an inline graphic, audio, video or other object. [3.10. Graphics and Other Non-textual Components]
+  element binaryObject {
+    text,
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    [
+      a:documentation [
+        "The encoding used to encode the binary data. If not specified, this is assumed to be "
+        ns1:a [ href = "http://en.wikipedia.org/wiki/Base64" "Base64" ]
+        "."
+      ]
+    ]
+    attribute encoding {
+      list {
+        xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+      }
+    }?,
+    empty
+  }
+tei_milestone =
+  
+  ## (milestone) marks a boundary point separating any kind of section of a text, typically but not necessarily indicating a point at which some part of a standard reference system changes, where the change is not represented by a structural element. [3.11.3. Milestone
+  ## Elements]
+  element milestone {
+    empty,
+    tei_att.global.attributes,
+    tei_att.breaking.attributes,
+    tei_att.milestoneUnit.attributes,
+    tei_att.spanning.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_pb =
+  
+  ## (page beginning) marks the beginning of a new page in a paginated document. [3.11.3. Milestone
+  ## Elements]
+  element pb {
+    empty,
+    tei_att.global.attributes,
+    tei_att.breaking.attributes,
+    tei_att.spanning.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_lb =
+  
+  ## (line beginning) marks the beginning of a topographic line in some edition or version of a text. [3.11.3. Milestone
+  ## Elements 7.2.5. Speech Contents]
+  element lb {
+    empty,
+    tei_att.global.attributes,
+    tei_att.breaking.attributes,
+    tei_att.spanning.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_monogr =
+  
+  ## (monographic level) contains bibliographic elements describing an item (e.g. a book or journal) published as an independent item (i.e. as a separate physical object). [3.12.2.1. Analytic, Monographic, and Series Levels]
+  element monogr {
+    ((((tei_author | tei_editor | tei_respStmt),
+       (tei_author | tei_editor | tei_respStmt)*,
+       tei_title+,
+       (tei_model.ptrLike
+        | tei_idno
+        | tei_textLang
+        | tei_editor
+        | tei_respStmt)*)
+      | ((tei_title | tei_model.ptrLike | tei_idno)+,
+         (tei_textLang | tei_author | tei_editor | tei_respStmt)*)
+      | (tei_authority, tei_idno))?,
+     tei_availability*,
+     tei_model.noteLike*,
+     (tei_edition,
+      (tei_idno | tei_model.ptrLike | tei_editor | tei_respStmt)*)*,
+     tei_imprint,
+     (tei_imprint | tei_biblScope)*),
+    tei_att.global.attributes,
+    empty
+  }
+tei_author =
+  
+  ## (author) in a bibliographic reference, contains the name(s) of an author, personal or corporate, of a work; for example in the same form as that provided by a recognized bibliographic name authority. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement]
+  element author {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.naming.attributes,
+    empty
+  }
+tei_editor =
+  
+  ## contains a secondary statement of responsibility for a bibliographic item, for example the name of an individual, institution or organization, (or of several such) acting as editor, compiler, translator, etc. [3.12.2.2. Titles, Authors, and Editors]
+  element editor {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.naming.attributes,
+    empty
+  }
+tei_respStmt =
+  
+  ## (statement of responsibility) supplies a statement of responsibility for the intellectual content of a text, edition, recording, or series, where the specialized elements for authors, editors, etc. do not suffice or do not apply. May also be used to encode information about individuals or organizations which have played a role in the production or distribution of a bibliographic work. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement 2.2.2. The Edition Statement 2.2.5. The Series Statement]
+  element respStmt {
+    (((tei_resp+, tei_model.nameLike.agent+)
+      | (tei_model.nameLike.agent+, tei_resp+)),
+     tei_note*),
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    empty
+  }
+tei_resp =
+  
+  ## (responsibility) contains a phrase describing the nature of a person's intellectual responsibility, or an organization's role in the production or distribution of a work. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement 2.2.2. The Edition Statement 2.2.5. The Series Statement]
+  element resp {
+    tei_macro.phraseSeq.limited,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    tei_att.datable.attributes,
+    empty
+  }
+tei_title =
+  
+  ## (title) contains a title for any kind of work. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement 2.2.5. The Series Statement]
+  element title {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    tei_att.datable.attributes,
+    tei_att.typed.attribute.subtype,
+    
+    ## classifies the title according to some convenient typology.
+    ## Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] short; 5] desc (descriptive)
+    attribute type {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    
+    ## indicates the bibliographic level for a title, that is, whether it identifies an article, book, journal, series, or unpublished material.
+    attribute level {
+      
+      ## (analytic) the title applies to an analytic item, such as an article, poem, or other work published as part of a larger item.
+      "a"
+      | 
+        ## (monographic) the title applies to a monograph such as a book or other item considered to be a distinct publication, including single volumes of multi-volume works
+        "m"
+      | 
+        ## (journal) the title applies to any serial or periodical publication such as a journal, magazine, or newspaper
+        "j"
+      | 
+        ## (series) the title applies to a series of otherwise distinct publications such as a collection
+        "s"
+      | 
+        ## (unpublished) the title applies to any unpublished material (including theses and dissertations unless published by a commercial press)
+        "u"
+    }?,
+    empty
+  }
+tei_imprint =
+  
+  ## groups information relating to the publication or distribution of a bibliographic item. [3.12.2.4. Imprint, Size of a Document, and Reprint Information]
+  element imprint {
+    (empty*,
+     ((tei_model.imprintPart | tei_model.dateLike),
+      tei_respStmt*,
+      tei_model.global*)+),
+    tei_att.global.attributes,
+    empty
+  }
+tei_publisher =
+  
+  ## (publisher) provides the name of the organization responsible for the publication or distribution of a bibliographic item. [3.12.2.4. Imprint, Size of a Document, and Reprint Information 2.2.4. Publication, Distribution, Licensing, etc.]
+  element publisher {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    empty
+  }
+tei_biblScope =
+  
+  ## (scope of bibliographic reference) defines the scope of a bibliographic reference, for example as a list of page numbers, or a named subdivision of a larger work. [3.12.2.5. Scopes and Ranges in Bibliographic Citations]
+  element biblScope {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.citing.attributes,
+    empty
+  }
+tei_pubPlace =
+  
+  ## (publication place) contains the name of the place where a bibliographic item was published. [3.12.2.4. Imprint, Size of a Document, and Reprint Information]
+  element pubPlace {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.naming.attributes,
+    empty
+  }
+tei_bibl =
+  
+  ## (bibliographic citation) contains a loosely-structured bibliographic citation of which the sub-components may or may not be explicitly tagged. [3.12.1. Methods of Encoding Bibliographic References and Lists of References 2.2.7. The Source Description 16.3.2. Declarable Elements]
+  element bibl {
+    (text
+     | tei_model.gLike
+     | tei_model.highlighted
+     | tei_model.pPart.data
+     | tei_model.pPart.edit
+     | tei_model.segLike
+     | tei_model.ptrLike
+     | tei_model.biblPart
+     | tei_model.global)*,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    tei_att.docStatus.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_biblStruct =
+  
+  ## (structured bibliographic citation) contains a structured bibliographic citation, in which only bibliographic sub-elements appear and in a specified order. [3.12.1. Methods of Encoding Bibliographic References and Lists of References 2.2.7. The Source Description 16.3.2. Declarable Elements]
+  element biblStruct {
+    (tei_monogr+, (tei_model.noteLike | tei_model.ptrLike)*),
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    tei_att.docStatus.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_listBibl =
+  
+  ## (citation list) contains a list of bibliographic citations of any kind. [3.12.1. Methods of Encoding Bibliographic References and Lists of References 2.2.7. The Source Description 16.3.2. Declarable Elements]
+  element listBibl {
+    (tei_model.headLike*,
+     tei_desc*,
+     (tei_model.milestoneLike)*,
+     (tei_model.biblLike+, (tei_model.milestoneLike)*)+),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_l =
+  
+  ## (verse line) contains a single, possibly incomplete, line of verse. [3.13.1. Core Tags for Verse 3.13. Passages of Verse or Drama 7.2.5. Speech Contents]
+  element l {
+    ((text
+      | tei_model.gLike
+      | tei_model.phrase
+      | tei_model.inter
+      | tei_model.global)*)
+    >> sch:pattern [
+         id =
+           "tei_slk-l-abstractModel-structure-l-in-l-constraint-rule-12"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:l"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "ancestor::tei:l[not(.//tei:note//tei:l[. = current()])]"
+             "Abstract model violation: Lines may not contain lines or lg elements."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    empty
+  }
+tei_lg =
+  
+  ## (line group) contains one or more verse lines functioning as a formal unit, e.g. a stanza, refrain, verse paragraph, etc. [3.13.1. Core Tags for Verse 3.13. Passages of Verse or Drama 7.2.5. Speech Contents]
+  element lg {
+    ((tei_model.divTop | tei_model.global)*,
+     (tei_model.lLike
+      | tei_model.stageLike
+      | tei_model.labelLike
+      | tei_model.pPart.transcriptional
+      | tei_lg),
+     (tei_model.lLike
+      | tei_model.stageLike
+      | tei_model.labelLike
+      | tei_model.pPart.transcriptional
+      | tei_model.global
+      | tei_lg)*,
+     (tei_model.divBottom, tei_model.global*)*)
+    >> sch:pattern [
+         id = "tei_slk-lg-atleast1oflggapl-constraint-rule-13"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:lg"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test =
+               "count(descendant::tei:lg|descendant::tei:l|descendant::tei:gap) > 0"
+             "An lg element must contain at least one child l, lg, or gap element."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-lg-abstractModel-structure-lg-in-l-constraint-rule-14"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:lg"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "ancestor::tei:l[not(.//tei:note//tei:lg[. = current()])]"
+             "Abstract model violation: Lines may not contain line groups."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_teiCorpus =
+  [
+    a:documentation [
+      "(TEI corpus) contains the whole of a TEI encoded corpus, comprising a single corpus header and one or more "
+      ns1:code [ "<TEI>" ]
+      " elements, each containing a single text header and a text. [4. Default Text Structure 16.1. Varieties of Composite Text]"
+    ]
+  ]
+  element teiCorpus {
+    (tei_teiHeader, tei_model.resource*, tei_model.describedResource+),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    
+    ## (version) specifies the version number of the TEI Guidelines against which this document is valid.
+    attribute version {
+      xsd:token { pattern = "[\d]+(\.[\d]+){0,2}" }
+    }?,
+    empty
+  }
+tei_textLang =
+  
+  ## (text language) describes the languages and writing systems identified within the bibliographic work being described, rather than its description. [3.12.2.4. Imprint, Size of a Document, and Reprint Information 11.6.6. Languages and Writing Systems]
+  element textLang {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    
+    ## (main language) supplies a code which identifies the chief language used in the bibliographic work.
+    attribute mainLang {
+      xsd:language
+      | (
+         ##
+         "")
+    }?,
+    
+    ## (other languages) one or more codes identifying any other languages used in the bibliographic work.
+    attribute otherLangs {
+      list {
+        (xsd:language
+         | (
+            ##
+            ""))*
+      }
+    }?,
+    empty
+  }
+tei_teiHeader =
+  
+  ## (TEI header) supplies descriptive and declarative metadata associated with a digital resource or set of resources. [2.1.1. The TEI Header and Its Components 16.1. Varieties of Composite Text]
+  element teiHeader {
+    (tei_fileDesc, tei_model.teiHeaderPart*, tei_revisionDesc?),
+    tei_att.global.attributes,
+    empty
+  }
+tei_fileDesc =
+  
+  ## (file description) contains a full bibliographic description of an electronic file. [2.2. The File Description 2.1.1. The TEI Header and Its Components]
+  element fileDesc {
+    ((tei_titleStmt, tei_editionStmt?, tei_publicationStmt),
+     tei_sourceDesc+),
+    tei_att.global.attributes,
+    empty
+  }
+tei_titleStmt =
+  
+  ## (title statement) groups information about the title of a work and those responsible for its content. [2.2.1. The Title Statement 2.2. The File Description]
+  element titleStmt {
+    (tei_title+, tei_model.respLike*), tei_att.global.attributes, empty
+  }
+tei_editionStmt =
+  
+  ## (edition statement) groups information relating to one edition of a text. [2.2.2. The Edition Statement 2.2. The File Description]
+  element editionStmt {
+    (tei_model.pLike+ | (tei_edition, tei_model.respLike*)),
+    tei_att.global.attributes,
+    empty
+  }
+tei_edition =
+  
+  ## (edition) describes the particularities of one edition of a text. [2.2.2. The Edition Statement]
+  element edition {
+    tei_macro.phraseSeq, tei_att.global.attributes, empty
+  }
+tei_publicationStmt =
+  
+  ## (publication statement) groups information concerning the publication or distribution of an electronic or other text. [2.2.4. Publication, Distribution, Licensing, etc. 2.2. The File Description]
+  element publicationStmt {
+    ((tei_model.publicationStmtPart.agency,
+      tei_model.publicationStmtPart.detail*)+
+     | tei_model.pLike+),
+    tei_att.global.attributes,
+    empty
+  }
+tei_distributor =
+  
+  ## (distributor) supplies the name of a person or other agency responsible for the distribution of a text. [2.2.4. Publication, Distribution, Licensing, etc.]
+  element distributor {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    empty
+  }
+tei_authority =
+  
+  ## (release authority) supplies the name of a person or other agency responsible for making a work available, other than a publisher or distributor. [2.2.4. Publication, Distribution, Licensing, etc.]
+  element authority {
+    tei_macro.phraseSeq.limited,
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    empty
+  }
+tei_idno =
+  
+  ## (identifier) supplies any form of identifier used to identify some object, such as a bibliographic item, a person, a title, an organization, etc. in a standardized way. [14.3.1. Basic Principles 2.2.4. Publication, Distribution, Licensing, etc. 2.2.5. The Series Statement 3.12.2.4. Imprint, Size of a Document, and Reprint Information]
+  element idno {
+    (text | tei_model.gLike | tei_idno)*,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.typed.attribute.subtype,
+    
+    ## categorizes the identifier, for example as an ISBN, Social Security number, etc.
+    ## Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7] OCLC
+    attribute type {
+      [
+        a:documentation [
+          "International Standard Book Number: a 13- or (if assigned prior to 2007) 10-digit identifying number assigned by the publishing industry to a published book or similar item, registered with the "
+          ns1:a [
+            href = "https://www.isbn-international.org"
+            " International ISBN Agency."
+          ]
+          "\x{a}" ~
+          "                  "
+        ]
+      ]
+      "ISBN"
+      | 
+        ## International Standard Serial Number: an eight-digit number to uniquely identify a serial publication.
+        "ISSN"
+      | 
+        ## Digital Object Identifier: a unique string of letters and numbers assigned to an electronic document.
+        "DOI"
+      | [
+          a:documentation [
+            "Uniform Resource Identifier: a string of characters to uniquely identify a resource, following the syntax of "
+            ns1:a [
+              href = "https://datatracker.ietf.org/doc/html/rfc3986"
+              "RFC 3986"
+            ]
+            "."
+          ]
+        ]
+        "URI"
+      | 
+        ## A data number in the Virtual Internet Authority File assigned to link different names in catalogs around the world for the same entity.
+        "VIAF"
+      | 
+        ## English Short-Title Catalogue number: an identifying number assigned to a document in English printed in the British Isles or North America before 1801.
+        "ESTC"
+      | 
+        ## OCLC control number (record number) for the union catalog record in WorldCat, a union catalog for member libraries in the Online Computer Library Center global cooperative.
+        "OCLC"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_availability =
+  
+  ## (availability) supplies information about the availability of a text, for example any restrictions on its use or distribution, its copyright status, any licence applying to it, etc. [2.2.4. Publication, Distribution, Licensing, etc.]
+  element availability {
+    (tei_model.availabilityPart | tei_model.pLike)+,
+    tei_att.global.attributes,
+    
+    ## (status) supplies a code identifying the current availability of the text.
+    attribute status {
+      
+      ## (free) the text is freely available.
+      "free"
+      | 
+        ## (unknown) the status of the text is unknown.
+        "unknown"
+      | 
+        ## (restricted) the text is not freely available.
+        "restricted"
+    }?,
+    empty
+  }
+tei_licence =
+  
+  ## contains information about a licence or other legal agreement applicable to the text. [2.2.4. Publication, Distribution, Licensing, etc.]
+  element licence {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.pointing.attributes,
+    empty
+  }
+tei_sourceDesc =
+  
+  ## (source description) describes the source(s) from which an electronic text was derived or generated, typically a bibliographic description in the case of a digitized text, or a phrase such as born digital for a text which has no previous existence. [2.2.7. The Source Description]
+  element sourceDesc {
+    (tei_model.pLike+
+     | (tei_model.biblLike
+        | tei_model.sourceDescPart
+        | tei_model.listLike)+),
+    tei_att.global.attributes,
+    empty
+  }
+tei_biblFull =
+  
+  ## (fully-structured bibliographic citation) contains a fully-structured bibliographic citation, in which all components of the TEI file description are present. [3.12.1. Methods of Encoding Bibliographic References and Lists of References 2.2. The File Description 2.2.7. The Source Description 16.3.2. Declarable Elements]
+  element biblFull {
+    (((tei_titleStmt, tei_editionStmt?, tei_publicationStmt),
+      tei_sourceDesc*)
+     | (tei_fileDesc, tei_profileDesc)),
+    tei_att.global.attributes,
+    tei_att.canonical.attributes,
+    tei_att.docStatus.attributes,
+    empty
+  }
+tei_encodingDesc =
+  
+  ## (encoding description) documents the relationship between an electronic text and the source or sources from which it was derived. [2.3. The Encoding Description 2.1.1. The TEI Header and Its Components]
+  element encodingDesc {
+    (tei_model.encodingDescPart | tei_model.pLike)+,
+    tei_att.global.attributes,
+    empty
+  }
+tei_schemaRef =
+  
+  ## (schema reference) describes or points to a related customization or schema file. [2.3.10. The Schema Specification]
+  element schemaRef {
+    tei_model.descLike?,
+    tei_att.global.attributes,
+    tei_att.resourced.attributes,
+    tei_att.typed.attributes,
+    
+    ## the identifier used for the customization or schema.
+    attribute key { xsd:NCName }?,
+    empty
+  }
+tei_projectDesc =
+  
+  ## (project description) describes in detail the aim or purpose for which an electronic file was encoded, together with any other relevant information concerning the process by which it was assembled or collected. [2.3.1. The Project Description 2.3. The Encoding Description 16.3.2. Declarable Elements]
+  element projectDesc {
+    tei_model.pLike+, tei_att.global.attributes, empty
+  }
+tei_editorialDecl =
+  
+  ## (editorial practice declaration) provides details of editorial principles and practices applied during the encoding of a text. [2.3.3. The Editorial Practices Declaration 2.3. The Encoding Description 16.3.2. Declarable Elements]
+  element editorialDecl {
+    (tei_model.pLike | tei_model.editorialDeclPart)+,
+    tei_att.global.attributes,
+    empty
+  }
+tei_correction =
+  
+  ## (correction principles) states how and under what circumstances corrections have been made in the text. [2.3.3. The Editorial Practices Declaration 16.3.2. Declarable Elements]
+  element correction {
+    tei_model.pLike+,
+    tei_att.global.attributes,
+    
+    ## indicates the degree of correction applied to the text.
+    attribute status {
+      
+      ## the text has been thoroughly checked and proofread.
+      "high"
+      | 
+        ## the text has been checked at least once.
+        "medium"
+      | 
+        ## the text has not been checked.
+        "low"
+      | 
+        ## the correction status of the text is unknown.
+        "unknown"
+    }?,
+    
+    ## indicates the method adopted to indicate corrections within the text.
+    [ a:defaultValue = "silent" ]
+    attribute method {
+      
+      ## corrections have been made silently
+      "silent"
+      | 
+        ## corrections have been represented using markup
+        "markup"
+    }?,
+    empty
+  }
+tei_segmentation =
+  
+  ## (segmentation) describes the principles according to which the text has been segmented, for example into sentences, tone-units, graphemic strata, etc. [2.3.3. The Editorial Practices Declaration 16.3.2. Declarable Elements]
+  element segmentation {
+    tei_model.pLike+, tei_att.global.attributes, empty
+  }
+tei_interpretation =
+  
+  ## (interpretation) describes the scope of any analytic or interpretive information added to the text in addition to the transcription. [2.3.3. The Editorial Practices Declaration]
+  element interpretation {
+    tei_model.pLike+, tei_att.global.attributes, empty
+  }
+tei_tagsDecl =
+  
+  ## (tagging declaration) provides detailed information about the tagging applied to a document. [2.3.4. The Tagging Declaration 2.3. The Encoding Description]
+  element tagsDecl {
+    (tei_rendition*, tei_namespace*),
+    tei_att.global.attributes,
+    [
+      a:documentation [
+        "indicates whether the element types listed exhaustively include all those found within "
+        ns1:code [ "<text>" ]
+        ", or represent only a subset."
+      ]
+    ]
+    attribute partial { xsd:boolean }?,
+    empty
+  }
+tei_tagUsage =
+  
+  ## (element usage) documents the usage of a specific element within a specified document. [2.3.4. The Tagging Declaration]
+  element tagUsage {
+    tei_macro.limitedContent,
+    tei_att.global.attributes,
+    [
+      a:documentation [
+        "(generic identifier) specifies the name (generic identifier) of the element indicated by the tag, within the namespace indicated by the parent "
+        ns1:code [ "<namespace>" ]
+        " element."
+      ]
+    ]
+    attribute gi { xsd:Name },
+    
+    ## specifies the number of occurrences of this element within the text.
+    attribute occurs { xsd:nonNegativeInteger }?,
+    [
+      a:documentation [
+        "(with unique identifier) specifies the number of occurrences of this element within the text which bear a distinct value for the global "
+        ns1:code [ "@xml:id" ]
+        " attribute."
+      ]
+    ]
+    attribute withId { xsd:nonNegativeInteger }?,
+    empty
+  }
+tei_namespace =
+  
+  ## (namespace) supplies the formal name of the namespace to which the elements documented by its children belong. [2.3.4. The Tagging Declaration]
+  element namespace {
+    tei_tagUsage+,
+    tei_att.global.attributes,
+    
+    ## specifies the full formal name of the namespace concerned.
+    attribute name {
+      xsd:anyURI { pattern = "\S+" }?
+    },
+    empty
+  }
+tei_rendition =
+  
+  ## (rendition) supplies information about the rendition or appearance of one or more elements in the source text. [2.3.4. The Tagging Declaration]
+  element rendition {
+    tei_macro.limitedContent,
+    tei_att.global.attributes,
+    tei_att.styleDef.attributes,
+    
+    ## where CSS is used, provides a way of defining pseudo-elements, that is, styling rules applicable to specific sub-portions of an element.
+    ## Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after
+    attribute scope {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    [
+      a:documentation [
+        "contains a selector or series of selectors specifying the elements to which the contained style description applies, expressed in the language specified in the "
+        ns1:code [ "@scheme" ]
+        " attribute."
+      ]
+    ]
+    attribute selector { xsd:string }?,
+    empty
+  }
+tei_profileDesc =
+  
+  ## (text-profile description) provides a detailed description of non-bibliographic aspects of a text, specifically the languages and sublanguages used, the situation in which it was produced, the participants and their setting. [2.4. The Profile Description 2.1.1. The TEI Header and Its Components]
+  element profileDesc {
+    tei_model.profileDescPart*, tei_att.global.attributes, empty
+  }
+tei_handNote =
+  
+  ## (note on hand) describes a particular style or hand distinguished within a manuscript. [11.7.2. Writing, Decoration, and Other Notations]
+  element handNote {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    tei_att.handFeatures.attributes,
+    empty
+  }
+tei_abstract =
+  
+  ## contains a summary or formal abstract prefixed to an existing source document by the encoder. [2.4.4. Abstracts]
+  element abstract {
+    (tei_model.pLike | tei_model.listLike | tei_listBibl)+,
+    tei_att.global.attributes,
+    empty
+  }
+tei_langUsage =
+  
+  ## (language usage) describes the languages, sublanguages, registers, dialects, etc. represented within a text. [2.4.2. Language Usage 2.4. The Profile Description 16.3.2. Declarable Elements]
+  element langUsage {
+    (tei_model.pLike+ | tei_language+), tei_att.global.attributes, empty
+  }
+tei_language =
+  
+  ## (language) characterizes a single language or sublanguage used within a text. [2.4.2. Language Usage]
+  element language {
+    tei_macro.phraseSeq.limited,
+    tei_att.global.attributes,
+    tei_att.scope.attributes,
+    [
+      a:documentation [
+        "(identifier) Supplies a language code constructed as defined in "
+        ns1:a [ href = "https://tools.ietf.org/html/bcp47" "BCP 47" ]
+        " which is used to identify the language documented by this element, and which may be referenced by the global "
+        ns1:code [ "@xml:lang" ]
+        " attribute."
+      ]
+    ]
+    attribute ident {
+      xsd:language
+      | (
+         ##
+         "")
+    },
+    
+    ## specifies the approximate percentage of the text which uses this language.
+    attribute usage { xsd:nonNegativeInteger }?,
+    empty
+  }
+tei_textClass =
+  
+  ## (text classification) groups information which describes the nature or topic of a text in terms of a standard classification scheme, thesaurus, etc. [2.4.3. The Text Classification]
+  element textClass {
+    (tei_keywords)*, tei_att.global.attributes, empty
+  }
+tei_keywords =
+  
+  ## (keywords) contains a list of keywords or phrases identifying the topic or nature of a text. [2.4.3. The Text Classification]
+  element keywords {
+    (tei_list),
+    tei_att.global.attributes,
+    [
+      a:documentation [
+        "identifies the controlled vocabulary within which the set of keywords concerned is defined, for example by a "
+        ns1:code [ "<taxonomy>" ]
+        " element, or by some other resource."
+      ]
+    ]
+    attribute scheme {
+      xsd:anyURI { pattern = "\S+" }
+    }?,
+    empty
+  }
+tei_revisionDesc =
+  
+  ## (revision description) summarizes the revision history for a file. [2.6. The Revision Description 2.1.1. The TEI Header and Its Components]
+  element revisionDesc {
+    (tei_list+ | tei_listChange+ | tei_change+),
+    tei_att.global.attributes,
+    tei_att.docStatus.attributes,
+    empty
+  }
+tei_change =
+  
+  ## (change) documents a change or set of changes made during the production of a source document, or during the revision of an electronic file. [2.6. The Revision Description 2.4.1. Creation 12.7. Identifying Changes and Revisions]
+  element change {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    tei_att.ascribed.attributes,
+    tei_att.datable.attributes,
+    tei_att.docStatus.attributes,
+    tei_att.typed.attributes,
+    
+    ## (target) points to one or more elements that belong to this change.
+    attribute target {
+      list {
+        xsd:anyURI { pattern = "\S+" }+
+      }
+    }?,
+    empty
+  }
+tei_listChange =
+  
+  ## groups a number of change descriptions associated with either the creation of a source text or the revision of an encoded text. [2.6. The Revision Description 12.7. Identifying Changes and Revisions]
+  element listChange {
+    (tei_desc*, (tei_listChange | tei_change)+),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    [
+      a:defaultValue = "true"
+      a:documentation [
+        "indicates whether the ordering of its child "
+        ns1:code [ "<change>" ]
+        " elements is to be considered significant or not."
+      ]
+    ]
+    attribute ordered { xsd:boolean }?,
+    empty
+  }
+tei_TEI =
+  [
+    a:documentation [
+      "(TEI document) contains a single TEI-conformant document, combining a single TEI header with one or more members of the model.resource class. Multiple "
+      ns1:code [ "<TEI>" ]
+      " elements may be combined within a "
+      ns1:code [ "<TEI>" ]
+      " (or "
+      ns1:code [ "<teiCorpus>" ]
+      ") element. [4. Default Text Structure 16.1. Varieties of Composite Text]"
+    ]
+  ]
+  element TEI {
+    (tei_teiHeader,
+     ((tei_model.resource+, tei_TEI*) | tei_TEI+)),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    
+    ## specifies the version number of the TEI Guidelines against which this document is valid.
+    attribute version {
+      xsd:token { pattern = "[\d]+(\.[\d]+){0,2}" }
+    }?,
+    empty
+  }
+tei_text =
+  
+  ## (text) contains a single text of any kind, whether unitary or composite, for example a poem or drama, a collection of essays, a novel, a dictionary, or a corpus sample. [4. Default Text Structure 16.1. Varieties of Composite Text]
+  element text {
+    (tei_model.global*,
+     (tei_front, tei_model.global*)?,
+     (tei_body),
+     tei_model.global*,
+     (tei_back, tei_model.global*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_body =
+  
+  ## (text body) contains the whole body of a single unitary text, excluding any front or back matter. [4. Default Text Structure]
+  element body {
+    (tei_model.global*,
+     (tei_model.divTop, (tei_model.global | tei_model.divTop)*)?,
+     (tei_model.divGenLike,
+      (tei_model.global | tei_model.divGenLike)*)?,
+     ((tei_model.divLike, (tei_model.global | tei_model.divGenLike)*)+
+      | (tei_model.div1Like,
+         (tei_model.global | tei_model.divGenLike)*)+
+      | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+         ((tei_model.divLike,
+           (tei_model.global | tei_model.divGenLike)*)+
+          | (tei_model.div1Like,
+             (tei_model.global | tei_model.divGenLike)*)+)?)),
+     (tei_model.divBottom, tei_model.global*)*),
+    tei_att.global.attributes,
+    empty
+  }
+tei_div =
+  
+  ## (text division) contains a subdivision of the front, body, or back of a text. [4.1. Divisions of the Body]
+  element div {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.divLike | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.divLike | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?)
+    >> sch:pattern [
+         id =
+           "tei_slk-div-abstractModel-structure-div-in-l-constraint-rule-15"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:l//tei:div"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "ancestor::tei:floatingText"
+             "\x{a}" ~
+             "          Abstract model violation: Metrical lines may not contain higher-level structural elements such as div, unless div is a descendant of floatingText.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-div-abstractModel-structure-div-in-ab-or-p-constraint-rule-16"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:div"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "(ancestor::tei:p or ancestor::tei:ab) and not(ancestor::tei:floatingText)"
+             "\x{a}" ~
+             "          Abstract model violation: p and ab may not contain higher-level structural elements such as div, unless div is a descendant of floatingText.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.placement.attributes,
+    tei_att.typed.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_div1 =
+  
+  ## (level-1 text division) contains a first-level subdivision of the front, body, or back of a text. [4.1.2. Numbered Divisions]
+  element div1 {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.div2Like | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.div2Like | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_div2 =
+  
+  ## (level-2 text division) contains a second-level subdivision of the front, body, or back of a text. [4.1.2. Numbered Divisions]
+  element div2 {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.div3Like | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.div3Like | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_div3 =
+  
+  ## (level-3 text division) contains a third-level subdivision of the front, body, or back of a text. [4.1.2. Numbered Divisions]
+  element div3 {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.div4Like | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.div4Like | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_div4 =
+  
+  ## (level-4 text division) contains a fourth-level subdivision of the front, body, or back of a text. [4.1.2. Numbered Divisions]
+  element div4 {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.div5Like | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.div5Like | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_div5 =
+  
+  ## (level-5 text division) contains a fifth-level subdivision of the front, body, or back of a text. [4.1.2. Numbered Divisions]
+  element div5 {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.div6Like | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.div6Like | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_div6 =
+  
+  ## (level-6 text division) contains a sixth-level subdivision of the front, body, or back of a text. [4.1.2. Numbered Divisions]
+  element div6 {
+    ((tei_model.divTop | tei_model.global)*,
+     ((((tei_model.div7Like | tei_model.divGenLike), tei_model.global*)+
+       | (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+          ((tei_model.div7Like | tei_model.divGenLike),
+           tei_model.global*)*)),
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_div7 =
+  
+  ## (level-7 text division) contains the smallest possible subdivision of the front, body or back of a text, larger than a paragraph. [4.1.2. Numbered Divisions]
+  element div7 {
+    ((tei_model.divTop | tei_model.global)*,
+     (((tei_schemaSpec | tei_model.common), tei_model.global*)+,
+      (tei_model.divBottom, tei_model.global*)*)?),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_front =
+  
+  ## (front matter) contains any prefatory matter (headers, abstracts, title page, prefaces, dedications, etc.) found at the start of a document, before the main body. [4.6. Title Pages 4. Default Text Structure]
+  element front {
+    ((tei_model.frontPart
+      | tei_model.pLike
+      | tei_model.pLike.front
+      | tei_model.global)*,
+     (((tei_model.div1Like,
+        (tei_model.div1Like | tei_model.frontPart | tei_model.global)*)
+       | (tei_model.divLike,
+          (tei_model.divLike
+           | tei_model.frontPart
+           | tei_model.global)*)),
+      (tei_model.divBottom,
+       (tei_model.divBottom | tei_model.global)*)?)?),
+    tei_att.global.attributes,
+    empty
+  }
+tei_back =
+  
+  ## (back matter) contains any appendixes, etc. following the main part of a text. [4.7. Back Matter 4. Default Text Structure]
+  element back {
+    ((tei_model.frontPart
+      | tei_model.pLike.front
+      | tei_model.pLike
+      | tei_model.listLike
+      | tei_model.global)*,
+     ((tei_model.div1Like,
+       (tei_model.frontPart | tei_model.div1Like | tei_model.global)*)
+      | (tei_model.divLike,
+         (tei_model.frontPart
+          | tei_model.divLike
+          | tei_model.global)*))?,
+     (tei_model.divBottomPart,
+      (tei_model.divBottomPart | tei_model.global)*)?),
+    tei_att.global.attributes,
+    empty
+  }
+tei_att.global.linking.attributes =
+  tei_att.global.linking.attribute.corresp,
+  tei_att.global.linking.attribute.synch,
+  tei_att.global.linking.attribute.sameAs,
+  tei_att.global.linking.attribute.copyOf,
+  tei_att.global.linking.attribute.next,
+  tei_att.global.linking.attribute.prev,
+  tei_att.global.linking.attribute.exclude,
+  tei_att.global.linking.attribute.select
+tei_att.global.linking.attribute.corresp =
+  
+  ## (corresponds) points to elements that correspond to the current element in some way.
+  attribute corresp {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.global.linking.attribute.synch =
+  
+  ## (synchronous) points to elements that are synchronous with the current element.
+  attribute synch {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.global.linking.attribute.sameAs =
+  
+  ## points to an element that is the same as the current element.
+  attribute sameAs {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+tei_att.global.linking.attribute.copyOf =
+  
+  ## points to an element of which the current element is a copy.
+  attribute copyOf {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+tei_att.global.linking.attribute.next =
+  
+  ## (next) points to the next element of a virtual aggregate of which the current element is part.
+  attribute next {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+tei_att.global.linking.attribute.prev =
+  
+  ## (previous) points to the previous element of a virtual aggregate of which the current element is part.
+  attribute prev {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+tei_att.global.linking.attribute.exclude =
+  
+  ## points to elements that are in exclusive alternation with the current element.
+  attribute exclude {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.global.linking.attribute.select =
+  
+  ## selects one or more alternants; if one alternant is selected, the ambiguity or uncertainty is marked as resolved. If more than one alternant is selected, the degree of ambiguity or uncertainty is marked as reduced by the number of alternants not selected.
+  attribute select {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_link =
+  
+  ## (link) defines an association or hypertextual link among elements or passages, of some type not more precisely specifiable by other elements. [17.1. Links]
+  element link {
+    empty
+    >> sch:pattern [
+         id = "tei_slk-link-linkTargets3-constraint-rule-17"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:link"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "contains(normalize-space(@target),' ')"
+             "You must supply at least two values for @target or  on "
+             sch:name [ ]
+             "\x{a}" ~
+             "               "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.pointing.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_linkGrp =
+  
+  ## (link group) defines a collection of associations or hypertextual links. [17.1. Links]
+  element linkGrp {
+    (tei_model.descLike*, (tei_link | tei_ptr)+),
+    tei_att.global.attributes,
+    empty
+  }
+tei_anchor =
+  
+  ## (anchor point) attaches an identifier to a point within a text, whether or not it corresponds with a textual element. [8.4.2. Synchronization and Overlap 17.5. Correspondence and Alignment]
+  element anchor {
+    empty, tei_att.global.attributes, tei_att.typed.attributes, empty
+  }
+tei_seg =
+  
+  ## (arbitrary segment) represents any segmentation of text below the chunk level. [17.3. Blocks, Segments, and Anchors 6.2. Components of the Verse Line 7.2.5. Speech Contents]
+  element seg {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    tei_att.written.attributes,
+    empty
+  }
+tei_alt =
+  
+  ## (alternation) identifies an alternation or a set of choices among elements or passages. [17.8. Alternation]
+  element alt {
+    empty,
+    tei_att.global.attributes,
+    tei_att.pointing.attribute.targetLang,
+    tei_att.pointing.attribute.evaluate,
+    tei_att.typed.attributes,
+    
+    ## specifies the destination of the reference by supplying one or more URI References.
+    attribute target {
+      list {
+        xsd:anyURI { pattern = "\S+" },
+        xsd:anyURI { pattern = "\S+" },
+        xsd:anyURI { pattern = "\S+" }*
+      }
+    }?,
+    
+    ## states whether the alternations gathered in this collection are exclusive or inclusive.
+    attribute mode {
+      
+      ## (exclusive) indicates that the alternation is exclusive, i.e. that at most one of the alternatives occurs.
+      "excl"
+      | 
+        ## (inclusive) indicates that the alternation is not exclusive, i.e. that one or more of the alternatives occur.
+        "incl"
+    }?,
+    [
+      a:documentation [
+        "If "
+        ns1:code [ "@mode" ]
+        " is excl, each weight states the probability that the corresponding alternative occurs. If "
+        ns1:code [ "@mode" ]
+        " is incl each weight states the probability that the corresponding alternative occurs given that at least one of the other alternatives occurs."
+      ]
+    ]
+    attribute weights {
+      list {
+        xsd:double { minInclusive = "0" maxInclusive = "1" },
+        xsd:double { minInclusive = "0" maxInclusive = "1" },
+        xsd:double { minInclusive = "0" maxInclusive = "1" }*
+      }
+    }?,
+    empty
+  }
+tei_standOff =
+  
+  ## Functions as a container element for linked data, contextual information, and stand-off annotations embedded in a TEI document. [17.10. The standOff Container]
+  element standOff {
+    (tei_model.standOffPart+)
+    >> sch:pattern [
+         id =
+           "tei_slk-standOff-nested_standOff_should_be_typed-constraint-rule-18"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:standOff"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "@type or not(ancestor::tei:standOff)"
+             "This\x{a}" ~
+             "        "
+             sch:name [ ]
+             " element must have a @type attribute, since it is\x{a}" ~
+             "        nested inside a "
+             sch:name [ ]
+             "\x{a}" ~
+             "               "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_annotation =
+  [
+    a:documentation [
+      "represents an annotation following the "
+      ns1:a [ href = "#WADM" "Web Annotation Data Model" ]
+      ". [17.10. The standOff Container]"
+    ]
+  ]
+  element annotation {
+    (tei_respStmt*,
+     tei_revisionDesc*,
+     tei_licence*,
+     tei_model.annotationPart.body*),
+    tei_att.global.attribute.n,
+    tei_att.global.attribute.xmllang,
+    tei_att.global.attribute.xmlbase,
+    tei_att.global.attribute.xmlspace,
+    tei_att.global.analytic.attribute.ana,
+    tei_att.global.change.attribute.change,
+    tei_att.global.facs.attribute.facs,
+    tei_att.global.linking.attribute.corresp,
+    tei_att.global.linking.attribute.synch,
+    tei_att.global.linking.attribute.sameAs,
+    tei_att.global.linking.attribute.copyOf,
+    tei_att.global.linking.attribute.next,
+    tei_att.global.linking.attribute.prev,
+    tei_att.global.linking.attribute.exclude,
+    tei_att.global.linking.attribute.select,
+    tei_att.global.rendition.attribute.rend,
+    tei_att.global.rendition.attribute.style,
+    tei_att.global.rendition.attribute.rendition,
+    tei_att.global.responsibility.attribute.cert,
+    tei_att.global.responsibility.attribute.resp,
+    tei_att.pointing.attribute.targetLang,
+    tei_att.pointing.attribute.evaluate,
+    
+    ## (identifier) provides a unique identifier for the element bearing the attribute.
+    attribute xml:id { xsd:ID },
+    
+    ## specifies the destination of the reference by supplying one or more URI References.
+    attribute target {
+      list {
+        xsd:anyURI { pattern = "\S+" }+
+      }
+    },
+    
+    ##
+    attribute motivation {
+      list {
+        (
+         ## intent is to assess the target resource in some way, rather than simply make a comment about it
+         "assessing"
+         | 
+           ## intent is to create a bookmark to the target or part thereof
+           "bookmarking"
+         | 
+           ## intent is to classify the target in some way
+           "classifying"
+         | 
+           ## intent is to comment about the target
+           "commenting"
+         | 
+           ## intent is to describe the target, rather than (for example) comment on it
+           "describing"
+         | 
+           ## intent is to request an edit or a change to the target resource
+           "editing"
+         | 
+           ## intent is to highlight the target resource or a segment thereof
+           "highlighting"
+         | 
+           ## intent is to assign an identity to the target
+           "identifying"
+         | 
+           ## intent is to link to a resource related to the target
+           "linking"
+         | 
+           ## intent is to assign some value or quality to the target
+           "moderating"
+         | 
+           ## intent is to ask a question about the target
+           "questioning"
+         | 
+           ## intent is to reply to a previous statement, either an annotation or another resource
+           "replying"
+         | 
+           ## intent is to associate a tag with the target
+           "tagging")+
+      }
+    }?,
+    empty
+  }
+tei_msDesc =
+  
+  ## (manuscript description) contains a description of a single identifiable manuscript or other text-bearing object such as an early printed book. [11.1. Overview]
+  element msDesc {
+    (tei_msIdentifier,
+     tei_model.headLike*,
+     (tei_model.pLike+ | (tei_physDesc)*))
+    >> sch:pattern [
+         id = "tei_slk-msDesc-one_ms_singleton_max-constraint-rule-19"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:msContents|tei:physDesc|tei:history|tei:additional"
+           "\x{a}" ~
+           "               "
+           sch:let [ name = "gi" value = "name(.)" ]
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "preceding-sibling::*[ name(.) eq $gi ]                           and                           not( following-sibling::*[ name(.) eq $gi ] )"
+             "\x{a}" ~
+             "          Only one "
+             sch:name [ ]
+             " is allowed as a child of "
+             sch:value-of [ select = "name(..)" ]
+             ".\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.docStatus.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_msIdentifier =
+  
+  ## (manuscript identifier) contains the information required to identify the manuscript or similar object being described. [11.4. The Manuscript Identifier]
+  element msIdentifier {
+    ((tei_placeName?,
+      tei_country?,
+      tei_region?,
+      tei_settlement?,
+      tei_institution?,
+      tei_repository?,
+      tei_collection*,
+      tei_idno*),
+     (tei_msName | tei_altIdentifier)*)
+    >> sch:pattern [
+         id = "tei_slk-msIdentifier-msId_minimal-constraint-rule-20"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:msIdentifier"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "not( parent::tei:msPart )                           and                           ( child::*[1]/self::idno  or  child::*[1]/self::altIdentifier  or  normalize-space(.) eq '')"
+             "An msIdentifier must contain either a repository or location."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    empty
+  }
+tei_institution =
+  
+  ## (institution) contains the name of an organization such as a university or library, with which a manuscript or other object is identified, generally its holding institution. [11.4. The Manuscript Identifier]
+  element institution {
+    tei_macro.phraseSeq.limited,
+    tei_att.global.attributes,
+    tei_att.naming.attributes,
+    empty
+  }
+tei_repository =
+  
+  ## (repository) contains the name of a repository within which manuscripts or other objects are stored, possibly forming part of an institution. [11.4. The Manuscript Identifier]
+  element repository {
+    tei_macro.phraseSeq.limited,
+    tei_att.global.attributes,
+    tei_att.naming.attributes,
+    empty
+  }
+tei_collection =
+  
+  ## (collection) contains the name of a collection of manuscripts or other objects, not necessarily located within a single repository. [11.4. The Manuscript Identifier]
+  element collection {
+    tei_macro.phraseSeq.limited,
+    tei_att.global.attributes,
+    tei_att.naming.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_altIdentifier =
+  
+  ## (alternative identifier) contains an alternative or former structured identifier used for a manuscript or other object, such as a former catalogue number. [11.4. The Manuscript Identifier]
+  element altIdentifier {
+    (tei_placeName?,
+     tei_country?,
+     tei_region?,
+     tei_settlement?,
+     tei_institution?,
+     tei_repository?,
+     tei_collection?,
+     tei_idno,
+     tei_note?),
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_msName =
+  
+  ## (manuscript name) contains a proper noun or noun phrase used for a manuscript, or other object, as opposed to a formal identification number or classmark. [11.4. The Manuscript Identifier]
+  element msName {
+    (text | tei_model.gLike | tei_rs | tei_name)*,
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_physDesc =
+  
+  ## (physical description) contains a full physical description of a manuscript, manuscript part, or other object optionally subdivided using more specialized elements from the model.physDescPart class. [11.7. Physical Description]
+  element physDesc {
+    (tei_model.pLike*, tei_handDesc?), tei_att.global.attributes, empty
+  }
+tei_handDesc =
+  
+  ## (description of hands) contains a description of all the different hands used in a manuscript or other object. [11.7.2. Writing, Decoration, and Other Notations]
+  element handDesc {
+    (tei_model.pLike+ | tei_handNote+),
+    tei_att.global.attributes,
+    
+    ## (hands) specifies the number of distinct hands identified within the manuscript.
+    attribute hands { xsd:nonNegativeInteger }?,
+    empty
+  }
+tei_model.persNamePart = tei_surname
+tei_model.persNamePart_alternation = tei_surname
+tei_model.persNamePart_sequence = tei_surname
+tei_model.persNamePart_sequenceOptional = tei_surname?
+tei_model.persNamePart_sequenceOptionalRepeatable = tei_surname*
+tei_model.persNamePart_sequenceRepeatable = tei_surname+
+tei_orgName =
+  
+  ## (organization name) contains an organizational name. [14.2.2. Organizational Names]
+  element orgName {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.personal.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_persName =
+  
+  ## (personal name) contains a proper noun or proper-noun phrase referring to a person, possibly including one or more of the person's forenames, surnames, honorifics, added names, etc. [14.2.1. Personal Names]
+  element persName {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.personal.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_surname =
+  
+  ## (surname) contains a family (inherited) name, as opposed to a given, baptismal, or nick name. [14.2.1. Personal Names]
+  element surname {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.personal.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_placeName =
+  
+  ## (place name) contains an absolute or relative place name. [14.2.3. Place Names]
+  element placeName {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.personal.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_country =
+  
+  ## (country) contains the name of a geo-political unit, such as a nation, country, colony, or commonwealth, larger than or administratively superior to a region and smaller than a bloc. [14.2.3. Place Names]
+  element country {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.naming.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_region =
+  
+  ## (region) contains the name of an administrative unit such as a state, province, or county, larger than a settlement, but smaller than a country. [14.2.3. Place Names]
+  element region {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.naming.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_settlement =
+  
+  ## (settlement) contains the name of a settlement such as a city, town, or village identified as a single geo-political or administrative unit. [14.2.3. Place Names]
+  element settlement {
+    tei_macro.phraseSeq,
+    tei_att.global.attributes,
+    tei_att.datable.attributes,
+    tei_att.naming.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_listPerson =
+  
+  ## (list of persons) contains a list of descriptions, each of which provides information about an identifiable person or a group of people, for example the participants in a language interaction, or the people referred to in a historical source. [14.3.2. The Person Element 16.2. Contextual Information 2.4. The Profile Description 16.3.2. Declarable Elements]
+  element listPerson {
+    (tei_model.headLike*,
+     tei_desc*,
+     empty*,
+     ((tei_model.personLike | tei_listPerson)+, empty*)+),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_org =
+  
+  ## (organization) provides information about an identifiable organization such as a business, a tribe, or any other grouping of people. [14.3.3. Organizational Data]
+  element org {
+    (tei_model.headLike*,
+     (tei_model.pLike*
+      | (tei_model.labelLike
+         | tei_model.nameLike
+         | tei_model.placeLike
+         | tei_model.orgPart
+         | tei_model.milestoneLike)*),
+     (tei_model.noteLike
+      | tei_model.biblLike
+      | tei_model.ptrLike
+      | tei_linkGrp
+      | tei_link)*,
+     tei_model.personLike*),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    
+    ## specifies a primary role or classification for the organization.
+    attribute role {
+      list {
+        xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+      }
+    }?,
+    empty
+  }
+tei_person =
+  
+  ## (person) provides information about an identifiable individual, for example a participant in a language interaction, or a person referred to in a historical source. [14.3.2. The Person Element 16.2.2. The Participant Description]
+  element person {
+    (tei_model.pLike+
+     | (tei_model.personPart | tei_model.global | tei_model.ptrLike)*),
+    tei_att.global.attributes,
+    
+    ## specifies a primary role or classification for the person.
+    attribute role {
+      list {
+        xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+      }
+    }?,
+    
+    ## specifies the sex of the person.
+    attribute sex {
+      list {
+        xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+      }
+    }?,
+    
+    ## specifies the gender of the person.
+    attribute gender {
+      list {
+        xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+      }
+    }?,
+    
+    ## specifies an age group for the person.
+    attribute age {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_place =
+  
+  ## (place) contains data about a geographic location. [14.3.4. Places]
+  element place {
+    (tei_model.headLike*,
+     (tei_model.pLike*
+      | (tei_model.labelLike
+         | tei_model.placeStateLike
+         | tei_model.eventLike
+         | tei_name)*),
+     (tei_model.noteLike
+      | tei_model.biblLike
+      | tei_model.ptrLike
+      | tei_idno
+      | tei_linkGrp
+      | tei_link)*,
+     (tei_model.placeLike)*),
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_model.contentPart = tei_elementRef | tei_macroRef
+tei_att.namespaceable.attributes = tei_att.namespaceable.attribute.ns
+tei_att.namespaceable.attribute.ns =
+  
+  ## (namespace) specifies the namespace to which the element(s) being specified belongs.
+  [ a:defaultValue = "http://www.tei-c.org/ns/1.0" ]
+  attribute ns {
+    xsd:anyURI { pattern = "\S+" }?
+  }?
+tei_att =
+  
+  ## (attribute) contains the name of an attribute appearing within running text. [23. Documentation Elements]
+  element att {
+    xsd:Name,
+    tei_att.global.attributes,
+    
+    ## (scheme) supplies an identifier for the scheme in which this name is defined.
+    ## Sample values include: 1] TEI (Text Encoding Initiative); 2] DBK (Docbook); 3] XX (unknown); 4] imaginary (imaginary); 5] XHTML (XHTML); 6] XML (XML); 7] XI (XI)
+    [ a:defaultValue = "TEI" ]
+    attribute scheme {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_eg =
+  
+  ## (example) contains any kind of illustrative example. [23.5. Element Specifications 23.5.3. Attribute List Specification]
+  element eg { tei_macro.phraseSeq, tei_att.global.attributes, empty }
+tei_egXML =
+  [
+    a:documentation [
+      "(example of XML) a single XML fragment demonstrating the use of some XML, such as elements, attributes, or processing instructions, etc., in which the "
+      ns1:code [ "<egXML>" ]
+      " element functions as the root element. [23.1.1. Phrase Level Terms]"
+    ]
+  ]
+  element teix:egXML {
+    (text | anyElement_egXML_1)*,
+    tei_att.global.attributes,
+    
+    ## indicates the intended validity of the example with respect to a schema.
+    [ a:defaultValue = "true" ]
+    attribute valid {
+      
+      ## the example is intended to be fully valid, assuming that its root element, or a provided root element, could have been used as a possible root element in the schema concerned.
+      "true"
+      | 
+        ## the example could be transformed into a valid document by inserting any number of valid attributes and child elements anywhere within it; or it is valid against a version of the schema concerned in which the provision of character data, list, element, or attribute values has been made optional.
+        "feasible"
+      | 
+        ## the example is not intended to be valid, and contains deliberate errors.
+        "false"
+    }?,
+    empty
+  }
+tei_gi =
+  
+  ## (element name) contains the name (generic identifier) of an element. [23. Documentation Elements 23.5. Element Specifications]
+  element gi {
+    xsd:Name,
+    tei_att.global.attributes,
+    
+    ## supplies the name of the scheme in which this name is defined.
+    ## Sample values include: 1] TEI; 2] DBK (docbook); 3] XX (unknown); 4] Schematron; 5] HTML
+    [ a:defaultValue = "TEI" ]
+    attribute scheme {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_ident =
+  [
+    a:documentation [
+      "(identifier) contains an identifier or name for an object of some kind in a formal language. "
+      ns1:code [ "<ident>" ]
+      " is used for tokens such as variable names, class names, type names, function names etc. in formal programming languages. [23.1.1. Phrase Level Terms]"
+    ]
+  ]
+  element ident {
+    text, tei_att.global.attributes, tei_att.typed.attributes, empty
+  }
+tei_tag =
+  
+  ## (tag) contains text of a complete start- or end-tag, possibly including attribute specifications, but excluding the opening and closing markup delimiter characters. [23. Documentation Elements]
+  element tag {
+    text,
+    tei_att.global.attributes,
+    tei_att.typed.attribute.subtype,
+    
+    ## indicates the type of XML tag intended.
+    attribute type {
+      
+      ## a start-tag, with delimiters < and > is intended
+      "start"
+      | 
+        ## an end-tag, with delimiters </ and > is intended
+        "end"
+      | 
+        ## an empty tag, with delimiters < and /> is intended
+        "empty"
+      | 
+        ## a pi (processing instruction), with delimiters <? and ?> is intended
+        "pi"
+      | 
+        ## a comment, with delimiters <!-- and --> is intended
+        "comment"
+      | 
+        ## a marked-section, with delimiters <[CDATA[ and ]]> is intended
+        "ms"
+    }?,
+    
+    ## supplies the name of the schema in which this tag is defined.
+    ## Sample values include: 1] TEI (text encoding initiative); 2] DBK (docbook); 3] XX (unknown); 4] Schematron; 5] HTML
+    [ a:defaultValue = "TEI" ]
+    attribute scheme {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_val =
+  
+  ## (value) contains a single attribute value. [23. Documentation Elements 23.5.3. Attribute List Specification]
+  element val { text, tei_att.global.attributes, empty }
+tei_elementRef =
+  
+  ## points to the specification for some element which is to be included in a schema. [23.2. Modules and Schemas]
+  element elementRef {
+    empty
+    >> sch:pattern [
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:elementRef[ parent::tei:schemaSpec | parent::tei:specGrp ]"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             role = "error"
+             test = "@minOccurs | @maxOccurs"
+             "An element reference is not repeatable when part of a schema specification (and thus this <elementRef> should not have @minOccurs or @maxOccurs)."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:content//tei:elementRef"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             role = "error"
+             test = "@source"
+             "An element reference within a content model must refer to a locally defined element specification (and thus this <elementRef> should not have @source)."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    
+    ## the identifier used for the required element within the source indicated.
+    attribute key { xsd:NCName },
+    empty
+  }
+tei_macroRef =
+  
+  ## points to the specification for some pattern which is to be included in a schema. [23.7. Macro Specifications]
+  element macroRef {
+    empty,
+    tei_att.global.attributes,
+    
+    ## the identifier used for the required pattern within the source indicated.
+    attribute key { xsd:NCName },
+    empty
+  }
+tei_schemaSpec =
+  
+  ## (schema specification) generates a TEI-conformant schema and documentation for it. [2.3. The Encoding Description 23.2. Modules and Schemas 24.5.1. Making a Unified ODD]
+  element schemaSpec {
+    ((tei_model.identEquiv | tei_model.descLike)*,
+     (tei_constraintDecl
+      | tei_model.oddRef
+      | tei_model.oddDecl
+      | tei_listRef)*),
+    tei_att.global.attributes,
+    tei_att.docStatus.attributes,
+    tei_att.namespaceable.attributes,
+    
+    ## specifies entry points to the schema, i.e. which patterns may be used as the root of documents conforming to it.
+    [ a:defaultValue = "TEI" ]
+    attribute start {
+      list { xsd:Name+ }
+    }?,
+    
+    ## specifies a default prefix which will be prepended to all patterns relating to TEI elements, unless otherwise stated.
+    attribute prefix { xsd:NCName? }?,
+    
+    ## (target language) specifies which language to use when creating the objects in a schema if names for elements or attributes are available in more than one language.
+    attribute targetLang {
+      xsd:language
+      | (
+         ##
+         "")
+    }?,
+    
+    ## (documentation language) specifies which languages to use when creating documentation if the description for an element, attribute, class or macro is available in more than one language.
+    attribute docLang {
+      list {
+        (xsd:language
+         | (
+            ##
+            ""))+
+      }
+    }?,
+    
+    ## (default namespace exclusions) provides a list of namespaces and/or prefixed element names to be excluded by default from anyName in RELAX NG schemas.
+    [ a:defaultValue = "http://www.tei-c.org/ns/1.0 teix:egXML" ]
+    attribute defaultExceptions {
+      list {
+        (xsd:anyURI { pattern = "[^/\s]+:\S*" }
+         | xsd:Name { pattern = ".+:.+" })+
+      }
+    }?,
+    empty
+  }
+tei_elementSpec =
+  
+  ## (element specification) documents the structure, content, and purpose of a single element type. [23.5. Element Specifications 23. Documentation Elements]
+  element elementSpec {
+    ((tei_model.identSynonyms | tei_model.descLike)*,
+     tei_content?,
+     tei_valList?,
+     tei_constraintSpec*,
+     tei_attList?,
+     empty*,
+     tei_listRef*)
+    >> sch:pattern [
+         id =
+           "tei_slk-elementSpec-child-constraint-based-on-mode-constraint-rule-23"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:elementSpec[ @mode eq 'delete' ]"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test = "child::*"
+             'This elementSpec element has a mode= of "delete" even though it has child elements. Change the mode= to "add", "change", or "replace", or remove the child elements.'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:elementSpec[ @mode = ('add','change','replace') ]"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "child::* | (@* except (@mode, @ident))"
+             'This elementSpec element has a mode= of "'
+             sch:value-of [ select = "@mode" ]
+             '", but does not have any child elements or schema-changing attributes. Specify child elements, use validUntil=, predeclare=, ns=, or prefix=, or change the mode= to "delete".'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.namespaceable.attributes,
+    
+    ## specifies a default prefix which will be prepended to all patterns relating to the element, unless otherwise stated.
+    attribute prefix { xsd:NCName? }?,
+    empty
+  }
+tei_macroSpec =
+  
+  ## (macro specification) documents the function and implementation of a pattern. [23.3. Specification Elements 23.7. Macro Specifications]
+  element macroSpec {
+    ((tei_model.identSynonyms | tei_model.descLike)*,
+     (tei_content | tei_valList)?,
+     tei_constraintSpec*,
+     tei_listRef*),
+    tei_att.global.attributes,
+    empty
+  }
+tei_listRef =
+  
+  ## (list of references) supplies a list of significant references in the current document or elsewhere. [23.4.1. Description of Components 24.5.1. Making a Unified ODD]
+  element listRef {
+    (tei_desc*, tei_model.ptrLike+)
+    >> sch:pattern [
+         id = "tei_slk-listRef-TagDocsNestinglistRef-constraint-rule-25"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "( tei:classSpec | tei:dataSpec | tei:elementSpec | tei:macroSpec | tei:moduleSpec | tei:schemaSpec | tei:specGrp )/tei:listRef"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test = "tei:listRef"
+             "In the context of tagset documentation, the listRef element must not self-nest."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-listRef-TagDocslistRefChildren-constraint-rule-26"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "( tei:classSpec | tei:dataSpec | tei:elementSpec | tei:macroSpec | tei:moduleSpec | tei:schemaSpec | tei:specGrp )/tei:listRef/tei:ptr | ( tei:classSpec | tei:dataSpec | tei:elementSpec | tei:macroSpec | tei:moduleSpec | tei:schemaSpec | tei:specGrp )/tei:listRef/tei:ref"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "@target and not( matches( @target,'\s') )"
+             "In the context of tagset documentation, each ptr or ref element inside a listRef must have a target attribute with only 1 pointer as its value."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_content =
+  
+  ## (content model) contains a declaration of the intended content model for the element (or other construct) being specified. [23.5. Element Specifications]
+  element content {
+    (tei_valList | tei_model.contentPart | anyElement_content_2),
+    tei_att.global.attributes,
+    
+    ## controls whether or not pattern names generated in the corresponding RELAX NG schema source are automatically prefixed to avoid potential nameclashes.
+    [ a:defaultValue = "true" ]
+    attribute autoPrefix {
+      [
+        a:documentation [
+          "Each name referenced in e.g. an "
+          ns1:code [ "<rng:ref>" ]
+          " element within a content model is automatically prefixed by the value of the "
+          ns1:code [ "@prefix" ]
+          " attribute on the current "
+          ns1:code [ "<schemaSpec>" ]
+          "\x{a}" ~
+          "                  "
+        ]
+      ]
+      "true"
+      | [
+          a:documentation [
+            "No prefixes are added: any prefix required by the value of the "
+            ns1:code [ "@prefix" ]
+            " attribute on the current "
+            ns1:code [ "<schemaSpec>" ]
+            " must therefore be supplied explicitly, as appropriate."
+          ]
+        ]
+        "false"
+    }?,
+    empty
+  }
+tei_constraintDecl =
+  [
+    a:documentation [
+      "(constraint declaration) contains declarations pertaining to formal constraints expressed elsewhere in "
+      ns1:code [ "<constraintSpec>" ]
+      " elements [23.5.2. Additional Constraints]"
+    ]
+  ]
+  element constraintDecl {
+    ((tei_model.identEquiv | tei_model.descLike)*,
+     anyElement_constraintDecl_3*)
+    >> sch:pattern [
+         id =
+           "tei_slk-constraintDecl-one-constraintDecl-per-scheme-constraint-rule-27"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "/*[ count( //tei:constraintDecl ) gt 1 ]"
+           "\x{a}" ~
+           "               "
+           sch:let [
+             name = "schemes"
+             value =
+               "//tei:constraintDecl[ not(ancestor::*[local-name(.) eq 'egXML'] ) ]/@scheme"
+           ]
+           "\x{a}" ~
+           "               "
+           sch:let [
+             name = "disctinct_schemes"
+             value = "distinct-values( $schemes )"
+           ]
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "count( $schemes ) eq count( $disctinct_schemes )"
+             "\x{a}" ~
+             "          Each <constraintDecl> element should have a @scheme attribute that is distinct from that of all the other <constraintDecl>s.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    
+    ## supplies the name of the language to which the declarations herein apply
+    ## Suggested values include: 1] schematron (ISO Schematron)
+    attribute scheme {
+      
+      ## (ISO Schematron) 
+      "schematron"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    },
+    [
+      a:documentation [
+        "(query language binding) specifies the query language binding for rule-based schema expressions in "
+        ns1:code [ "<constraintSpec>" ]
+        " elements that have a matching "
+        ns1:code [ "@scheme" ]
+        " attribute\x{a}" ~
+        "Suggested values include: 1] exslt; 2] stx; 3] xslt; 4] xslt2; 5] xslt3; 6] xpath; 7] xpath2; 8] xpath3; 9] xpath31; 10] xquery; 11] xquery3; 12] xquery31"
+      ]
+    ]
+    attribute queryBinding {
+      
+      ##
+      "exslt"
+      | 
+        ##
+        "stx"
+      | 
+        ##
+        "xslt"
+      | 
+        ##
+        "xslt2"
+      | 
+        ##
+        "xslt3"
+      | 
+        ##
+        "xpath"
+      | 
+        ##
+        "xpath2"
+      | 
+        ##
+        "xpath3"
+      | 
+        ##
+        "xpath31"
+      | 
+        ##
+        "xquery"
+      | 
+        ##
+        "xquery3"
+      | 
+        ##
+        "xquery31"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    empty
+  }
+tei_constraint =
+  
+  ## (constraint rules) the formal rules of a constraint [23.5. Element Specifications]
+  element constraint {
+    (text | anyElement_constraint_4)*, tei_att.global.attributes, empty
+  }
+tei_constraintSpec =
+  
+  ## (constraint on schema) contains a formal constraint, typically expressed in a rule-based schema language, to which a construct must conform in order to be considered valid [23.5. Element Specifications]
+  element constraintSpec {
+    ((tei_model.identSynonyms | tei_model.descLike)*, tei_constraint?)
+    >> sch:pattern [
+         id =
+           "tei_slk-constraintSpec-empty-based-on-mode-constraint-rule-29"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:constraintSpec[ @mode eq 'delete']"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test = "child::*"
+             'This constraintSpec element has a mode= of "delete" even though it has child elements. Change the mode= to "add", "change", or "replace", or remove the child elements.'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:constraintSpec[ @mode eq 'change']"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "child::*"
+             'This constraintSpec element has a mode= of "change", but does not have any child elements. Specify child elements, or change the mode= to "delete".'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:constraintSpec[ @mode = ('add','replace') ]"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "child::tei:constraint"
+             'This constraintSpec element has a mode= of "'
+             sch:value-of [ select = "@mode" ]
+             """", but does not have a child 'constraint' element. Use a child 'constraint' element or change the mode= to "delete" or "change"."""
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id = "tei_slk-constraintSpec-sch_no_more-constraint-rule-32"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:constraintSpec"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "tei:constraint/sch1x:* and @scheme = ('isoschematron','schematron')"
+             "Rules\x{a}" ~
+             "        in the Schematron 1.* language must be inside a constraintSpec\x{a}" ~
+             "        with a value other than 'schematron' or 'isoschematron' on the\x{a}" ~
+             "        scheme attribute"
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id = "tei_slk-constraintSpec-isosch-constraint-rule-33"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:constraintSpec[ @mode = ('add','replace') or not( @mode ) ]"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "tei:constraint/sch:* and not( @scheme eq 'schematron')"
+             "Rules\x{a}" ~
+             "          in the ISO Schematron language must be inside a constraintSpec\x{a}" ~
+             "          with the value 'schematron' on the scheme attribute"
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-constraintSpec-context-required-constraint-rule-34"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "(tei:constraintSpec|tei:constraintDecl)[ @scheme eq 'schematron'][ .//sch:assert | .//sch:report ]"
+           "\x{a}" ~
+           "               "
+           sch:let [
+             name = "assertsHaveContext"
+             value =
+               "for $a in .//sch:assert return exists( $a/ancestor::sch:rule/@context )"
+           ]
+           "\x{a}" ~
+           "               "
+           sch:let [
+             name = "reportsHaveContext"
+             value =
+               "for $r in .//sch:report return exists( $r/ancestor::sch:rule/@context )"
+           ]
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "( $assertsHaveContext, $reportsHaveContext ) = false()"
+             "An <sch:assert> or <sch:report>\x{a}" ~
+             "          element must be a descendant of an <sch:rule> that has a @context; one or more inside this\x{a}" ~
+             "          "
+             sch:value-of [ select = "local-name(.)" ]
+             " are not."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-constraintSpec-unique-constraintSpec-ident-constraint-rule-35"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:constraintSpec[ @mode eq 'add' or not( @mode ) ]"
+           "\x{a}" ~
+           "               "
+           sch:let [
+             name = "myIdent"
+             value = "normalize-space(@ident)"
+           ]
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test =
+               "preceding::tei:constraintSpec[ normalize-space(@ident) eq $myIdent ]"
+             "\x{a}" ~
+             "        The @ident of 'constraintSpec' should be unique; this one ("
+             sch:value-of [ select = "$myIdent" ]
+             ") is the same as that of a previous 'constraintSpec'.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.typed.attribute.subtype,
+    [
+      a:documentation [
+        "characterizes the "
+        ns1:code [ "<constraintSpec>" ]
+        " element in some sense; used to indicate when a "
+        ns1:code [ "<constraintSpec>" ]
+        " warns about a deprecated construct.\x{a}" ~
+        "Suggested values include: 1] deprecationWarning"
+      ]
+    ]
+    attribute type {
+      
+      ## Indicates that this constraint specification warns that some other construct in the schema is deprecated.
+      "deprecationWarning"
+      | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    (
+     ## supplies the name of the language in which the constraints are defined
+     ## Suggested values include: 1] schematron (ISO Schematron)
+     attribute scheme {
+       
+       ## (ISO Schematron) 
+       "schematron"
+       | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+     }?)
+    >> sch:pattern [
+         id =
+           "tei_slk-constraintSpec-scheme-usage_based_on_mode-constraint-rule-38"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:constraintSpec[ @mode = ('add','replace')  or  not( @mode ) ]"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "@scheme"
+             "The @scheme attribute of <constraintSpec> is required when the @mode is "
+             sch:value-of [
+               select =
+                 """if (@mode) then concat('"',@mode,'"') else 'not specified'"""
+             ]
+             ' (here on "'
+             sch:value-of [ select = "@ident" ]
+             '")'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    empty
+  }
+tei_attList =
+  [
+    a:documentation [
+      "(attribute list) contains documentation for all the attributes associated with this element, as a series of "
+      ns1:code [ "<attDef>" ]
+      " elements. [23.5. Element Specifications 23.6. Class Specifications]"
+    ]
+  ]
+  element attList {
+    (tei_attRef | tei_attDef | tei_attList)+,
+    tei_att.global.attributes,
+    
+    ## (organization) specifies whether only one (choice) or all (group) of the attributes in the list are available.
+    [ a:defaultValue = "group" ]
+    attribute org {
+      
+      ## grouped
+      "group"
+      | 
+        ## alternated
+        "choice"
+    }?,
+    empty
+  }
+tei_attDef =
+  
+  ## (attribute definition) contains the definition of a single attribute. [23.5.3. Attribute List Specification]
+  element attDef {
+    ((tei_model.identSynonyms | tei_model.descLike)*,
+     tei_constraintSpec*,
+     (tei_valList | tei_valDesc+)?)
+    >> sch:ns [
+         prefix = "teix"
+         uri = "http://www.tei-c.org/ns/Examples"
+       ]
+    >> sch:pattern [
+         id = "tei_slk-attDef-attDefContents-constraint-rule-39"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:attDef"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test =
+               "ancestor::teix:egXML[ @valid eq 'feasible']                        or @mode eq 'change'                        or @mode eq 'delete'                        or tei:datatype                        or tei:valList[ @type eq 'closed']"
+             "\x{a}" ~
+             "          Attribute: the definition of the @"
+             sch:value-of [ select = "@ident" ]
+             " attribute in the\x{a}" ~
+             "          "
+             sch:value-of [ select = "ancestor::*[@ident][1]/@ident" ]
+             "\x{a}" ~
+             "                  "
+             sch:value-of [ select = "' '" ]
+             "\x{a}" ~
+             "                  "
+             sch:value-of [
+               select = "local-name(ancestor::*[@ident][1])"
+             ]
+             " should\x{a}" ~
+             "          have a closed valList or a datatype\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id = "tei_slk-attDef-noDefault4Required-constraint-rule-40"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:attDef[@usage eq 'req']"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test = "tei:defaultVal"
+             "Since the @"
+             sch:value-of [ select = "@ident" ]
+             ' attribute is required, it will always be specified. Thus the default value (of "'
+             sch:value-of [ select = "normalize-space(tei:defaultVal)" ]
+             '") will never be used. Either change the definition of the attribute so it is not required ("rec" or "opt"), or remove the defaultVal element.'
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-attDef-defaultIsInClosedList-twoOrMore-constraint-rule-41"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:attDef[     tei:defaultVal                                      and tei:valList[ @type eq 'closed']                                      and tei:datatype[ @maxOccurs > 1  or  @minOccurs > 1  or  @maxOccurs eq 'unbounded']                                    ]"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test =
+               "tokenize(normalize-space(tei:defaultVal),' ') = tei:valList/tei:valItem/@ident"
+             "In the "
+             sch:value-of [
+               select = "local-name(ancestor::*[@ident][1])"
+             ]
+             " defining\x{a}" ~
+             "        "
+             sch:value-of [ select = "ancestor::*[@ident][1]/@ident" ]
+             " the default value of the\x{a}" ~
+             "        @"
+             sch:value-of [ select = "@ident" ]
+             " attribute is not among the closed list of possible\x{a}" ~
+             "        values"
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-attDef-defaultIsInClosedList-one-constraint-rule-42"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context =
+             "tei:attDef[     tei:defaultVal                                      and tei:valList[ @type eq 'closed']                                      and tei:datatype[                                             not(@maxOccurs)                                         or  ( if ( @maxOccurs castable as xs:integer ) then ( @maxOccurs cast as xs:integer eq 1 ) else false() )                                                      ]                                    ]"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test =
+               "string(tei:defaultVal) = tei:valList/tei:valItem/@ident"
+             "In the "
+             sch:value-of [
+               select = "local-name(ancestor::*[@ident][1])"
+             ]
+             " defining\x{a}" ~
+             "        "
+             sch:value-of [ select = "ancestor::*[@ident][1]/@ident" ]
+             " the default value of the\x{a}" ~
+             "        @"
+             sch:value-of [ select = "@ident" ]
+             " attribute is not among the closed list of possible\x{a}" ~
+             "        values"
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.namespaceable.attributes,
+    
+    ## specifies the optionality of the attribute.
+    [ a:defaultValue = "opt" ]
+    attribute usage {
+      
+      ## (required) 
+      "req"
+      | 
+        ## (recommended) 
+        "rec"
+      | 
+        ## (optional) 
+        "opt"
+    }?,
+    empty
+  }
+tei_attRef =
+  
+  ## (attribute pointer) points to the definition of an attribute or group of attributes. [23.2. Modules and Schemas]
+  element attRef {
+    empty,
+    tei_att.global.attributes,
+    
+    ## the name of the attribute class
+    attribute class { xsd:Name }?,
+    
+    ## the name of the attribute
+    attribute name { xsd:Name }?,
+    empty
+  }
+tei_valDesc =
+  [
+    a:documentation [
+      "(value description) specifies any semantic or syntactic constraint on the value that an attribute may take, additional to the information carried by the "
+      ns1:code [ "<datatype>" ]
+      " element. [23.5.3. Attribute List Specification]"
+    ]
+  ]
+  element valDesc {
+    tei_macro.phraseSeq.limited, tei_att.global.attributes, empty
+  }
+tei_valItem =
+  
+  ## documents a single value in a predefined list of values. [23.5.3. Attribute List Specification]
+  element valItem {
+    (tei_model.identSynonyms*,
+     (tei_model.descLike+,
+      (tei_model.identSynonyms, tei_model.descLike*)*)?),
+    tei_att.global.attributes,
+    
+    ## specifies the value concerned.
+    attribute ident { xsd:string },
+    empty
+  }
+tei_valList =
+  [
+    a:documentation [
+      "(value list) contains one or more "
+      ns1:code [ "<valItem>" ]
+      " elements defining possible values. [23.5.3. Attribute List Specification]"
+    ]
+  ]
+  element valList {
+    tei_valItem*,
+    tei_att.global.attributes,
+    
+    ## specifies the extensibility of the list of values specified.
+    [ a:defaultValue = "open" ]
+    attribute type {
+      
+      ## only the values specified are permitted.
+      "closed"
+      | 
+        ## (semi-open) all the values specified should be supported, but other values are legal and software should have appropriate fallback processing for them.
+        "semi"
+      | 
+        ## the values specified are sample values only.
+        "open"
+    }?,
+    empty
+  }
+tei_att.global.facs.attributes = tei_att.global.facs.attribute.facs
+tei_att.global.facs.attribute.facs =
+  
+  ## (facsimile) points to one or more images, portions of an image, or surfaces which correspond to the current element.
+  attribute facs {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.global.change.attributes =
+  tei_att.global.change.attribute.change
+tei_att.global.change.attribute.change =
+  [
+    a:documentation [
+      "points to one or more "
+      ns1:code [ "<change>" ]
+      " elements documenting a state or revision campaign to which the element bearing this attribute and its children have been assigned by the encoder."
+    ]
+  ]
+  attribute change {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_facsimile =
+  
+  ## contains a representation of some written source in the form of a set of images rather than as transcribed or encoded text. [12.1. Digital Facsimiles]
+  element facsimile {
+    (tei_front?,
+     ((tei_model.graphicLike)+ | tei_facsimile+),
+     tei_back?)
+    >> sch:pattern [
+         id =
+           "tei_slk-facsimile-no_facsimile_text_nodes-constraint-rule-43"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:facsimile//tei:line | tei:facsimile//tei:zone"
+           "\x{a}" ~
+           "               "
+           sch:report [
+             test = "child::text()[ normalize-space(.) ne '']"
+             "\x{a}" ~
+             "          A facsimile element represents a text with images, thus\x{a}" ~
+             "          transcribed text should not be present within it.\x{a}" ~
+             "        "
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    empty
+  }
+tei_damage =
+  
+  ## (damage) contains an area of damage to the text witness. [12.3.3.1. Damage, Illegibility, and Supplied Text]
+  element damage {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_delSpan =
+  
+  ## (deleted span of text) marks the beginning of a longer sequence of text deleted, marked as deleted, or otherwise signaled as superfluous or spurious by an author, scribe, annotator, or corrector. [12.3.1.4. Additions and Deletions]
+  element delSpan {
+    empty
+    >> sch:pattern [
+         id =
+           "tei_slk-delSpan-delSpan-requires-spanTo-constraint-rule-44"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:delSpan"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "@spanTo"
+             "The @spanTo attribute of "
+             sch:name [ ]
+             " is required."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ]
+    >> sch:pattern [
+         id =
+           "tei_slk-delSpan-delSpan-requires-spanTo-fr-constraint-rule-45"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:delSpan"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test = "@spanTo"
+             "L'attribut spanTo est requis."
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    tei_att.spanning.attributes,
+    tei_att.transcriptional.attributes,
+    tei_att.typed.attributes,
+    empty
+  }
+tei_subst =
+  
+  ## (substitution) groups one or more deletions (or surplus text) with one or more additions when the combination is to be regarded as a single intervention in the text. [12.3.1.5. Substitutions]
+  element subst {
+    ((tei_add | tei_del | tei_model.milestoneLike)+)
+    >> sch:pattern [
+         id = "tei_slk-subst-substContents1-constraint-rule-46"
+         "\x{a}" ~
+         "            "
+         sch:rule [
+           context = "tei:subst"
+           "\x{a}" ~
+           "               "
+           sch:assert [
+             test =
+               "child::tei:add and (child::tei:del or child::tei:surplus)"
+             "\x{a}" ~
+             "                  "
+             sch:name [ ]
+             " must have at least one child add and at least one child del or surplus"
+           ]
+           "\x{a}" ~
+           "            "
+         ]
+         "\x{a}" ~
+         "         "
+       ],
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    tei_att.transcriptional.attributes,
+    empty
+  }
+tei_supplied =
+  
+  ## (supplied) signifies text supplied by the transcriber or editor for any reason; for example because the original cannot be read due to physical damage, or because of an obvious omission by the author or scribe. [12.3.3.1. Damage, Illegibility, and Supplied Text]
+  element supplied {
+    tei_macro.paraContent,
+    tei_att.global.attributes,
+    tei_att.dimensions.attributes,
+    
+    ## one or more words indicating why the text has had to be supplied, e.g. overbinding, faded-ink, lost-folio, omitted-in-original.
+    attribute reason {
+      list {
+        xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+      }
+    }?,
+    empty
+  }
+tei_metamark =
+  
+  ## contains or describes any kind of graphic or written signal within a document the function of which is to determine how it should be read rather than forming part of the actual content of the document. [12.3.4.2. Metamarks]
+  element metamark {
+    tei_macro.specialPara,
+    tei_att.global.attributes,
+    tei_att.placement.attributes,
+    tei_att.spanning.attributes,
+    
+    ## describes the function (for example status, insertion, deletion, transposition) of the metamark.
+    attribute function {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+    }?,
+    
+    ## identifies one or more elements to which the metamark applies.
+    attribute target {
+      list {
+        xsd:anyURI { pattern = "\S+" }+
+      }
+    }?,
+    empty
+  }
+tei_att.naming.attributes =
+  tei_att.canonical.attributes,
+  tei_att.naming.attribute.role,
+  tei_att.naming.attribute.nymRef
+tei_att.naming.attribute.role =
+  
+  ## may be used to specify further information about the entity referenced by this name in the form of a set of whitespace-separated values, for example the occupation of a person, or the status of a place.
+  attribute role {
+    list {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+    }
+  }?
+tei_att.naming.attribute.nymRef =
+  
+  ## (reference to the canonical name) provides a means of locating the canonical form (nym) of the names associated with the object named by the element bearing it.
+  attribute nymRef {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.handFeatures.attributes =
+  tei_att.scope.attributes,
+  tei_att.handFeatures.attribute.scribe,
+  tei_att.handFeatures.attribute.scribeRef,
+  tei_att.handFeatures.attribute.script,
+  tei_att.handFeatures.attribute.scriptRef,
+  tei_att.handFeatures.attribute.medium
+tei_att.handFeatures.attribute.scribe =
+  
+  ## gives a name or other identifier for the scribe believed to be responsible for this hand.
+  attribute scribe { xsd:Name }?
+tei_att.handFeatures.attribute.scribeRef =
+  [
+    a:documentation [
+      "points to a full description of the scribe concerned, typically supplied by a "
+      ns1:code [ "<person>" ]
+      " element elsewhere in the description."
+    ]
+  ]
+  attribute scribeRef {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.handFeatures.attribute.script =
+  
+  ## characterizes the particular script or writing style used by this hand, for example secretary, copperplate, Chancery, Italian, etc.
+  attribute script {
+    list { xsd:Name+ }
+  }?
+tei_att.handFeatures.attribute.scriptRef =
+  [
+    a:documentation [
+      "points to a full description of the script or writing style used by this hand, typically supplied by a "
+      ns1:code [ "<scriptNote>" ]
+      " element elsewhere in the description."
+    ]
+  ]
+  attribute scriptRef {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.handFeatures.attribute.medium =
+  
+  ## describes the tint or type of ink, e.g. brown, or other writing medium, e.g. pencil.
+  attribute medium {
+    list {
+      xsd:token { pattern = "[^\p{C}\p{Z}]+" }+
+    }
+  }?
+tei_att.ascribed.attributes = tei_att.ascribed.attribute.who
+tei_att.ascribed.attribute.who =
+  
+  ## indicates the person, or group of people, to whom the element content is ascribed.
+  attribute who {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+tei_att.datable.iso.attributes =
+  tei_att.datable.iso.attribute.when-iso,
+  tei_att.datable.iso.attribute.notBefore-iso,
+  tei_att.datable.iso.attribute.notAfter-iso,
+  tei_att.datable.iso.attribute.from-iso,
+  tei_att.datable.iso.attribute.to-iso
+tei_att.datable.iso.attribute.when-iso =
+  
+  ## supplies the value of a date or time in a standard form.
+  attribute when-iso {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+    | xsd:token { pattern = "[0-9.,DHMPRSTWYZ/:+\-]+" }
+  }?
+tei_att.datable.iso.attribute.notBefore-iso =
+  
+  ## specifies the earliest possible date for the event in standard form, e.g. yyyy-mm-dd.
+  attribute notBefore-iso {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+    | xsd:token { pattern = "[0-9.,DHMPRSTWYZ/:+\-]+" }
+  }?
+tei_att.datable.iso.attribute.notAfter-iso =
+  
+  ## specifies the latest possible date for the event in standard form, e.g. yyyy-mm-dd.
+  attribute notAfter-iso {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+    | xsd:token { pattern = "[0-9.,DHMPRSTWYZ/:+\-]+" }
+  }?
+tei_att.datable.iso.attribute.from-iso =
+  
+  ## indicates the starting point of the period in standard form.
+  attribute from-iso {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+    | xsd:token { pattern = "[0-9.,DHMPRSTWYZ/:+\-]+" }
+  }?
+tei_att.datable.iso.attribute.to-iso =
+  
+  ## indicates the ending point of the period in standard form.
+  attribute to-iso {
+    xsd:date
+    | xsd:gYear
+    | xsd:gMonth
+    | xsd:gDay
+    | xsd:gYearMonth
+    | xsd:gMonthDay
+    | xsd:time
+    | xsd:dateTime
+    | xsd:token { pattern = "[0-9.,DHMPRSTWYZ/:+\-]+" }
+  }?
+tei_att.personal.attributes =
+  tei_att.naming.attributes,
+  tei_att.personal.attribute.full,
+  tei_att.personal.attribute.sort
+tei_att.personal.attribute.full =
+  
+  ## indicates whether the name component is given in full, as an abbreviation or simply as an initial.
+  [ a:defaultValue = "yes" ]
+  attribute full {
+    
+    ## (yes) the name component is spelled out in full.
+    "yes"
+    | 
+      ## (abbreviated) the name component is given in an abbreviated form.
+      "abb"
+    | 
+      ## (initial letter) the name component is indicated only by one initial.
+      "init"
+  }?
+tei_att.personal.attribute.sort =
+  
+  ## (sort) specifies the sort order of the name component in relation to others within the name.
+  attribute sort { xsd:nonNegativeInteger }?
+tei_att.scope.attributes = tei_att.scope.attribute.scope
+tei_att.scope.attribute.scope =
+  
+  ## indicates the scope of application of the element
+  ## Suggested values include: 1] sole; 2] major; 3] minor
+  attribute scope {
+    
+    ## only this particular feature is used throughout the document
+    "sole"
+    | 
+      ## this feature is used through most of the document
+      "major"
+    | 
+      ## this feature is used occasionally through the document
+      "minor"
+    | xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.transcriptional.attributes =
+  tei_att.placement.attributes,
+  tei_att.written.attributes,
+  tei_att.transcriptional.attribute.status,
+  tei_att.transcriptional.attribute.cause,
+  tei_att.transcriptional.attribute.seq
+tei_att.transcriptional.attribute.status =
+  
+  ## indicates the effect of the intervention, for example in the case of a deletion, strikeouts which include too much or too little text, or in the case of an addition, an insertion which duplicates some of the text already present.
+  ## Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] excessEnd; 5] shortStart; 6] shortEnd; 7] partial; 8] unremarkable
+  [ a:defaultValue = "unremarkable" ]
+  attribute status {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.transcriptional.attribute.cause =
+  
+  ## documents the presumed cause for the intervention.
+  attribute cause {
+    xsd:token { pattern = "[^\p{C}\p{Z}]+" }
+  }?
+tei_att.transcriptional.attribute.seq =
+  
+  ## (sequence) assigns a sequence number related to the order in which the encoded features carrying this attribute are believed to have occurred.
+  attribute seq { xsd:nonNegativeInteger }?
+tei_att.spanning.attributes = tei_att.spanning.attribute.spanTo
+tei_att.spanning.attribute.spanTo =
+  
+  ## indicates the end of a span initiated by the element bearing this attribute.
+  attribute spanTo {
+    xsd:anyURI { pattern = "\S+" }
+  }?
+sch:pattern [
+  id =
+    "tei_slk-att.spanning-spanTo-spanTo-points-to-following-constraint-rule-47"
+  "\x{a}" ~
+  "      "
+  sch:rule [
+    context = "tei:*[ starts-with( @spanTo, '#') ]"
+    "\x{a}" ~
+    "         "
+    sch:assert [
+      test = "id( substring( @spanTo, 2 ) ) >> ."
+      "\x{a}" ~
+      "	      The element indicated by @spanTo ("
+      sch:value-of [ select = "@spanTo" ]
+      ") must follow the current "
+      sch:name [ ]
+      " element \x{a}" ~
+      "            "
+    ]
+    "\x{a}" ~
+    "      "
+  ]
+  "\x{a}" ~
+  "   "
+]
+tei_att.global.analytic.attributes =
+  tei_att.global.analytic.attribute.ana
+tei_att.global.analytic.attribute.ana =
+  [
+    a:documentation [
+      "(analysis) indicates one or more elements containing interpretations of the element on which the "
+      ns1:code [ "@ana" ]
+      " attribute appears."
+    ]
+  ]
+  attribute ana {
+    list {
+      xsd:anyURI { pattern = "\S+" }+
+    }
+  }?
+start = tei_TEI
+sch:ns [ prefix = "tei" uri = "http://www.tei-c.org/ns/1.0" ]
+sch:ns [ prefix = "xs" uri = "http://www.w3.org/2001/XMLSchema" ]
+sch:ns [ prefix = "rng" uri = "http://relaxng.org/ns/structure/1.0" ]
+sch:ns [
+  prefix = "rna"
+  uri = "http://relaxng.org/ns/compatibility/annotations/1.0"
+]
+sch:ns [ prefix = "sch" uri = "http://purl.oclc.org/dsdl/schematron" ]
+sch:ns [ prefix = "sch1x" uri = "http://www.ascc.net/xml/schematron" ]

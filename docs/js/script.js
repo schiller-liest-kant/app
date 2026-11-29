@@ -12,6 +12,11 @@
     aside.append(marks, list);
 
     const editionPage = Boolean(document.getElementById("nav-edition"));
+    const writingMaterials = new Map([
+        ["#FS1", "Braune Tinte"],
+        ["#FS2", "Bleistift"],
+        ["#FS3", "Bleistift und Tinte"]
+    ]);
     const entries = [];
     const lines = [];
     let disclosureCount = 0;
@@ -64,6 +69,7 @@
             panel.className = "editorial-text";
             note.append(button, panel);
         }
+        justifyPrintedLines();
     }
     if (!entries.length && !lines.length) return;
 
@@ -75,12 +81,57 @@
     window.addEventListener("load", scheduleLayout, { once: true });
     document.fonts?.ready.then(scheduleLayout);
 
+    function justifyPrintedLines() {
+        const printedFootnote = '.tei-note[data-type="fn"]';
+        for (const block of main.querySelectorAll(`p, ${printedFootnote}`)) {
+            if (block.classList.contains("tei-justify-lines")) continue;
+
+            // A printed footnote can sit inside a paragraph but has its own lines.
+            const note = block.closest(printedFootnote);
+            const lastBreak = [...block.querySelectorAll("br:has(+ .tei-lb)")].findLast(
+                lineBreak => lineBreak.closest(printedFootnote) === note && !lineBreak.closest("[hidden]")
+            );
+            if (!lastBreak) continue;
+
+            const range = document.createRange();
+            range.selectNodeContents(block);
+            range.setStartAfter(lastBreak);
+            const finalLine = document.createElement("span");
+            finalLine.className = "tei-final-line";
+            finalLine.append(range.extractContents());
+
+            // A break inside inline markup can split an element that carries an ID.
+            for (const element of finalLine.querySelectorAll("[id]")) {
+                if (document.getElementById(element.id)) element.removeAttribute("id");
+            }
+            lastBreak.hidden = true;
+            block.append(finalLine);
+            block.classList.add("tei-justify-lines");
+        }
+    }
+
+    function addAnnotationTooltip(element, material) {
+        const expandable = element.hasAttribute("aria-expanded");
+        if (!material && !expandable) return;
+
+        const tooltip = document.createElement("span");
+        tooltip.className = "tei-hover-box annotation-tooltip";
+        tooltip.setAttribute("aria-hidden", "true");
+        tooltip.textContent = material ?? "";
+        if (expandable && material) element.setAttribute("aria-description", material);
+        element.append(tooltip);
+    }
+
     function addManuscriptNotes() {
         const noteSelector = "span.tei-note[data-hand][data-target]";
         const notes = new Map();
-        for (const note of main.querySelectorAll(noteSelector)) {
+        for (const note of main.querySelectorAll("span.tei-note[data-hand]")) {
             const anchor = resolveTarget(note.dataset.target);
-            if (!anchor || !main.contains(anchor)) continue;
+            if (!anchor || !main.contains(anchor)) {
+                const material = writingMaterials.get(note.dataset.hand);
+                if (material && !note.title) note.title = material;
+                continue;
+            }
 
             // The export may include the same note inline and inside its milestone.
             const key = note.dataset.n
@@ -92,6 +143,7 @@
 
         for (const { anchor, copies } of notes.values()) {
             const source = copies.find(note => note.parentElement === anchor) ?? copies[0];
+            const material = writingMaterials.get(source.dataset.hand);
             const caption = source.cloneNode(true);
             // Nested manuscript notes already have their own margin entries.
             for (const nested of caption.querySelectorAll(noteSelector)) nested.remove();
@@ -109,8 +161,10 @@
                 const { button, panel } = createDisclosure(caption, excerpts);
                 button.className = "margin-annotation-toggle";
                 button.setAttribute("aria-label", caption.textContent.replace(/\s+/g, " ").trim());
+                addAnnotationTooltip(button, material);
                 entries.push({ anchor, label: button, panel });
             } else if (caption.textContent.trim()) {
+                addAnnotationTooltip(caption, material);
                 entries.push({ anchor, label: caption });
             }
 
@@ -122,12 +176,14 @@
         const end = resolveTarget(start.getAttribute("data-spanTo")) ?? resolveTarget(start.id + "_end");
         if (!end || !main.contains(end)) return;
 
+        const material = writingMaterials.get(note.dataset.hand);
         const sides = note.dataset.place?.split(/\s+/).filter(side => side === "left" || side === "right");
         for (const side of sides?.length ? sides : ["right"]) {
             const mark = document.createElement("span");
             mark.className = "margin-line";
             mark.dataset.hand = note.dataset.hand;
             mark.dataset.side = side;
+            if (material) mark.title = material;
             marks.append(mark);
             lines.push({ mark, start, end });
         }

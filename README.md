@@ -1,7 +1,7 @@
 # Schiller liest Kant
 
 ## Project Overview
-This is the app repository of the project 'Schiller liest Kant'. The app is the digital edition of the TEI-annotated version of Schiller's personal copy of Kant's 'Kritik der Urteilskraft' edited by Niklas Sommer (Univ. of Jena).
+This is the app repository of the project 'Schiller liest Kant'. The app is the digital edition of the TEI-annotated version of Schiller's personal copy of Kant's 'Kritik der Urteilskraft' edited by Niklas Sommer (University of Jena). The digital edition was created by Torsten Roeder an Pia Geißel based on the editor's TEI transcription.
 
 ## Installation
 For contributing to the project on a local machine, clone this repo or create a fork: 
@@ -14,23 +14,10 @@ git clone https://github.com/yourusername/Schiller_liest_Kant.git
 or use the git app.
 
 ## Usage
-tba: workflow description (if necessary)
-
-## Repository Structure
-- tba
-- tba
-- tba
-
-## Permission Request
-If you need to request permission for use, please contact:
-
-```
-Name: [Niklas Sommer]
-Email: [carl.august.boettiger@gmail.com]
-```
+To create a new version of the website, apply the XSL tranformation to the TEI source files.
 
 ## License
-tba
+Creative Commons CC BY-SA
 
 ## Contact
 For questions or collaboration, reach out to [carl.august.boettiger@gmail.com].
