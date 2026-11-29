@@ -2,7 +2,7 @@
 
 /* COLOR VARIABLES ------------------------------------- */
 
-* {
+:root {
     --fs1: #ccac8a;
     --fs2: #6e675e;
     --fs3: #645746;
@@ -56,20 +56,19 @@ header {
     line-height: 1.1;
 }
 
-header h1 {
-    text-align: left;
-    white-space: nowrap;
-    font-weight: bold;
-    color: var(--header-pen);
-    overflow-wrap: anywhere;
-    font-size: 2.0rem;
-}
-
+header h1,
 header h2 {
     text-align: left;
     white-space: nowrap;
     font-weight: bold;
     color: var(--header-pen);
+}
+
+header h1 {
+    font-size: 2rem;
+}
+
+header h2 {
     font-size: 1.2rem;
 }
 
@@ -119,7 +118,6 @@ nav nav div {
     position: absolute;
     left: -0.3rem;
     top: 1.3rem;
-    width: auto;
     max-height: min(65vh, 40rem);
     overflow-y: auto;
     background-color: var(--nav-paper);
@@ -135,15 +133,10 @@ nav nav:is(:hover, :focus-within) div {
 
 nav nav div a {
     display: block;
-    position: static;
-    width: auto;
     padding: 0.2rem 0.3rem;
     margin-top: 0.1rem;
     border-radius: 0.35rem;
     border: 1px solid rgba(0, 0, 0, 0.08);
-    background-color: var(--nav-paper);
-    color: #1f2a44;
-    box-sizing: border-box;
     white-space: nowrap;
 }
 
@@ -166,20 +159,15 @@ main:has(.tei-pb) {
     --main-padding-start: 1.5rem;
 }
 
-body > .site-content {
-    display: contents;
-}
-
 body::before,
-body > aside,
-.site-content > aside {
+body > aside {
     grid-area: aside;
-    background-color: var(--aside-paper);
 }
 
 /* Extend the margin background to pages without an aside grid item. */
 body::before {
     content: "";
+    background-color: var(--aside-paper);
     pointer-events: none;
 }
 
@@ -189,17 +177,6 @@ main > aside {
     inset-block: 0;
     inset-inline-start: 100%;
     width: var(--aside-width);
-}
-
-main:has(> #index) > aside {
-    background: url('../img/aside.jpg') top center / 100% auto no-repeat;
-}
-
-body > aside > img,
-.site-content > aside > img {
-    display: block;
-    width: 100%;
-    height: auto;
 }
 
 main a {
@@ -228,33 +205,28 @@ footer div.footer-logos {
 
 footer div.footer-logos img {
     height: 2.5rem;
-    width: auto;
     display: block;
-    object-fit: contain;
 }
 
 footer div.footer-meta {
     display: flex;
     gap: 1.5rem;
     align-items: center;
-    font-size: 1rem;
     color: var(--footer-pen);
 }
 
 footer div.footer-meta a {
     text-decoration: none;
-    color: var(--footer-pen);
+    color: inherit;
 }
 
 /* INSIDE MAIN ========================================= */
 
 /* BASE TEXT ------------------------------------------- */
 
-main h1, main h2, main h3, main h4, main h5 {
-    width: 100%;
+main :is(h1, h2, h3, h4, h5) {
     text-align:center;
     font-weight:normal;
-    padding:0;
     text-indent:0;
 }
 
@@ -268,20 +240,23 @@ main h2 {
     font-size: 1.6rem;
 }
 
-main h3 {
+main :is(h3, h4, h5) {
     margin: 1rem 0 0.5rem 0;
+}
+
+main h3 {
     font-size: 1.4rem;
 }
+
 main h4 {
-    margin: 1rem 0 0.5rem 0;
     font-size: 1.2rem;
 }
+
 main h5 {
-    margin: 1rem 0 0.5rem 0;
     font-size: 1rem;
 }
 
-/* Printed headings follow the text size, including on narrow screens. */
+/* Printed headings follow the text size. */
 main:has(.tei-pb) .tei-head {
     line-height: 1.35;
     margin-block: 0.95em 0.35em;
@@ -367,13 +342,6 @@ main ul[data-type="listReference"] li::marker {
 
 main ul li {
     text-align:justify;
-    margin:0;
-    padding:0;
-}
-
-main ul li[data-type="headList"] {
-    font-weight:bold;
-    list-style-image:none;
 }
 
 main table {
@@ -395,13 +363,11 @@ main table td {
     box-sizing: border-box;
     inline-size: calc(var(--site-width) - var(--main-padding-start) - var(--main-padding-end));
     background-color: var(--main-paper);
-    z-index: 1;
 }
 
 .tei-table.rotated {
-    display: table;
     position: relative;
-    white-space: normal;
+    z-index: 1;
 }
 
 .tei-pb.rotated {
@@ -421,6 +387,33 @@ main table td {
     display: inline-block;
 }
 
+/* Printed separators are centered within the text measure. */
+hr.tei-metamark:is(.hr1, .hr2, .hr3, .hr4) {
+    display: block;
+    inline-size: calc((100% - 2 * var(--paragraph-padding)) * var(--rule-length));
+    margin: 1rem auto;
+    color: var(--main-pen);
+    border: 0;
+    border-block-start: 1px solid currentColor;
+}
+
+hr.tei-metamark.hr1 {
+    --rule-length: 1;
+    border-block-start: 3px double currentColor;
+}
+
+hr.tei-metamark.hr2 {
+    --rule-length: 0.55;
+}
+
+hr.tei-metamark.hr3 {
+    --rule-length: 0.30;
+}
+
+hr.tei-metamark.hr4 {
+    --rule-length: 0.24;
+}
+
 /* Indent the opening line that contains the footnote symbol. */
 .tei-note[data-type = "fn"] {
     text-indent: 0;
@@ -434,16 +427,9 @@ main table td {
     text-indent: 0.5rem;
 }
 
-/* get rid of the line feed caused by lb*/
+/* Keep the footnote symbol in the line of text. */
 .tei-note[data-type = "fn"] .tei-metamark {
     display: inline;
-    vertical-align: baseline;
-}
-
-.tei-note[data-type = "fn"] .tei-lb {
-    display: inline;
-    margin: 0;
-    padding: 0;
 }
 
 /* HIGHLIGHTS AS IN ORIGINAL PRINT --------------------- */
@@ -736,141 +722,15 @@ span.tei-note[data-hand = "#FS3"],
     text-decoration: underline double;
 }
 
-/*##################### Landing page grid and boxes ###########################*/
-.landing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    max-width: 900px;
-    margin: 5rem auto;
-    padding: 0 1rem;
+/* LANDING PAGE ---------------------------------------- */
+
+main:has(> #index) > aside {
+    background: url('../img/aside.jpg') top center / 100% auto no-repeat;
 }
 
-.landing-box {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    background: var(--main-paper, #F1EBDD);
-    border: solid 2px var(--navbox-paper);
-    border-radius: 1rem;
-    box-shadow: 0 2px 8px var(--navbox-paper);
-    padding: 5rem 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.15s, box-shadow 0.15s;
-}
-.landing-box:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 6px 24px var(--paper-nav1);
-    border-color: var(--paper-nav1);
-}
+/* FRAME TEMPLATE -------------------------------------- */
 
-.landing-box h3 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-    color: black;
-    font-size: 1.4rem;
-}
-.landing-box p {
-    margin: 0;
-    font-size: 1rem;
-}
-
-
-/*########### button up styling ##############*/
+/* Hide the placeholder button in the source frame. */
 #button-up {
-    position: fixed;
-    right: 2rem;
-    bottom: 6rem;
-    width: 3rem;
-    height: 3rem;
-    border: none;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.65);
-    color: #ffffff;
-    font-size: 1.5rem;
-    line-height: 3rem;
-    text-align: center;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(0);
-    transition: opacity 0.25s ease, visibility 0.25s ease, background 0.25s ease;
-    z-index: 999;
-}
-
-#button-up::before {
-    content: '↑';
-    display: inline-block;
-}
-
-#button-up.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-#button-up:hover {
-    background: rgba(0, 0, 0, 0.85);
-}
-
-
-/*######################### media screen < 850px ################################*/
-@media (min-width : 850px) and (max-width : 1150px) {
-    .navHeaderTitle {
-        font-size: clamp(0.95rem, 2vw + 0.35rem, 1.4rem);
-        width: min(90vw, 45%);
-        left: 50%;
-        padding-left: 0.2rem;
-        margin-left: 0;
-    }
-
-}
-
-
-/*######################### media screen < 600px ################################*/
-@media (max-width : 850px) {
-    .site-footer {
-        padding: 1rem;
-    }
-    .footer-logos img {
-        height: 27px;
-    }
-    .footer-meta {
-        width: 100%;
-        justify-content: flex-start;
-    }
-    main {
-        font-size: 0.8rem;
-    }
-    .margin-notes {
-        font-size: 0.7rem;
-    }
-    .navHeaderTitle {
-        font-size: clamp(0.85rem, 1.8vw + 0.25rem, 1rem);
-        width: min(92vw, 48%);
-        left: 50%;
-        padding-left: 0.2rem;
-        margin-left: 0;
-    }
-
-    .landing-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    table {
-        display: block;
-        width: 100%;
-        overflow-x: auto;
-        white-space: nowrap;
-        font-size: 0.8rem;
-    }
-
-    table tr:first-child {
-        font-size: 1rem;
-    }
-
-    #button-up {
-        display: none;
-    }
+    display: none;
 }
