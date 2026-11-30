@@ -514,21 +514,6 @@ span.tei-pb > a {
 
 span.tei-pb > a > img {
     display: none;
-    position: absolute;
-    box-sizing: border-box;
-    max-inline-size: var(--aside-width);
-    border:1px solid var(--editor-pen);
-    border-radius: 0.35rem;
-    inset-block-start: 1rem;
-    inset-inline-start: calc(var(--main-width) + var(--aside-width) / 2 - var(--main-padding-start));
-    translate: -50%;
-    z-index: 10;
-    pointer-events: none;
-}
-
-span.tei-pb > a:is(:hover, :focus-visible) > img,
-span.tei-pb > a:is(:hover, :focus-visible)::after {
-    display: block;
 }
 
 /* line beginnings */
@@ -551,8 +536,7 @@ main .tei-lb:is([data-n$="0"], [data-n$="5"])::after {
     cursor: pointer;
 }
 
-.tei-hover-box,
-span.tei-pb > a::after {
+.tei-hover-box {
     display: none;
     position: absolute;
     left: 0;
@@ -564,16 +548,13 @@ span.tei-pb > a::after {
     border-radius: 4px;
     padding: 4px 10px;
     font-size: 0.9em;
+    text-indent: 0;
+    text-align: start;
+    text-align-last: start;
     white-space: nowrap;
     z-index: 1000;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     margin-top: 2px;
-}
-
-span.tei-pb > a::after {
-    content: "Digitalisat beim DLA Marbach öffnen";
-    inset-inline-start: var(--paragraph-padding);
-    pointer-events: none;
 }
 
 .tei-corr:hover .tei-hover-box,
@@ -602,7 +583,7 @@ span.tei-pb > a::after {
 
 .margin-note-list {
     display: grid;
-    padding-inline: 1.25rem 0.875rem;
+    padding-inline: 1.25rem;
 }
 
 .margin-note-row {
@@ -617,7 +598,8 @@ span.tei-pb > a::after {
 }
 
 .margin-annotation-toggle,
-.margin-footnote-toggle {
+.margin-footnote-toggle,
+.margin-facsimile-toggle {
     padding: 0;
     border: 0;
     background: none;
@@ -668,14 +650,15 @@ span.tei-pb > a::after {
     vertical-align: super;
 }
 
-.margin-footnote-toggle[aria-expanded="true"] {
+.margin-footnote-toggle[aria-expanded="true"],
+.margin-facsimile-toggle[aria-expanded="true"] {
     color: var(--main-link);
     text-decoration: underline;
 }
 
 .margin-note-text {
     margin-block: 0.25rem 0.5rem;
-    padding-inline-start: 0.6rem;
+    padding-inline: 0.6rem;
     text-align: justify;
     text-align-last: start;
 }
@@ -697,6 +680,24 @@ span.tei-pb > a::after {
 
 .margin-note-text a {
     color: var(--main-link);
+}
+
+/* Keep the preview above a landscape table extending into the margin. */
+.margin-facsimile-preview {
+    position: relative;
+    z-index: 3;
+    justify-self: center;
+    max-inline-size: 100%;
+    margin-block: 0.25rem 0.5rem;
+}
+
+.margin-facsimile-preview img {
+    display: block;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    height: auto;
+    border: 1px solid var(--editor-pen);
+    border-radius: 0.35rem;
 }
 
 /* MANUSCRIPT ANNOTATIONS ------------------------------ */

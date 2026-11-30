@@ -70,16 +70,52 @@
             note.append(button, panel);
         }
         justifyPrintedLines();
+        addFacsimilePreviews();
     }
     if (!entries.length && !lines.length) return;
 
-    aside.setAttribute("aria-label", editionPage ? "Anmerkungen Schillers" : "Fußnoten");
+    aside.setAttribute("aria-label", editionPage ? "Anmerkungen Schillers und Faksimile-Vorschauen" : "Fußnoten");
     main.after(aside);
     scheduleLayout();
     new ResizeObserver(scheduleLayout).observe(main);
     window.addEventListener("resize", scheduleLayout);
     window.addEventListener("load", scheduleLayout, { once: true });
     document.fonts?.ready.then(scheduleLayout);
+
+    function addFacsimilePreviews() {
+        for (const image of main.querySelectorAll(".tei-pb > a[href] > img")) {
+            const link = image.parentElement;
+            const page = link.textContent.trim();
+            const { button, panel } = createDisclosure(page, [image], "a");
+            button.className = "margin-facsimile-toggle";
+            button.setAttribute("aria-label", `Faksimile-Vorschau für Seite ${page}`);
+            button.title = "Faksimile-Vorschau";
+            panel.className = "margin-facsimile-preview";
+            panel.href = link.href;
+            panel.target = "_blank";
+            panel.rel = "noopener";
+            panel.setAttribute("aria-label", `Digitalisat zu Seite ${page} in neuem Tab öffnen`);
+            image.title = "Digitalisat beim DLA Marbach öffnen";
+            image.addEventListener("load", scheduleLayout);
+            image.addEventListener("error", scheduleLayout);
+            link.replaceWith(button);
+            entries.push({ anchor: button, panel });
+
+            // The preview is in the margin, but follows its button in keyboard navigation.
+            button.addEventListener("keydown", event => {
+                if (event.key === "Tab" && !event.shiftKey && !panel.hidden) {
+                    event.preventDefault();
+                    panel.focus();
+                }
+            });
+            panel.addEventListener("keydown", event => {
+                if (event.key === "Tab" && event.shiftKey) {
+                    event.preventDefault();
+                    button.focus();
+                }
+            });
+        }
+    }
 
     function justifyPrintedLines() {
         const printedFootnote = '.tei-note[data-type="fn"]';
