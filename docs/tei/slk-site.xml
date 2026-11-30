@@ -35,11 +35,11 @@
 				</div>
 				<div>
 					<list type="listReference">
-						<item><ref target="ku007">Digitale Edition</ref> von Schillers Handexemplar</item>
-						<item><ref target="praefatio">Praefatio</ref> von Dr. Niklas Sommer</item>
+						<item><ref target="ku007.html">Digitale Edition</ref> von Schillers Handexemplar</item>
+						<item><ref target="praefatio.html">Praefatio</ref> von Dr. Niklas Sommer</item>
 						<item><ref target="https://digital.dla-marbach.de/viewer/!image/AU00388814">Digitalisiertes Original</ref> des DLA Marbach</item>
-						<item><ref target="distkant">Überblick</ref> aller handschriftlichen Eintragungen</item>
-						<item><ref target="dokumentation">Dokumentation</ref> der Textkodierung</item>
+						<item><ref target="distkant.html">Überblick</ref> aller handschriftlichen Eintragungen</item>
+						<item><ref target="dokumentation.html">Dokumentation</ref> der Textkodierung</item>
 					</list>
 				</div>
 			</div>

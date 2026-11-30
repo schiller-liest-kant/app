@@ -2,7 +2,7 @@
 	<teiHeader>
 		<fileDesc>
 			<titleStmt>
-				<title>Einführung</title>
+				<title>Praefatio</title>
 				<author>Niklas Sommer</author>
 			</titleStmt>
 			<publicationStmt>
@@ -41,9 +41,9 @@
 		<body>
 			<div xml:id="Praefatio">
 				<head><label>Praefatio</label></head>
-				<p>von Dr. Niklas Sommer</p>
-				<div xml:id="Einleitung">
-					<head><label>Einleitung</label></head>
+				<p rend="center">von Dr. Niklas Sommer</p>
+				<div xml:id="I_Einleitung">
+					<head>I. <label>Einleitung</label></head>
 					<p>Das Jubiläumsjahr 2005, Schillers zweihundertster Todestag, markiert den Beginn einer
 						Neuausrichtung in der Auseinandersetzung mit Schillers philosophischem Werk. War Schiller zuvor
 						insbesondere als ein philosophischer Dilettant wahrgenommen worden, unternimmt es Frederick
@@ -253,7 +253,7 @@
 						korrespondieren unterschiedlichen Anstreichungsschichten nicht ausreichend deutlich voneinander
 						zu unterscheiden sind.<note type="footnote" xml:id="ftn22" n="22">Damit im Zusammenhang steht
 							auch die Frage nach dem Umfang der einzelnen Anmerkungsschichten und wie die Überlagerung
-							unterschiedlicher Schichten zu bewerten ist. Vgl. Abschnitt <ref target="#Drei_Gruppen_von"
+							unterschiedlicher Schichten zu bewerten ist. Vgl. Abschnitt <ref target="#III-4_Datierung"
 								>III,4</ref>.</note> Gerade in dieser Hinsicht bietet eine digitale Edition wie die
 						vorliegende die nötigen Darstellungsmittel, um die verschiedenen Anstreichungsschichten
 						voneinander abzuheben und auf diese Weise die Genese von Schillers Lektüre und den damit
@@ -297,24 +297,23 @@
 						Schillers Werk zu bieten. Dies ginge über die Grenzen der hier unternommenen editorischen
 						Tätigkeit hinaus, die darauf gerichtet ist, das Material aufzubereiten und unter
 						nachvollziehbaren Standards zugänglich zu machen.<note type="footnote" xml:id="ftn23a" n="23a"
-							>Vgl. diesbezüglich Abschnitt <ref target="#Aussagekraft_der_Anmerkungen"
-						>IV,1</ref>.</note></p>
+							>Vgl. diesbezüglich Abschnitt <ref target="#IV-1_Aussagekraft">IV,1</ref>.</note></p>
 					<p>Im Folgenden wird daher zunächst Schillers Beschäftigung mit der <hi rend="italic">Kritik der
-							Urteilskraft</hi> historisch nachgezeichnet (<ref target="#Schillers_Lektüre_der">Abschnitt
+							Urteilskraft</hi> historisch nachgezeichnet (<ref target="#II_Schillers_Lektuere">Abschnitt
 							II</ref>). Anschließend werden Schillers Handexemplar und die darin enthaltenen Anmerkungen
 						nach unterschiedlichen Gesichtspunkten beschrieben sowie deren Behandlung in Kulenkampffs
 						Ausgabe dargestellt. Davon ausgehend gilt es, das Material im Hinblick auf drei zentrale Punkte,
 						wie etwa Schillers Autorschaft und die Datierung der Anmerkungen, zu interpretieren (<ref
-							target="#Schillers_Handexemplar_der">Abschnitt III</ref>). Zu guter Letzt stellt sich die
-						Frage nach der Aussagekraft der Anmerkungen und welche Perspektiven sie auf Schillers
-						philosophisches Werk der 1790er Jahre eröffnen. Diesbezüglich bietet diese Einführung einerseits
-						einen Überblick und verweist andererseits konkret auf mögliche Fluchtlinien, die sich ausgehend
-						von den Anmerkungen ziehen lassen (<ref target="#Interpretative_Fluchtlinien">Abschnitt
-						IV</ref>). Den Abschluss bildet eine Bibliographie (<ref target="#Bibliografie">Abschnitt
-							V</ref>) sowie die Danksagung (<ref target="#Danksagung">Abschnitt VI</ref>).</p>
+							target="#III_Herausgeberbericht">Abschnitt III</ref>). Zu guter Letzt stellt sich die Frage
+						nach der Aussagekraft der Anmerkungen und welche Perspektiven sie auf Schillers philosophisches
+						Werk der 1790er Jahre eröffnen. Diesbezüglich bietet diese Einführung einerseits einen Überblick
+						und verweist andererseits konkret auf mögliche Fluchtlinien, die sich ausgehend von den
+						Anmerkungen ziehen lassen (<ref target="#IV_Fluchtlinien">Abschnitt IV</ref>). Den Abschluss
+						bildet eine Bibliographie (<ref target="#V_Bibliografie">Abschnitt V</ref>) sowie die Danksagung
+							(<ref target="#VI_Danksagung">Abschnitt VI</ref>).</p>
 				</div>
-				<div xml:id="Schillers_Lektuere">
-					<head><label>Schillers Lektüre</label> der Kritik der Urteilskraft</head>
+				<div xml:id="II_Schillers_Lektuere">
+					<head>II. <label>Schillers Lektüre</label> der Kritik der Urteilskraft</head>
 					<p>Als Schiller 1789 eine (Philosophie-)Professur in Jena annimmt, tritt er in eine intellektuelle
 						Atmosphäre ein, die das Zentrum transzendentalphilosophischen Nachdenkens in Deutschland bildet.
 						Die Debatten, mit denen Schiller bekannt wird, widmen sich nicht bloß der Interpretation der
@@ -529,10 +528,11 @@
 						Schillers Auseinandersetzung mit der kantischen Philosophie, und insbesondere der für ihn
 						nachhaltig einflussreichen ‚Kritik der Urteilskraft‘ dokumentieren.</p>
 				</div>
-				<div xml:id="Herausgeberbericht">
-					<head><label>Herausgeberbericht</label>: Schillers Handexemplar der ‚Kritik der Urteilskraft‘</head>
-					<div xml:id="Befund">
-						<head><label>Befund</label></head>
+				<div xml:id="III_Herausgeberbericht">
+					<head>III. <label>Herausgeberbericht</label>: Schillers Handexemplar der ‚Kritik der
+						Urteilskraft‘</head>
+					<div xml:id="III-1_Befund">
+						<head>1. <label>Befund</label></head>
 						<p>Bei Schillers Handexemplar der ‚Kritik der Urteilskraft‘ handelt es sich um die erste, 1790
 							erschienene Auflage, die in Berlin und Libau bei Friedrich und Lagarde erschienen ist. Neben
 							Vorrede, Einleitung und Haupttext ist dem Exemplar ein Druckfehlerverzeichnis
@@ -613,8 +613,8 @@
 							betreffen die Frage der Autorschaft, den Status der schwarzen Eintragungen sowie die
 							Datierung der Randnotizen.</p>
 					</div>
-					<div xml:id="Autorschaft">
-						<head><label>Die Annahme der Autorschaft</label></head>
+					<div xml:id="III-2_Autorschaft">
+						<head>2. <label>Die Annahme der Autorschaft</label></head>
 						<p>Zunächst ist die Frage zu stellen, ob die sich in Schillers Handexemplar befindlichen
 							Eintragungen tatsächlich von seiner Hand stammen. Diese Frage ist nicht ohne Belang. Denn
 							nur wenn überzeugend dafür argumentiert werden kann, dass es sich tatsächlich um Schillers
@@ -714,8 +714,8 @@
 								vorgenommen haben soll.</note> Aus diesem Grund wird im Folgenden von Schillers
 							Anmerkungen die Rede sein.</p>
 					</div>
-					<div xml:id="Status_der_schwarzen_Anmerkungen">
-						<head>Der <label>Status der schwarzen Anmerkungen</label></head>
+					<div xml:id="III-3_Schwarze_Anmerkungen">
+						<head>3. Der <label>Status der schwarzen Anmerkungen</label></head>
 						<p>Wie sich gezeigt hat, lassen sich drei unterschiedliche Gruppen von Eintragungen
 							unterscheiden, nämlich Bleistift sowie braune und dunklere bis schwarze Tinte. Kulenkampff
 							hält es für unwahrscheinlich, dass es sich bei dieser dritten Gruppe um eine eigenständige
@@ -745,7 +745,7 @@
 								144. Allerdings ist die Gruppe der schwarzen Anmerkungen nicht mit diesen Stellen
 								identisch, sondern Kulenkampff gibt lediglich zwei Überschneidungen an. Zu seiner
 								problematischen Annahme, dass Bleistift hier mit Tinte nachgefahren wurde, vgl. <ref
-									target="#Die_Datierung_der">III,4.</ref></note> Wenn davon ausgegangen werden kann,
+									target="#III-4_Datierung">III,4.</ref></note> Wenn davon ausgegangen werden kann,
 							dass die Anmerkungen mit Bleistift und Tinte in unterschiedlichen Lektürestadien vorgenommen
 							worden sind, so ergibt sich durch die Überlagerung nicht nur eine dritte Gruppe, sondern
 							sogar eine dritte Schicht. Diese ist dann aber nicht im engeren Sinne als schwarze
@@ -763,24 +763,24 @@
 							Insofern seine Absicht darin lag, die Anmerkungen so aufzuführen, wie sie sich in Schillers
 							Handexemplar vorgefunden haben, ist dies kein Mangel seiner Ausgabe. Gleichwohl muss diesem
 							Umstand eingehend Rechnung getragen werden. Dies geschieht hier auf folgende Weise. Wie
-							Abschnitt <ref target="#Die_Darstellung_der">III,5</ref> noch näher ausführen wird, werden
-							die Anmerkungen in derjenigen Erscheinung präsentiert, wie sie im Handexemplar tatsächlich
-							vorkommen. Das heißt, als Bleistiftnotizen werden auch nur diejenigen Anmerkungen angegeben,
-							die sich eindeutig als Bleistift identifizieren lassen. Die doppelten Anmerkungen hingegen
-							werden als schwarze Anmerkungen gekennzeichnet. Auf diese Weise wird das vorliegende
-							Material abgebildet. Die Rekonstruktion der ursprünglichen Bleistiftschicht findet ihren Ort
-							hingegen in der folgenden interpretativen Deutung dieses Befundes. Zweierlei ist hier von
-							Interesse. Zunächst die Bleistiftschicht in ihrer ursprünglichen Version zu rekonstruieren
-							und darauf hinzuweisen, welche Verschiebungen sich daraus ergeben. Ferner gibt dies die
-							Gelegenheit, die doppelten Anmerkungen ebenfalls ins Zentrum der Aufmerksamkeit zu rücken
-							und den Übergang zwischen Bleistift und Tinte näher zu kennzeichnen. Damit ist keine
-							detailliertere Interpretation dieser beiden Anmerkungsschichten verbunden, die ein näheres
-							Licht auf die Verarbeitung bestimmter kantischer Motive in Schillers Werken liefert. Diese
-							Aufgabe bleibt künftiger Beschäftigung vorbehalten.<note type="footnote" xml:id="ftn80"
-								n="80">Vgl. diesbezüglich auch Punkt <ref target="#Aussagekraft_der_Anmerkungen"
-									>IV,1</ref>.</note></p>
-						<p>Wie unter Punkt <ref target="#Befund">III,1</ref> bereits festgestellt worden war, sind die
-							Anmerkungen in Bleistift sowie schwarzer Tinte deutlich geringer als die Hauptschicht in
+							Abschnitt <ref target="#III-5_Editorische_Notiz">III,5</ref> noch näher ausführen wird,
+							werden die Anmerkungen in derjenigen Erscheinung präsentiert, wie sie im Handexemplar
+							tatsächlich vorkommen. Das heißt, als Bleistiftnotizen werden auch nur diejenigen
+							Anmerkungen angegeben, die sich eindeutig als Bleistift identifizieren lassen. Die doppelten
+							Anmerkungen hingegen werden als schwarze Anmerkungen gekennzeichnet. Auf diese Weise wird
+							das vorliegende Material abgebildet. Die Rekonstruktion der ursprünglichen Bleistiftschicht
+							findet ihren Ort hingegen in der folgenden interpretativen Deutung dieses Befundes.
+							Zweierlei ist hier von Interesse. Zunächst die Bleistiftschicht in ihrer ursprünglichen
+							Version zu rekonstruieren und darauf hinzuweisen, welche Verschiebungen sich daraus ergeben.
+							Ferner gibt dies die Gelegenheit, die doppelten Anmerkungen ebenfalls ins Zentrum der
+							Aufmerksamkeit zu rücken und den Übergang zwischen Bleistift und Tinte näher zu
+							kennzeichnen. Damit ist keine detailliertere Interpretation dieser beiden
+							Anmerkungsschichten verbunden, die ein näheres Licht auf die Verarbeitung bestimmter
+							kantischer Motive in Schillers Werken liefert. Diese Aufgabe bleibt künftiger Beschäftigung
+								vorbehalten.<note type="footnote" xml:id="ftn80" n="80">Vgl. diesbezüglich auch Punkt
+									<ref target="#IV-1_Aussagekraft">IV,1</ref>.</note></p>
+						<p>Wie unter Punkt <ref target="#III-1_Befund">III,1</ref> bereits festgestellt worden war, sind
+							die Anmerkungen in Bleistift sowie schwarzer Tinte deutlich geringer als die Hauptschicht in
 							brauner Tinte. Lediglich 23 Anmerkungen sind (deutlich) mit Bleistift geschrieben, noch
 							weniger, nämlich nur 13 Anmerkungen in schwarzer Tinte. Zählt man allerdings die doppelten
 							Anmerkungen in schwarzer Tinte zu der ursprünglichen Schicht der Anmerkungen in Bleistift
@@ -839,17 +839,17 @@
 								nahelegen.<note type="footnote" xml:id="ftn86" n="86"> Beispielsweise S. 134/Anm. 121
 								sowie S. 52/Anm. 64 und 65 sowie S. 24/Anm. 26.</note> Es wird eine der Aufgaben der
 							Forschung sein, diese Bezüge nachzuvollziehen und in den Kontext von Schillers ästhetischen
-							Schriften einzubetten. In Punkt <ref target="#Zwei_Fluchtlinien">IV,2</ref> sind erste
+							Schriften einzubetten. In Punkt <ref target="#IV-2_Fluchtlinien">IV,2</ref> sind erste
 							Fluchtlinien im Hinblick auf diesen Punkt gezogen worden.</p>
 					</div>
-					<div xml:id="Datierung">
+					<div xml:id="III-4_Datierung">
 						<head>Die <label>Datierung</label> der Anmerkungen</head>
 						<p>Die Eintragungen lassen sich nicht eindeutig datieren. Mangels einer eindeutigen
 							Kennzeichnung müssen sie daher entlang der unterschiedlichen Lektürestadien verortet werden,
 							die sich aus Schillers Briefwechsel und übrigen Dokumenten rekonstruieren lassen. Auf diese
 							Weise lassen sich in Schillers Gebrauch der ‚Kritik der Urteilskraft‘ drei Stadien
 								unterscheiden.<note type="footnote" xml:id="ftn87" n="87">Vgl. diesbezüglich auch Punkt
-									<ref target="#Schillers_Lektüre_der">II</ref>.</note></p>
+									<ref target="#II_Schillers_Lektuere">II</ref>.</note></p>
 						<list rend="bulleted">
 							<item>Der Beginn von Schillers Lektüre der ‚Kritik der Urteilskraft‘ ist eindeutig
 								dokumentiert durch seinen Brief vom 3. März 1791, in dem er dem Freund Körner davon
@@ -1111,7 +1111,7 @@
 							Auseinandersetzung gelten, die im Zuge der Vorlesungsvorbereitung (deutlich) erweitert
 							wird.</p>
 					</div>
-					<div xml:id="Editorische_Notiz">
+					<div xml:id="III-5_Editorische_Notiz">
 						<head><label>Editorische Notiz</label></head>
 						<p>Es war zunächst die Frage zu stellen, unter welcher Perspektive Schillers Handexemplar der
 								<hi rend="italic">Kritik der Urteilskraft</hi> zu betrachten ist. Das bedeutet, eine
@@ -1119,30 +1119,30 @@
 							interpretativ analysiert werden sollte. Wie bereits der Titel der Edition deutlich macht,
 							widmet sie sich ‚Schillers Kant-Studien‘.<note type="footnote" xml:id="ftn116" n="116"> Zur
 								in diesem Titel vorausgesetzten Autorschaft Schillers s. unten Abschnitt <ref
-									target="#Die_Annahme_der">III,3</ref>.</note> Entsprechend handelt es sich bei dem
-							zu edierenden Material – dem Edendum – ausschließlich um Schillers Anmerkungen und nicht,
-							wie man meinen könnte, um die erste Auflage der ‚Kritik der Urteilskraft‘, und auch nicht um
-							ein aus Schillers Nachlass stammendes Buch. Diese Eingrenzung führt zu den Fragen, wie
-							einerseits mit Widmungen und Notizen späterer Besitzer:innen und andererseits mit denjenigen
-							Seiten umzugehen ist, auf denen Schiller keinerlei Anmerkungen notiert. Zu guter Letzt ist
-							noch die Frage zu stellen, ob Korrekturen einzubeziehen sind. Diese stammen zwar von
-							Schillers Hand, betreffen aber nicht im engeren Sinne seine inhaltliche Auseinandersetzung
-							mit der ‚Kritik der Urteilskraft‘.</p>
+									target="#III-3_Schwarze_Anmerkungen">III,3</ref>.</note> Entsprechend handelt es
+							sich bei dem zu edierenden Material – dem Edendum – ausschließlich um Schillers Anmerkungen
+							und nicht, wie man meinen könnte, um die erste Auflage der ‚Kritik der Urteilskraft‘, und
+							auch nicht um ein aus Schillers Nachlass stammendes Buch. Diese Eingrenzung führt zu den
+							Fragen, wie einerseits mit Widmungen und Notizen späterer Besitzer:innen und andererseits
+							mit denjenigen Seiten umzugehen ist, auf denen Schiller keinerlei Anmerkungen notiert. Zu
+							guter Letzt ist noch die Frage zu stellen, ob Korrekturen einzubeziehen sind. Diese stammen
+							zwar von Schillers Hand, betreffen aber nicht im engeren Sinne seine inhaltliche
+							Auseinandersetzung mit der ‚Kritik der Urteilskraft‘.</p>
 						<p>Eintragungen wie etwa Notizen und Widmungen, die sich eindeutig auf andere Personen als
-							Schiller zurückführen lassen, wie sie im Befund unter <ref target="#Befund">III,1</ref>
-							aufgeführt sind, liegen jenseits des Forschungsgegenstandes dieser Edition, insofern sie
-							sich mit Schillers Auseinandersetzung mit der Transzendentalphilosophie beschäftigen.
-							Gedanken anderer Personen, insbesondere dann, wenn sie die ‚Kritik der Urteilskraft‘ nicht
-							inhaltlich betreffen, sind daher für die Überlieferungsgeschichte dieses konkreten Exemplars
-							von Kants dritter Kritik relevant, nicht aber für die hier verfolgte Forschungsfrage.<note
-								type="footnote" xml:id="ftn117" n="117">Eine Transkription der beiden Eintragungen durch
-								die Hand von Friedrich Konrad Delitzsch sowie Johann Ferdinand Heyfelder finden sich in
-								NA XLI,I: 622-24.</note> Infolgedessen sind sie nicht in die Transkription des
-							Handexemplars mitaufgenommen worden. Diese Entscheidung ist auch deshalb getroffen worden,
-							weil Schillers Handexemplar der ‚Kritik der Urteilskraft‘ inzwischen durch das Deutsche
-							Literaturarchiv Marbach digitalisiert und auf ihrer Webseite öffentlich zugänglich gemacht
-							worden ist und zum Download angeboten werden.<note type="footnote" xml:id="ftn118" n="118"
-								>Vgl. Anmerkung 23.</note></p>
+							Schiller zurückführen lassen, wie sie im Befund unter <ref target="#III-1_Befund"
+								>III,1</ref> aufgeführt sind, liegen jenseits des Forschungsgegenstandes dieser Edition,
+							insofern sie sich mit Schillers Auseinandersetzung mit der Transzendentalphilosophie
+							beschäftigen. Gedanken anderer Personen, insbesondere dann, wenn sie die ‚Kritik der
+							Urteilskraft‘ nicht inhaltlich betreffen, sind daher für die Überlieferungsgeschichte dieses
+							konkreten Exemplars von Kants dritter Kritik relevant, nicht aber für die hier verfolgte
+								Forschungsfrage.<note type="footnote" xml:id="ftn117" n="117">Eine Transkription der
+								beiden Eintragungen durch die Hand von Friedrich Konrad Delitzsch sowie Johann Ferdinand
+								Heyfelder finden sich in NA XLI,I: 622-24.</note> Infolgedessen sind sie nicht in die
+							Transkription des Handexemplars mitaufgenommen worden. Diese Entscheidung ist auch deshalb
+							getroffen worden, weil Schillers Handexemplar der ‚Kritik der Urteilskraft‘ inzwischen durch
+							das Deutsche Literaturarchiv Marbach digitalisiert und auf ihrer Webseite öffentlich
+							zugänglich gemacht worden ist und zum Download angeboten werden.<note type="footnote"
+								xml:id="ftn118" n="118">Vgl. Anmerkung 23.</note></p>
 						<p>Im Hinblick auf die zweite Frage nach den Seiten, auf denen Schiller nichts notiert hat,
 							ließe sich argumentieren, dass lediglich die Anmerkungen selbst für Schillers Kant-Studium
 							instruktiv wären. Nach dieser Maxime verfährt gewissermaßen auch Kulenkampff, wenn er
@@ -1230,10 +1230,10 @@
 							andere Personen sind als Links gekennzeichnet.</p>
 					</div>
 				</div>
-				<div xml:id="Fluchtlinien">
-					<head><label>Interpretative Fluchtlinien</label></head>
-					<div xml:id="Aussagekraft_der_Anmerkungen">
-						<head><label>Aussagekraft der Anmerkungen</label></head>
+				<div xml:id="IV_Fluchtlinien">
+					<head>IV. <label>Interpretative Fluchtlinien</label></head>
+					<div xml:id="IV-1_Aussagekraft">
+						<head>1. <label>Aussagekraft der Anmerkungen</label></head>
 						<p rend="List Bullet">Während die interpretative Aussagekraft der Randbemerkungen in Schillers
 							Handexemplar der ‚Kritik der Urteilskraft‘ von einer gründlichen Analyse derselben in Bezug
 							auf Schillers Werk abhängt, lässt sich der Rahmen ihres möglichen Mehrwerts im Hinblick auf
@@ -1276,8 +1276,8 @@
 							zu machen, die bisher in Schillers Werk verdeckt geblieben sind, gerade indem sie zeigen,
 							was Schiller zur Kenntnis genommen hat.</p>
 					</div>
-					<div xml:id="Zwei_Fluchtlinien">
-						<head><label>Zwei Fluchtlinien</label></head>
+					<div xml:id="IV-2_Fluchtlinien">
+						<head>2. <label>Zwei Fluchtlinien</label></head>
 						<p>Es ist weder Aufgabe noch Anspruch dieser Einleitung, eine vollständige, systematische
 							Interpretation der Anmerkungen zu leisten. Dies schließt sich schon allein aufgrund des
 							Materials aus. Da Schiller keine Kommentare, sondern hauptsächlich Seitenverweise
@@ -1641,8 +1641,8 @@
 						</div>
 					</div>
 				</div>
-				<div xml:id="Bibliografie">
-					<head><label>Bibliografie</label></head>
+				<div xml:id="V_Bibliografie">
+					<head>V. <label>Bibliografie</label></head>
 					<div>
 						<head>Zu Schillers Handexemplar der ‚Kritik der Urteilskraft‘:</head>
 						<bibl>Falduto, Antonino/Mehigan, Tim (Hrsg.): The Palgrave Handbook on the Philosophy of
@@ -1775,8 +1775,8 @@
 							Schiller-Gesellschaft, 56 (2012), S. 81-106</bibl>
 					</div>
 				</div>
-				<div xml:id="Danksagung">
-					<head><label>Danksagung</label></head>
+				<div xml:id="VI_Danksagung">
+					<head>VI. <label>Danksagung</label></head>
 					<p>Mein Dank gilt der Fritz Thyssen Stiftung, welche dieses Projekt durch ihre großzügige
 						finanzielle Unterstützung überhaupt ermöglicht hat. Ferner auch dem Deutschen Literaturarchiv
 						für die Möglichkeit, mit Schillers Handexemplar unmittelbar arbeiten zu können, und für die

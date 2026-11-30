@@ -2085,23 +2085,23 @@ xxxvii <ptr target="#V.XLIII.XXXVII"/>
 <item><hi rend="b"><hi rend="g">Erster Abschnitt</hi>.</hi>
 <lb n="2"/>Analytik der ästhetischen Urtheilskraft.</item>
 <item><hi rend="b"><hi rend="g">Erstes Buch</hi>.</hi>
-<lb n="3"/>Analytik des Schönen. — S. <ref target="ku065">3</ref></item>
+<lb n="3"/>Analytik des Schönen. — S. <ref target="ku065.html">3</ref></item>
 <item><hi rend="b"><hi rend="g">Zweytes Buch</hi>.</hi>
-<lb n="4"/>Analytik des Erhabenen. — — <ref target="ku135">73</ref></item>
+<lb n="4"/>Analytik des Erhabenen. — — <ref target="ku135.html">73</ref></item>
 <item><hi rend="b"><hi rend="g">Zweyter Abschnitt</hi>.</hi>
-<lb n="5"/>Dialectik der ästhet. Urtheilskraft. — <ref target="ku290">228</ref></item>
+<lb n="5"/>Dialectik der ästhet. Urtheilskraft. — <ref target="ku290.html">228</ref></item>
 </list>
 
 <pb n="LVIII" xml:id="pLVIII" facs="062" resp="#dta"/>
 <list>
 <item><hi rend="b"><hi rend="g">Zweyter Theil</hi>.</hi>
-<lb n="1" rend="noBr"/>Critik der teleologischen Urtheilskraft. <ref target="323">261</ref></item>
+<lb n="1" rend="noBr"/>Critik der teleologischen Urtheilskraft. <ref target="ku323.html">261</ref></item>
 <item><hi rend="b"><hi rend="g">Erste Abtheilung</hi>.</hi>
-<lb n="2"/>Analytik der teleolog. Urtheiltskraft. — <ref target="ku369">267</ref></item>
+<lb n="2"/>Analytik der teleolog. Urtheiltskraft. — <ref target="ku369.html">267</ref></item>
 <item><hi rend="b"><hi rend="g">Zweyte Abtheilung</hi>.</hi>
-<lb n="3"/>Dialectik der teleolog. Urtheilskraft. — <ref target="ku421">307</ref></item>
+<lb n="3"/>Dialectik der teleolog. Urtheilskraft. — <ref target="ku421.html">307</ref></item>
 <item><hi rend="b"><hi rend="g">Anhang</hi>.</hi>
-<lb n="4"/>Methodenlehre der teleolog. Urtheilsk. — <ref target="ku539">359</ref></item>
+<lb n="4"/>Methodenlehre der teleolog. Urtheilsk. — <ref target="ku539.html">359</ref></item>
 </list>
 <metamark function="endDiv" rend="hr4"/>
 </div><!-- KU.Inhalt -->
@@ -17614,46 +17614,46 @@ i58. <ptr target="#V.260.158"/> i59 <ptr target="#V.260.159"/>
 <lb/><hi rend="g">Druckfehler</hi>.</head>
 <list>
 <item><lb n="1" rend="noBr"/>Seite 18. Z. 3. st. ausmachen l. ausmachen.</item>
-<item><lb n="2"/>S. 19. Z. 3. st. verbessern l. verbessere.</item>
-<item><lb n="3"/>S. 22. Z. 13. statt aber l. über (das Semicolon fällt weg.)</item>
-<item><lb n="4"/>S. 38. unterste Zeile, st. reine und empirische l. empirische und
+<item><lb n="2" rend="noBr"/>S. 19. Z. 3. st. verbessern l. verbessere.</item>
+<item><lb n="3" rend="noBr"/>S. 22. Z. 13. statt aber l. über (das Semicolon fällt weg.)</item>
+<item><lb n="4" rend="noBr"/>S. 38. unterste Zeile, st. reine und empirische l. empirische und
 	<lb n="5"/>reine.</item>
-<item><lb n="6"/>S. 41 Z. 17 st. daß l. daßsie.</item>
-<item><lb n="7"/>S. 42 Z. 1 st. können l. können sie.</item>
-<item><lb n="8"/>S. 44. Z. 15 st. objektive l. objektive innere.</item>
-<item><lb n="9"/>S. 45. Z. 1. st. nur l. nun</item>
-<item><lb n="10"/>S. 45. Z. 12. statt der l. bey dem.</item>
-<item><lb n="11"/>S. 56. Z. 5 von unten st. reproduciren können l. zu reproduciren.</item>
-<item><lb n="12"/>— — Z. 2. — — st. reproduciren l. zu reproduciren.</item>
-<item><lb n="13"/>— — Z. 1. — — st. lassen l. zu lassen.</item>
-<item><lb n="14"/>S. 57. Z. 2. st. wissen l. wisse.</item>
-<item><lb n="15"/>— Z. 1. und 3. von unten st. Ideal l. beydemal <hi rend="ls">Normaliden.</hi></item>
-<item><lb n="16"/>S. 69. Z. 4. st. demnach l. dennoch.</item>
-<item><lb n="17"/>— Z. 18. st. Absicht l. Absicht ist.</item>
-<item><lb n="18"/>— Z. 5. von unten st. oder der Gebäude l. als der Gebäude.</item>
-<item><lb n="19"/>S. 80. Z. 1. l. <hi rend="aq">comparatiue.</hi></item>
-<item><lb n="20"/>— Z. 7. st. gar Princip l. gar kein Princip.</item>
-<item><lb n="21"/>S. 86. Z. 10 st. Zusammensetzung l. Zusammenfassung.</item>
-<item><lb n="22"/>S. 88. Z. 20 st. die l. der.</item>
-<item><lb n="23"/>S. 95. Z. 5. von unten l. nach dem Wort Ganzen: <hi rend="ls">eine solche.</hi></item>
-<item><lb n="24"/>S. 97. Z. 12. st. der Ideen l. den Ideen.</item>
-<item><lb n="25"/>S. 99. Z. 7 von unten st. würde l. wurde.</item>
-<item><lb n="26"/>S. 102. Z. 12 st. angenommen l. eingenommen.</item>
-<item><lb n="27"/>S. 109. Z. 4. von unten st. verbreitet l. vorbereitet.</item>
-<item><lb n="28"/>S. 116. Z. 7. von unten st. stellt sie den l. stellt den.</item>
-<item><lb n="29"/>S. 121. Z. 7. — widrige l. niedrige.</item>
-<item><lb n="30"/>S. 129. fällt der Titel: Drittes Buch Deduction u. s. w. weg.</item>
-<item><lb n="31"/>S. 152. Z. 9. st. bringen l. finden.</item>
-<item><lb n="32"/>S. 160. Z. 5. streiche welches weg.</item>
-<item><lb n="33"/>S. 173. Z. 1. st. was l. was man.</item>
-<item><lb n="34"/>— Z. 3 von unten in der Anmerkungen st. vergeblichen l. vorgeb<pc>-</pc>
+<item><lb n="6" rend="noBr"/>S. 41 Z. 17 st. daß l. daßsie.</item>
+<item><lb n="7" rend="noBr"/>S. 42 Z. 1 st. können l. können sie.</item>
+<item><lb n="8" rend="noBr"/>S. 44. Z. 15 st. objektive l. objektive innere.</item>
+<item><lb n="9" rend="noBr"/>S. 45. Z. 1. st. nur l. nun</item>
+<item><lb n="10" rend="noBr"/>S. 45. Z. 12. statt der l. bey dem.</item>
+<item><lb n="11" rend="noBr"/>S. 56. Z. 5 von unten st. reproduciren können l. zu reproduciren.</item>
+<item><lb n="12" rend="noBr"/>— — Z. 2. — — st. reproduciren l. zu reproduciren.</item>
+<item><lb n="13" rend="noBr"/>— — Z. 1. — — st. lassen l. zu lassen.</item>
+<item><lb n="14" rend="noBr"/>S. 57. Z. 2. st. wissen l. wisse.</item>
+<item><lb n="15" rend="noBr"/>— Z. 1. und 3. von unten st. Ideal l. beydemal <hi rend="ls">Normaliden.</hi></item>
+<item><lb n="16" rend="noBr"/>S. 69. Z. 4. st. demnach l. dennoch.</item>
+<item><lb n="17" rend="noBr"/>— Z. 18. st. Absicht l. Absicht ist.</item>
+<item><lb n="18" rend="noBr"/>— Z. 5. von unten st. oder der Gebäude l. als der Gebäude.</item>
+<item><lb n="19" rend="noBr"/>S. 80. Z. 1. l. <hi rend="aq">comparatiue.</hi></item>
+<item><lb n="20" rend="noBr"/>— Z. 7. st. gar Princip l. gar kein Princip.</item>
+<item><lb n="21" rend="noBr"/>S. 86. Z. 10 st. Zusammensetzung l. Zusammenfassung.</item>
+<item><lb n="22" rend="noBr"/>S. 88. Z. 20 st. die l. der.</item>
+<item><lb n="23" rend="noBr"/>S. 95. Z. 5. von unten l. nach dem Wort Ganzen: <hi rend="ls">eine solche.</hi></item>
+<item><lb n="24" rend="noBr"/>S. 97. Z. 12. st. der Ideen l. den Ideen.</item>
+<item><lb n="25" rend="noBr"/>S. 99. Z. 7 von unten st. würde l. wurde.</item>
+<item><lb n="26" rend="noBr"/>S. 102. Z. 12 st. angenommen l. eingenommen.</item>
+<item><lb n="27" rend="noBr"/>S. 109. Z. 4. von unten st. verbreitet l. vorbereitet.</item>
+<item><lb n="28" rend="noBr"/>S. 116. Z. 7. von unten st. stellt sie den l. stellt den.</item>
+<item><lb n="29" rend="noBr"/>S. 121. Z. 7. — widrige l. niedrige.</item>
+<item><lb n="30" rend="noBr"/>S. 129. fällt der Titel: Drittes Buch Deduction u. s. w. weg.</item>
+<item><lb n="31" rend="noBr"/>S. 152. Z. 9. st. bringen l. finden.</item>
+<item><lb n="32" rend="noBr"/>S. 160. Z. 5. streiche welches weg.</item>
+<item><lb n="33" rend="noBr"/>S. 173. Z. 1. st. was l. was man.</item>
+<item><lb n="34" rend="noBr"/>— Z. 3 von unten in der Anmerkungen st. vergeblichen l. vorgeb<pc>-</pc>
 	<lb n="35"/>lichen.</item>
-<item><lb n="36"/>S. 178. Z. 16. st. allen l. allein.</item>
-<item><lb n="37"/>S. 259. Z. 10. von unten st. gnügsame l. gnügsam.</item>
-<item><lb n="38"/>S. 282. Z. 9. st. folglich auch l. folglich daß auch.</item>
-<item><lb n="39"/>S. 282. Z. 6. von unten st. Ich würde sagen l. ich würde <hi rend="ls">vor-
+<item><lb n="36" rend="noBr"/>S. 178. Z. 16. st. allen l. allein.</item>
+<item><lb n="37" rend="noBr"/>S. 259. Z. 10. von unten st. gnügsame l. gnügsam.</item>
+<item><lb n="38" rend="noBr"/>S. 282. Z. 9. st. folglich auch l. folglich daß auch.</item>
+<item><lb n="39" rend="noBr"/>S. 282. Z. 6. von unten st. Ich würde sagen l. ich würde <hi rend="ls">vor-
 	<lb n="40"/>läufig</hi> sagen.</item>
-<item><lb n="41"/>S. 328. Z. 6. eriterisch l. eritisches.</item>
+<item><lb n="41" rend="noBr"/>S. 328. Z. 6. eriterisch l. eritisches.</item>
 </list>
 <metamark function="endDiv" rend="hr4"/>
 </div><!-- Ende KU.Druckfehler -->

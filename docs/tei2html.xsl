@@ -110,13 +110,16 @@
 						<xsl:sequence select="$frame/*:html/*:body/*:header"/>
 						<xsl:text>&#xa;</xsl:text>
 						<nav>
+							<!-- site navigation -->
 							<xsl:sequence select="$frame/*:html/*:body/*:nav[@id = 'nav-site']"/>
 							<xsl:text>&#xa;</xsl:text>
+							<!-- edition navigation -->
 							<xsl:if test="starts-with(@filename, 'ku')">
 								<xsl:sequence select="$frame/*:html/*:body/*:nav[@id = 'nav-edition']"/>
 								<xsl:text>&#xa;</xsl:text>
 							</xsl:if>
-							<xsl:if test="id(@ref, $src)//*:label">
+							<!-- subnavigation -->
+							<xsl:if test="*:source//id(@ref, $src)//*:label">
 								<nav id="nav-page">
 									<label>Abteilungen</label>
 									<div>
@@ -160,6 +163,9 @@
 			<a id="{@xml:id}" class="tei-div-start"/>
 		</xsl:if>
 		<div>
+			<xsl:if test="@type">
+				<xsl:attribute name="data-type" select="@type"/>
+			</xsl:if>
 			<xsl:apply-templates/>
 		</div>
 	</xsl:template>
@@ -326,7 +332,7 @@
 	<xsl:template match="p">
 		<!-- paragraph -->
 		<!-- @xml:id in a few cases (A.*) -->
-		<p class="tei-p">
+		<p class="tei-p{if(@rend)then' 'else''}{@rend}">
 			<xsl:if test="@xml:id">
 				<xsl:attribute name="id" select="@xml:id"/>
 			</xsl:if>
@@ -702,7 +708,7 @@
 
 	<xsl:template match="ref">
 		<!-- @target -->
-		<a class="tei-ref" href="{@target}.html">
+		<a class="tei-ref" href="{@target}">
 			<xsl:apply-templates/>
 		</a>
 	</xsl:template>

@@ -10,7 +10,8 @@
 	<xsl:key name="reading-notes-by-page" match="text//note[@hand = ('#FS1', '#FS2', '#FS3')]"
 		use="preceding::pb[1]/@xml:id"/>
 
-	<xsl:variable name="pages" as="element(tei:pb)*" select="$src//text//pb"/>
+	<xsl:variable name="pages" as="element(tei:pb)*" select="$src//text/body//pb"/>
+	<xsl:variable name="facsimileBase" select="'https://digital.dla-marbach.de/viewer/image/AU00388814/'"/>
 	<xsl:variable name="materials" as="element(reading:material)+">
 		<reading:material hand="#FS1" label="Braune Tinte" dot-offset="-2.7"/>
 		<reading:material hand="#FS2" label="Bleistift" dot-offset="0"/>
@@ -27,22 +28,15 @@
 	</xsl:variable>
 
 	<xsl:variable name="chapterStarts" as="element(reading:chapter)*">
-		<xsl:if test="$pages[ancestor::front]">
-			<reading:chapter start="{$pages[ancestor::front][1]/@xml:id}" label="Einband und Titelei"/>
-		</xsl:if>
 		<xsl:for-each select="$slk-div/*:div[starts-with(@filename, 'ku')]">
 			<!-- The Methodenlehre starts on the same printed page as the end of § 78. -->
 			<xsl:variable name="start" select="if (@filename = 'ku421')
 				then id('KU.T2.A2.ML', $src)/preceding::pb[1]
 				else (id(*:source/@ref, $src)//pb)[1]"/>
-			<xsl:if test="$start">
+			<xsl:if test="$start intersect $pages">
 				<reading:chapter start="{$start/@xml:id}" label="{*:title}" href="{@filename}.html"/>
 			</xsl:if>
 		</xsl:for-each>
-		<xsl:variable name="lastLeaves" select="id('KU.Druckfehler', $src)/following::pb[1]"/>
-		<xsl:if test="$lastLeaves">
-			<reading:chapter start="{$lastLeaves/@xml:id}" label="Nachsatz und Einband"/>
-		</xsl:if>
 	</xsl:variable>
 
 	<!-- HTML and Canvas share this coordinate system. -->
@@ -71,7 +65,7 @@
 						<xsl:variable name="index" select="position() - 1"/>
 						<reading:page id="{@xml:id}" label="{@n}"
 							href="{if ($chapter/@href) then concat($chapter/@href, '#', @xml:id)
-								else if (@facs) then concat('https://digital.dla-marbach.de/viewer/image/AU00388814/', @facs)
+								else if (@facs) then concat($facsimileBase, @facs)
 								else ''}"
 							x="{$firstColumn + ($index mod $columns) * $columnStep}"
 							row="{$index idiv $columns}"/>
@@ -133,8 +127,9 @@
 	</xsl:variable>
 
 	<xsl:variable name="edges" as="element(reading:edge)*">
-		<xsl:for-each-group select="$references" group-by="concat(@from, '|', @to, '|', @hand)">
-			<reading:edge from="{@from}" to="{@to}" label="{@label}" hand="{@hand}" count="{count(current-group())}"/>
+		<xsl:for-each-group select="$references[@from = $mapPages/@id and @to = $mapPages/@id]"
+			group-by="concat(@from, '|', @to, '|', @hand)">
+			<reading:edge from="{@from}" to="{@to}" label="{@label}" hand="{@hand}"/>
 		</xsl:for-each-group>
 	</xsl:variable>
 
@@ -210,22 +205,6 @@
 			<xsl:if test="$mapPages">
 				<xsl:call-template name="mapPlot"/>
 			</xsl:if>
-			<details class="reading-map-index">
-				<summary>Seiten und Verweise als Liste</summary>
-				<xsl:text>&#xa;</xsl:text>
-				<xsl:for-each select="$layout/reading:chapter">
-					<section class="reading-map-chapter">
-						<h3><xsl:value-of select="@label"/></h3>
-						<ul class="reading-map-pages">
-							<xsl:text>&#xa;</xsl:text>
-							<xsl:for-each select="reading:page">
-								<xsl:call-template name="mapPage"/>
-							</xsl:for-each>
-						</ul>
-					</section>
-					<xsl:text>&#xa;</xsl:text>
-				</xsl:for-each>
-			</details>
 		</figure>
 		<xsl:text>&#xa;</xsl:text>
 	</xsl:template>
@@ -300,56 +279,38 @@
 		</template>
 	</xsl:template>
 
-	<xsl:template name="mapPage">
-		<xsl:variable name="notes" select="key('reading-notes-by-page', @id, $src)"/>
-		<xsl:variable name="links" select="$edges[@from = current()/@id]"/>
-		<li id="reading-page-{@id}">
-			<xsl:choose>
-				<xsl:when test="@href ne ''">
-					<a href="{@href}">S. <xsl:value-of select="@label"/></a>
-				</xsl:when>
-				<xsl:otherwise>S. <xsl:value-of select="@label"/></xsl:otherwise>
-			</xsl:choose>
-			<span class="reading-map-page-count">
-				<xsl:value-of select="reading:count-label(count($notes))"/>
-			</span>
-			<xsl:if test="$links">
-				<ul class="reading-map-references" aria-label="Verweisziele">
-					<xsl:for-each select="$links">
-						<li>
-							<a href="#reading-page-{@to}">
-								<xsl:text>→ S. </xsl:text><xsl:value-of select="@label"/>
-							</a>
-							<xsl:text> (</xsl:text><xsl:value-of select="$materials[@hand = current()/@hand]/@label"/>
-							<xsl:value-of select="if (@count > 1) then concat(', ', @count, ' Verweise') else ''"/>
-							<xsl:text>)</xsl:text>
-						</li>
-					</xsl:for-each>
-				</ul>
-			</xsl:if>
-		</li>
-		<xsl:text>&#xa;</xsl:text>
-	</xsl:template>
-
 	<xsl:template name="allNotes">
 		<section class="reading-note-table">
 			<h2>Handschriftliche Anmerkungen</h2>
 			<table>
 				<tr>
-					<th scope="col">Text</th>
-					<th scope="col">Stift</th>
-					<th scope="col">Gestalt</th>
-					<th scope="col">Stelle</th>
+					<th scope="col">Seite</th>
+					<th scope="col">Gestalt und Text</th>
+					<th scope="col">Stift und Stelle</th>
 					<th scope="col">Bezüge</th>
 				</tr>
 				<xsl:text>&#xa;</xsl:text>
 				<xsl:for-each select="$src//text//note[@resp = '#FS']">
+					<xsl:variable name="page" select="preceding::pb[1]"/>
+					<xsl:variable name="editionHref" select="$mapPages[@id = $page/@xml:id][1]/@href"/>
+					<xsl:variable name="href" select="if ($editionHref ne '') then $editionHref
+						else if ($page/@facs) then concat($facsimileBase, $page/@facs) else ''"/>
+					<xsl:variable name="shape" select="reading:translate(string(@rend))"/>
+					<xsl:variable name="text" select="normalize-space(string-join(text(), ''))"/>
+					<xsl:variable name="material" select="($materials[@hand = current()/@hand]/@label,
+						id(substring(@hand, 2), $src)/@medium)[1]"/>
+					<xsl:variable name="placement" select="reading:translate(string(@place))"/>
 					<tr>
-						<td><xsl:value-of select="normalize-space(string-join(text(), ''))"/></td>
-						<td><xsl:value-of select="($materials[@hand = current()/@hand]/@label,
-							id(substring(@hand, 2), $src)/@medium)[1]"/></td>
-						<td><xsl:value-of select="reading:translate(string(@rend))"/></td>
-						<td><xsl:value-of select="reading:translate(string(@place))"/></td>
+						<td>
+							<xsl:choose>
+								<xsl:when test="$href ne ''">
+									<a href="{$href}"><xsl:value-of select="$page/@n"/></a>
+								</xsl:when>
+								<xsl:otherwise><xsl:value-of select="$page/@n"/></xsl:otherwise>
+							</xsl:choose>
+						</td>
+						<td><xsl:value-of select="string-join(($shape, $text)[. ne ''], ' und ')"/></td>
+						<td><xsl:value-of select="string-join(($material, $placement)[. ne ''], ', ')"/></td>
 						<td><xsl:value-of select="@target"/></td>
 					</tr>
 					<xsl:text>&#xa;</xsl:text>

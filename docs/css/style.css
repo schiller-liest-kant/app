@@ -209,8 +209,9 @@ footer div.footer-logos img {
 }
 
 footer div.footer-meta {
+    font-size:0.9rem;
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
     align-items: center;
     color: var(--footer-pen);
 }
@@ -307,6 +308,27 @@ main p {
     line-height: 1.5rem;
     text-align: justify;
     margin: 0;
+}
+
+main p.center {
+    text-align:center;
+}
+
+main p.tei-quote {
+    margin:0.5rem 0 0.5rem 1.5rem;
+    text-indent:0;
+}
+
+main div[data-type="remark"] p
+{
+    font-size:0.9rem;
+    line-height:1.3rem;
+}
+
+main div[data-type="corrigenda"] ul
+{
+    font-size:0.85rem;
+    line-height:1.3rem;
 }
 
 /* Justify the original lines, including those before a hard line break. */
@@ -472,7 +494,7 @@ code {
 span.tei-pb {
     display: block;
     position: relative;
-    margin-block: 2rem 1rem;
+    margin-block: 3rem 1rem;
     padding-block-start: 1rem;
     padding-inline-start: var(--paragraph-padding);
     border-top: 1px dotted var(--editor-pen);
@@ -799,35 +821,6 @@ main .reading-map-legend {
     width: 100%;
     height: 100%;
     pointer-events: none;
-}
-
-.reading-map-index > summary {
-    color: var(--main-link);
-    cursor: pointer;
-}
-
-main :is(.reading-map-pages, .reading-map-references) {
-    list-style: none;
-    padding: 0;
-}
-
-.reading-map-pages {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.45rem 1rem;
-}
-
-.reading-map-index li {
-    text-align: start;
-}
-
-.reading-map-page-count,
-.reading-map-references {
-    font-size: 0.85em;
-}
-
-.reading-map-page-count {
-    margin-inline-start: 0.35rem;
 }
 
 .reading-note-table table {

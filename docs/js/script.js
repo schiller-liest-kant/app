@@ -293,17 +293,18 @@ document.querySelectorAll('.tei-corr, .tei-sic').forEach(function(span) {
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
 
     function draw(page) {
+        const hasReferences = edges.some(edge => page === edge.from || page === edge.to);
         context.clearRect(0, 0, width, height);
         for (const edge of edges) {
             const highlighted = page === edge.from || page === edge.to;
-            context.globalAlpha = page ? (highlighted ? 0.95 : 0.12) : 0.4;
+            context.globalAlpha = hasReferences ? (highlighted ? 0.95 : 0.12) : 0.4;
             context.strokeStyle = edge.color;
             context.lineWidth = highlighted ? 1.5 : 0.85;
             context.stroke(edge.path);
         }
         for (const edge of edges) {
             const highlighted = page === edge.from || page === edge.to;
-            context.globalAlpha = page && !highlighted ? 0.25 : 0.95;
+            context.globalAlpha = hasReferences && !highlighted ? 0.25 : 0.95;
             context.fillStyle = edge.color;
             context.beginPath();
             context.arc(edge.x, edge.y, highlighted ? 2 : 1.5, 0, 2 * Math.PI);
