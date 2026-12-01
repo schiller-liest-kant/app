@@ -26,7 +26,7 @@ slk-praefatio.xml -> xml2html.xsl
 ```
 
 ## License
-Creative Commons CC BY-SA
+Creative Commons CC BY-SA 4.0
 
 ## Contact
 For questions or collaboration, reach out to [carl.august.boettiger@gmail.com].
