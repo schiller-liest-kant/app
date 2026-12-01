@@ -1,0 +1,43 @@
+{
+  "title": "Schiller liest Kant – Digitale Edition",
+  "creators": [
+    {
+      "name": "Sommer, Niklas",
+      "gnd": "143321307"
+    },
+    {
+      "name": "Roeder, Torsten",
+      "gnd": "1084606364",
+      "orcid": "0000-0001-7043-7820"
+    },
+    {
+      "name": "Geißel, Pia",
+      "gnd": "1147142718"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Esser, Andrea Marlen",
+      "type": "ProjectLeader",
+      "affiliation": "Friedrich-Schiller-Universität Jena"
+    }
+  ],
+  "description": "Digitale Edition der handschriftlichen Anmerkungen in Friedrich Schillers Handexemplar von Immanuel Kants Critik der Urtheilskraft. Das Archiv enthält die TEI-XML-Quellen, die XSLT-Transformationen und die statische Webanwendung. Edition und Einleitung von Niklas Sommer, digitale Ausgabe von Torsten Roeder und Pia Geißel. Gefördert durch die Fritz Thyssen Stiftung.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-sa-4.0",
+  "language": "deu",
+  "keywords": [
+    "Digitale Edition",
+    "TEI",
+    "Friedrich Schiller",
+    "Immanuel Kant",
+    "Kritik der Urteilskraft"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://schiller-liest-kant.de/",
+      "relation": "isPartOf"
+    }
+  ]
+}
