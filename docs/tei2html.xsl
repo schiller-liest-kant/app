@@ -121,7 +121,7 @@
 							<!-- subnavigation -->
 							<xsl:if test="*:source//id(@ref, $src)//*:label">
 								<nav id="nav-page">
-									<label>Abteilungen</label>
+									<label>Untergliederung</label>
 									<div>
 										<xsl:for-each select="*:source">
 											<xsl:for-each select="id(@ref, $src)//*:label">
